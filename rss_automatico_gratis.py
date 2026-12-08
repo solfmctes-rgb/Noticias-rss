@@ -5,12 +5,12 @@ import sqlite3
 import unicodedata
 import urllib.parse
 import urllib.request
+import xml.sax.saxutils as saxutils
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin
 
 import feedparser
 from bs4 import BeautifulSoup
-from feedgen.feed import FeedGenerator
 
 FUENTES_MEDIOS = [
     {"nombre": "Radio Sudamericana", "url": "https://www.radiosudamericana.com/rss"},
@@ -41,13 +41,12 @@ PALABRAS_VACIAS = {
     "en", "por", "para", "con", "sin", "sobre", "entre", "hasta", "desde",
     "y", "e", "o", "u", "que", "se", "su", "sus", "a", "ante", "bajo", "tras",
     "como", "mas", "más", "ya", "hoy", "ayer", "nuevo", "nueva",
-    "corrientes", "provincia", "local", "locales", "nota", "informe"
+    "corrientes", "provincia", "local", "locales", "nota", "informe",
 }
 
 BLOQUEADAS_URL = (
     "logo", "avatar", "icon", "favicon", "sprite", "banner", "publicidad",
     "ads", "pixel", "tracking", "placeholder", "default", "autor", "author",
-    "patrullero_policia", "hospital_building_icon"
 )
 
 
@@ -207,7 +206,6 @@ def buscar_foto_wikimedia_real(consulta: str) -> str:
 
 
 def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
-    # 1. Buscar primero en el feed RSS del medio
     if entry is not None:
         for media in getattr(entry, "media_content", []) or []:
             url = urljoin(link, media.get("url", "").strip())
@@ -225,7 +223,6 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
             if es_url_imagen_valida(url) and ("image" in tipo or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", url, re.I)):
                 return url
 
-    # 2. Buscar la imagen principal (og:image / twitter:image / img) dentro de la nota original
     try:
         req = urllib.request.Request(link, headers=HEADERS_WEB)
         with urllib.request.urlopen(req, timeout=8) as resp:
@@ -247,7 +244,6 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
     except Exception:
         pass
 
-    # 3. Si el medio bloqueó la foto, pedirle a Gemini qué buscar y traer una foto real
     consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
     foto_ia = buscar_foto_wikimedia_real(consulta_ia)
     if foto_ia:
@@ -258,10 +254,7 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
 
 
 def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
-    bloque_img = (
-        f'<p><img src="{imagen_url}" alt="{titulo}" width="180" style="width:180px;max-width:100%;height:auto;float:left;margin:0 12px 8px 0;"/></p>'
-        if imagen_url else ""
-    )
+    bloque_img = f'<p><img src="{imagen_url}" alt="{titulo}" /></p>' if imagen_url else ""
     return (
         f"{bloque_img}"
         f"<p>{resumen}</p>"
@@ -351,39 +344,75 @@ def ejecutar_actualizacion():
 
 
 def generar_rss(cur):
-    fg = FeedGenerator()
-    fg.load_extension("media")
-    fg.id(FEED_PUBLICO_URL)
-    fg.title("Noticias de Corrientes")
-    fg.link(href=SITIO_URL, rel="alternate")
-    fg.link(href=FEED_PUBLICO_URL, rel="self")
-    fg.description("Noticias de Radio Sudamericana, Diario Época, El Litoral, Radio Dos y LT7 Noticias, sin duplicados entre medios y con la fuente al final.")
-    fg.language("es-ar")
-
     cur.execute("""
         SELECT link_original, titulo_final, contenido_final, imagen_url, fecha_iso
         FROM noticias
         ORDER BY id DESC
         LIMIT 30
     """)
-    for link_orig, titulo, cuerpo, imagen_url, fecha_iso in cur.fetchall():
-        fe = fg.add_entry()
-        fe.id(link_orig)
-        fe.title(titulo)
-        fe.link(href=link_orig)
-        fe.description(cuerpo)
-        if imagen_url:
-            tipo_mime = (
-                "image/png" if ".png" in imagen_url.lower()
-                else "image/webp" if ".webp" in imagen_url.lower()
+    filas = cur.fetchall()
+
+    items_xml = []
+    for link_orig, titulo, cuerpo, imagen_url, fecha_iso in filas:
+        img_limpia = (imagen_url or "").strip()
+        try:
+            dt = datetime.fromisoformat(fecha_iso)
+            pub_date_str = dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
+        except Exception:
+            pub_date_str = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+
+        cuerpo_sin_img = re.sub(r"<p><img[^>]*></p>", "", cuerpo or "", flags=re.I).strip()
+        if img_limpia:
+            img_tag = f'<p><img src="{saxutils.escape(img_limpia)}" alt="{saxutils.escape(titulo)}" /></p>'
+            desc_html = f"{img_tag}\n{cuerpo_sin_img}"
+        else:
+            desc_html = cuerpo_sin_img
+
+        media_tags = ""
+        enclosure_tag = ""
+        if img_limpia:
+            url_esc = saxutils.escape(img_limpia)
+            mime = (
+                "image/png" if ".png" in img_limpia.lower()
+                else "image/webp" if ".webp" in img_limpia.lower()
                 else "image/jpeg"
             )
-            fe.enclosure(imagen_url, "102400", tipo_mime)
-            fe.media.thumbnail({"url": imagen_url, "width": "180", "height": "120"})
-            fe.media.content({"url": imagen_url, "type": tipo_mime, "medium": "image"})
-        fe.pubDate(datetime.fromisoformat(fecha_iso))
+            enclosure_tag = f'\n      <enclosure url="{url_esc}" length="102400" type="{mime}" />'
+            media_tags = (
+                f'\n      <media:thumbnail url="{url_esc}" />'
+                f'\n      <media:content url="{url_esc}" type="{mime}" medium="image" />'
+            )
 
-    fg.rss_file(ARCHIVO_XML, pretty=True)
+        item_block = (
+            "    <item>\n"
+            f"      <title>{saxutils.escape(titulo)}</title>\n"
+            f"      <link>{saxutils.escape(link_orig)}</link>\n"
+            f'      <guid isPermaLink="false">{saxutils.escape(link_orig)}</guid>\n'
+            f"      <description><![CDATA[{desc_html}]]></description>"
+            f"{enclosure_tag}"
+            f"{media_tags}\n"
+            f"      <pubDate>{pub_date_str}</pubDate>\n"
+            "    </item>"
+        )
+        items_xml.append(item_block)
+
+    ahora_str = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
+        "  <channel>\n"
+        "    <title>Noticias de Corrientes</title>\n"
+        f"    <link>{saxutils.escape(SITIO_URL)}</link>\n"
+        "    <description>Noticias de Radio Sudamericana, Diario Época, El Litoral, Radio Dos y LT7 Noticias, sin duplicados entre medios y con la fuente al final.</description>\n"
+        "    <language>es-ar</language>\n"
+        f"    <lastBuildDate>{ahora_str}</lastBuildDate>\n"
+        + "\n".join(items_xml)
+        + "\n  </channel>\n"
+        + "</rss>\n"
+    )
+
+    with open(ARCHIVO_XML, "w", encoding="utf-8") as f:
+        f.write(rss_xml)
 
 
 if __name__ == "__main__":
