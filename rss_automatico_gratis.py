@@ -47,6 +47,7 @@ PALABRAS_VACIAS = {
 BLOQUEADAS_URL = (
     "logo", "avatar", "icon", "favicon", "sprite", "banner", "publicidad",
     "ads", "pixel", "tracking", "placeholder", "default", "autor", "author",
+    "wikimedia.org",
 )
 
 
@@ -122,7 +123,7 @@ def es_url_imagen_valida(url: str) -> bool:
     if not url:
         return False
     baja = url.lower()
-    if not (baja.startswith("http://") or baja.startswith("https://")):
+    if not baja.startswith("https://"):
         return False
     if baja.endswith(".svg") or baja.endswith(".gif"):
         return False
@@ -142,7 +143,7 @@ def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
     )
     prompt = (
         "Sos editor gráfico de un portal de noticias. Devolvé ÚNICAMENTE 2 o 3 palabras "
-        "en español para buscar una fotografía real relacionada con esta noticia "
+        "en inglés para buscar una fotografía real en bancos de imágenes acorde a esta noticia "
         "(sin nombres de diarios, sin comillas ni puntos).\n"
         f"Título: {titulo}\n"
         f"Resumen: {resumen}"
@@ -168,21 +169,15 @@ def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
     return ""
 
 
-def buscar_foto_wikimedia_real(consulta: str) -> str:
+def buscar_foto_automatica_openverse(consulta: str) -> str:
     if not consulta:
         return ""
     params = urllib.parse.urlencode({
-        "action": "query",
-        "format": "json",
-        "generator": "search",
-        "gsrsearch": f"filetype:bitmap {consulta}",
-        "gsrnamespace": "6",
-        "gsrlimit": "6",
-        "prop": "imageinfo",
-        "iiprop": "url|mime|width",
-        "iiurlwidth": "640",
+        "q": consulta,
+        "page_size": "8",
+        "aspect_ratio": "wide",
     })
-    url_api = f"https://commons.wikimedia.org/w/api.php?{params}"
+    url_api = f"https://api.openverse.org/v1/images/?{params}"
     try:
         req = urllib.request.Request(
             url_api,
@@ -190,15 +185,10 @@ def buscar_foto_wikimedia_real(consulta: str) -> str:
         )
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        for info_pag in data.get("query", {}).get("pages", {}).values():
-            infos = info_pag.get("imageinfo", [])
-            if not infos:
-                continue
-            item = infos[0]
-            mime = item.get("mime", "")
-            img_url = item.get("thumburl") or item.get("url", "")
+        for item in data.get("results", []):
+            img_url = (item.get("url") or "").strip()
             ancho = int(item.get("width") or 0)
-            if mime in ("image/jpeg", "image/png", "image/webp") and ancho >= 300 and es_url_imagen_valida(img_url):
+            if ancho >= 400 and es_url_imagen_valida(img_url):
                 return img_url
     except Exception:
         pass
@@ -206,6 +196,7 @@ def buscar_foto_wikimedia_real(consulta: str) -> str:
 
 
 def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
+    # 1. Revisar si la nota original o el feed trae una imagen propia válida
     if entry is not None:
         for media in getattr(entry, "media_content", []) or []:
             url = urljoin(link, media.get("url", "").strip())
@@ -235,22 +226,18 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
                 url_meta = urljoin(link, meta["content"].strip())
                 if es_url_imagen_valida(url_meta):
                     return url_meta
-
-        for img in soup.find_all("img", limit=12):
-            src = img.get("src") or img.get("data-src") or img.get("data-lazy-src") or ""
-            url_img = urljoin(link, src.strip())
-            if es_url_imagen_valida(url_img):
-                return url_img
     except Exception:
         pass
 
+    # 2. Pedir a Gemini la consulta visual y buscar automáticamente la foto
     consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
-    foto_ia = buscar_foto_wikimedia_real(consulta_ia)
+    foto_ia = buscar_foto_automatica_openverse(consulta_ia)
     if foto_ia:
         return foto_ia
 
-    palabras = " ".join(list(extraer_palabras_clave(titulo))[:2]) or "Corrientes Argentina"
-    return buscar_foto_wikimedia_real(palabras) or buscar_foto_wikimedia_real("Corrientes Argentina")
+    # 3. Respaldo automático con palabras clave de la noticia
+    palabras = " ".join(list(extraer_palabras_clave(titulo))[:2]) or "news city"
+    return buscar_foto_automatica_openverse(palabras) or buscar_foto_automatica_openverse("city street")
 
 
 def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
