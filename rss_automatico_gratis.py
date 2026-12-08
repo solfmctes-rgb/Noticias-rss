@@ -50,7 +50,7 @@ PALABRAS_VACIAS = {
 BLOQUEADAS_URL = (
     "logo", "avatar", "icon", "favicon", "sprite", "banner", "publicidad",
     "ads", "pixel", "tracking", "placeholder", "default", "autor", "author",
-    "wikimedia.org",
+    "wikimedia.org", "staticflickr.com",
 )
 
 
@@ -146,7 +146,7 @@ def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
     )
     prompt = (
         "Sos editor gráfico de un portal de noticias. Devolvé ÚNICAMENTE 2 o 3 palabras "
-        "en inglés para buscar una fotografía real en bancos de imágenes acorde a esta noticia "
+        "en inglés para buscar una fotografía real acorde a esta noticia "
         "(sin nombres de diarios, sin comillas ni puntos).\n"
         f"Título: {titulo}\n"
         f"Resumen: {resumen}"
@@ -172,29 +172,57 @@ def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
     return ""
 
 
-def buscar_foto_automatica_openverse(consulta: str) -> str:
-    if not consulta:
+def buscar_foto_pixabay(consulta: str) -> str:
+    api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not api_key or not consulta:
         return ""
     params = urllib.parse.urlencode({
+        "key": api_key,
         "q": consulta,
-        "page_size": "8",
-        "aspect_ratio": "wide",
+        "image_type": "photo",
+        "safesearch": "true",
+        "per_page": "5",
     })
-    url_api = f"https://api.openverse.org/v1/images/?{params}"
+    url = f"https://pixabay.com/api/?{params}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "SolFMRSSBot/1.0 (https://solfm.ar)"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        for hit in data.get("hits", []):
+            img_url = (hit.get("webformatURL") or hit.get("largeImageURL") or "").strip()
+            if es_url_imagen_valida(img_url):
+                return img_url
+    except Exception as e:
+        print(f"[Aviso Pixabay] {e}")
+    return ""
+
+
+def buscar_foto_unsplash(consulta: str) -> str:
+    access_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    if not access_key or not consulta:
+        return ""
+    params = urllib.parse.urlencode({
+        "query": consulta,
+        "per_page": "3",
+        "orientation": "landscape",
+    })
+    url = f"https://api.unsplash.com/search/photos?{params}"
     try:
         req = urllib.request.Request(
-            url_api,
-            headers={"User-Agent": "SolFMRSSBot/1.0 (https://solfm.ar)"},
+            url,
+            headers={
+                "Authorization": f"Client-ID {access_key}",
+                "User-Agent": "SolFMRSSBot/1.0 (https://solfm.ar)",
+            },
         )
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8", errors="ignore"))
         for item in data.get("results", []):
-            img_url = (item.get("url") or "").strip()
-            ancho = int(item.get("width") or 0)
-            if ancho >= 400 and es_url_imagen_valida(img_url):
+            img_url = ((item.get("urls") or {}).get("regular") or "").strip()
+            if es_url_imagen_valida(img_url):
                 return img_url
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[Aviso Unsplash] {e}")
     return ""
 
 
@@ -232,12 +260,13 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
         pass
 
     consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
-    foto_ia = buscar_foto_automatica_openverse(consulta_ia)
-    if foto_ia:
-        return foto_ia
-
-    palabras = " ".join(list(extraer_palabras_clave(titulo))[:2]) or "news city"
-    return buscar_foto_automatica_openverse(palabras) or buscar_foto_automatica_openverse("city street")
+    for consulta in [consulta_ia, "news city", "argentina"]:
+        if not consulta:
+            continue
+        foto = buscar_foto_pixabay(consulta) or buscar_foto_unsplash(consulta)
+        if foto:
+            return foto
+    return ""
 
 
 def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
