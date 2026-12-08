@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Noticias de Corrientes - Redacción Amigable</title>
+    <link>https://solfm.ar</link>
+    <atom:link href="https://solfm.ar/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Noticias de Radio Sudamericana, Diario Época, El Litoral, Radio Dos y LT7 Noticias, redactadas en tono amigable, sin duplicados entre medios y con la fuente al final.</description>
+    <language>es-ar</language>
+    <lastBuildDate>Mon, 07 Dec 2026 23:19:00 -0300</lastBuildDate>
+    <generator>Sol FM 104.9 RSS Publisher</generator>
+    <item>
+      <title>Avanzan los trabajos en calles y desagües para facilitar la circulación en la ciudad</title>
+      <link>https://solfm.ar/noticias/trabajos-calles-desagues-ciudad</link>
+      <guid isPermaLink="false">solfm-20261207-101</guid>
+      <pubDate>Mon, 07 Dec 2026 22:30:00 -0300</pubDate>
+      <description><![CDATA[<p>Si andás circulando por distintos barrios de Corrientes, vas a notar cuadrillas trabajando en limpieza de desagües y mejoras viales. Son tareas pensadas para que el tránsito sea más ágil y el agua escurra mejor cuando llueve fuerte, así que conviene salir con un poquito de anticipación por las zonas intervenidas.</p><hr/><p><strong>Fuente:</strong> Radio Sudamericana</p>]]></description>
+    </item>
+    <item>
+      <title>Comercios y servicios locales organizan sus horarios pensando en las fiestas</title>
+      <link>https://solfm.ar/noticias/comercios-servicios-horarios-fiestas</link>
+      <guid isPermaLink="false">solfm-20261207-102</guid>
+      <pubDate>Mon, 07 Dec 2026 20:45:00 -0300</pubDate>
+      <description><![CDATA[<p>Se acercan las fiestas y varios negocios y espacios de atención al público ya están acomodando sus horarios para acompañar el movimiento de fin de año. Si tenés trámites o compras pendientes en el centro o en los corredores comerciales, te conviene chequear los horarios antes de salir para no encontrarte con las puertas cerradas.</p><hr/><p><strong>Fuente:</strong> Diario Época</p>]]></description>
+    </item>
+    <item>
+      <title>Cuidados simples para pasar los días de calor y prevenir molestias por mosquitos</title>
+      <link>https://solfm.ar/noticias/cuidados-calor-prevencion-mosquitos</link>
+      <guid isPermaLink="false">solfm-20261207-103</guid>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 -0300</pubDate>
+      <description><![CDATA[<p>Con las jornadas calurosas, lo mejor es cuidarse entre todos con hábitos bien prácticos: tomar bastante agua, evitar la exposición directa al sol en las horas más pesadas y revisar patios o macetas para que no quede agua acumulada. Pequeños gestos en casa ayudan un montón a prevenir problemas y a pasar el verano más tranquilos.</p><hr/><p><strong>Fuente:</strong> El Litoral</p>]]></description>
+    </item>
+    <item>
+      <title>Propuestas culturales y paseos al aire libre para disfrutar en familia</title>
+      <link>https://solfm.ar/noticias/propuestas-culturales-paseos-familia</link>
+      <guid isPermaLink="false">solfm-20261207-104</guid>
+      <pubDate>Mon, 07 Dec 2026 17:15:00 -0300</pubDate>
+      <description><![CDATA[<p>Si estás buscando un plan distinto para compartir en familia o con amigos, en distintos puntos de la provincia vienen sumándose ferias, encuentros musicales y actividades abiertas. Es una linda oportunidad para darse una vuelta, apoyar a emprendedores locales y disfrutar de un buen rato.</p><hr/><p><strong>Fuente:</strong> Radio Dos</p>]]></description>
+    </item>
+    <item>
+      <title>Novedades en servicios y atención comunitaria para tener en cuenta esta semana</title>
+      <link>https://solfm.ar/noticias/novedades-servicios-atencion-comunitaria</link>
+      <guid isPermaLink="false">solfm-20261207-105</guid>
+      <pubDate>Mon, 07 Dec 2026 15:20:00 -0300</pubDate>
+      <description><![CDATA[<p>Durante estos días se difunden recordatorios y canales de atención útiles para vecinos y familias de la provincia. Tener a mano los días, lugares y requisitos evita vueltas innecesarias y facilita resolver gestiones cotidianas de forma más sencilla.</p><hr/><p><strong>Fuente:</strong> LT7 Noticias</p>]]></description>
+    </item>
+  </channel>
+</rss>
