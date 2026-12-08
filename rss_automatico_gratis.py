@@ -6,6 +6,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urljoin
 
 import feedparser
 from bs4 import BeautifulSoup
@@ -25,7 +26,15 @@ ARCHIVO_XML = "rss.xml"
 DB_FILE = "noticias_corrientes.db"
 VENTANA_DUPLICADOS_HORAS = 36
 
-IMAGEN_RESPALDO = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg"
+HEADERS_WEB = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "es-AR,es;q=0.9",
+}
 
 PALABRAS_VACIAS = {
     "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al",
@@ -34,6 +43,12 @@ PALABRAS_VACIAS = {
     "como", "mas", "más", "ya", "hoy", "ayer", "nuevo", "nueva",
     "corrientes", "provincia", "local", "locales", "nota", "informe"
 }
+
+BLOQUEADAS_URL = (
+    "logo", "avatar", "icon", "favicon", "sprite", "banner", "publicidad",
+    "ads", "pixel", "tracking", "placeholder", "default", "autor", "author",
+    "patrullero_policia", "hospital_building_icon"
+)
 
 
 def init_db():
@@ -52,6 +67,10 @@ def init_db():
             fecha_iso TEXT
         )
     """)
+    cur.execute("PRAGMA table_info(noticias)")
+    columnas = {fila[1] for fila in cur.fetchall()}
+    if "imagen_url" not in columnas:
+        cur.execute("ALTER TABLE noticias ADD COLUMN imagen_url TEXT")
     conn.commit()
     return conn
 
@@ -100,7 +119,20 @@ def limpiar_nombre_medio_del_texto(texto: str, nombre_medio: str) -> str:
     return re.sub(r"\s+", " ", limpio).strip()
 
 
-def ordenar_busqueda_imagen_con_gemini(titulo: str, resumen: str) -> str:
+def es_url_imagen_valida(url: str) -> bool:
+    if not url:
+        return False
+    baja = url.lower()
+    if not (baja.startswith("http://") or baja.startswith("https://")):
+        return False
+    if baja.endswith(".svg") or baja.endswith(".gif"):
+        return False
+    if any(b in baja for b in BLOQUEADAS_URL):
+        return False
+    return True
+
+
+def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return ""
@@ -110,15 +142,15 @@ def ordenar_busqueda_imagen_con_gemini(titulo: str, resumen: str) -> str:
         f"gemini-2.5-flash:generateContent?key={urllib.parse.quote(api_key)}"
     )
     prompt = (
-        "Sos editor gráfico de noticias. Leé este título y resumen y devolvé "
-        "ÚNICAMENTE una frase corta de 2 a 4 palabras que describa la foto o escena "
-        "más relacionada con la noticia (sin nombres de diarios, sin comillas ni explicaciones).\n"
+        "Sos editor gráfico de un portal de noticias. Devolvé ÚNICAMENTE 2 o 3 palabras "
+        "en español para buscar una fotografía real relacionada con esta noticia "
+        "(sin nombres de diarios, sin comillas ni puntos).\n"
         f"Título: {titulo}\n"
         f"Resumen: {resumen}"
     )
     cuerpo = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 25},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 20},
     }
     req = urllib.request.Request(
         endpoint,
@@ -127,28 +159,29 @@ def ordenar_busqueda_imagen_con_gemini(titulo: str, resumen: str) -> str:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             datos = json.loads(resp.read().decode("utf-8", errors="ignore"))
         partes = datos.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         if partes:
-            texto = partes[0].get("text", "").strip().strip('"').strip("'")
-            return re.sub(r"\s+", " ", texto)
+            return re.sub(r"\s+", " ", partes[0].get("text", "").strip().strip('"').strip("'"))
     except Exception as e:
-        print(f"[Aviso IA] No se pudo consultar Gemini: {e}")
+        print(f"[Aviso Gemini] {e}")
     return ""
 
 
-def buscar_imagen_por_consulta(consulta: str, titulo_fallback: str) -> str:
-    busqueda = consulta.strip() or " ".join(list(extraer_palabras_clave(titulo_fallback))[:2]) or "corrientes argentina"
+def buscar_foto_wikimedia_real(consulta: str) -> str:
+    if not consulta:
+        return ""
     params = urllib.parse.urlencode({
         "action": "query",
         "format": "json",
         "generator": "search",
-        "gsrsearch": busqueda,
+        "gsrsearch": f"filetype:bitmap {consulta}",
         "gsrnamespace": "6",
         "gsrlimit": "6",
         "prop": "imageinfo",
         "iiprop": "url|mime|width",
+        "iiurlwidth": "640",
     })
     url_api = f"https://commons.wikimedia.org/w/api.php?{params}"
     try:
@@ -164,23 +197,69 @@ def buscar_imagen_por_consulta(consulta: str, titulo_fallback: str) -> str:
                 continue
             item = infos[0]
             mime = item.get("mime", "")
-            img_url = item.get("url", "")
+            img_url = item.get("thumburl") or item.get("url", "")
             ancho = int(item.get("width") or 0)
-            baja = img_url.lower()
-            if (
-                mime in ("image/jpeg", "image/png", "image/webp")
-                and ancho >= 300
-                and not any(x in baja for x in ("logo", "icon", "flag", "map", "coat_of_arms"))
-            ):
+            if mime in ("image/jpeg", "image/png", "image/webp") and ancho >= 300 and es_url_imagen_valida(img_url):
                 return img_url
     except Exception:
         pass
-    return IMAGEN_RESPALDO
+    return ""
+
+
+def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
+    # 1. Buscar primero en el feed RSS del medio
+    if entry is not None:
+        for media in getattr(entry, "media_content", []) or []:
+            url = urljoin(link, media.get("url", "").strip())
+            if es_url_imagen_valida(url):
+                return url
+
+        for thumb in getattr(entry, "media_thumbnail", []) or []:
+            url = urljoin(link, thumb.get("url", "").strip())
+            if es_url_imagen_valida(url):
+                return url
+
+        for enc in getattr(entry, "enclosures", []) or []:
+            url = urljoin(link, (enc.get("href") or enc.get("url", "")).strip())
+            tipo = enc.get("type", "")
+            if es_url_imagen_valida(url) and ("image" in tipo or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", url, re.I)):
+                return url
+
+    # 2. Buscar la imagen principal (og:image / twitter:image / img) dentro de la nota original
+    try:
+        req = urllib.request.Request(link, headers=HEADERS_WEB)
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            pagina = resp.read().decode("utf-8", errors="ignore")
+        soup = BeautifulSoup(pagina, "html.parser")
+
+        for attr, val in [("property", "og:image"), ("name", "twitter:image"), ("property", "twitter:image")]:
+            meta = soup.find("meta", attrs={attr: val})
+            if meta and meta.get("content"):
+                url_meta = urljoin(link, meta["content"].strip())
+                if es_url_imagen_valida(url_meta):
+                    return url_meta
+
+        for img in soup.find_all("img", limit=12):
+            src = img.get("src") or img.get("data-src") or img.get("data-lazy-src") or ""
+            url_img = urljoin(link, src.strip())
+            if es_url_imagen_valida(url_img):
+                return url_img
+    except Exception:
+        pass
+
+    # 3. Si el medio bloqueó la foto, pedirle a Gemini qué buscar y traer una foto real
+    consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
+    foto_ia = buscar_foto_wikimedia_real(consulta_ia)
+    if foto_ia:
+        return foto_ia
+
+    palabras = " ".join(list(extraer_palabras_clave(titulo))[:2]) or "Corrientes Argentina"
+    return buscar_foto_wikimedia_real(palabras) or buscar_foto_wikimedia_real("Corrientes Argentina")
 
 
 def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
     bloque_img = (
-        f'<p><img src="{imagen_url}" alt="{titulo}" width="160" style="width:160px;max-width:100%;height:auto;float:left;margin:0 12px 8px 0;"/></p>'
+        f'<p><img src="{imagen_url}" alt="{titulo}" width="180" style="width:180px;max-width:100%;height:auto;float:left;margin:0 12px 8px 0;"/></p>'
         if imagen_url else ""
     )
     return (
@@ -190,16 +269,38 @@ def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -
     )
 
 
+def reparar_noticias_sin_imagen(conn, cur):
+    cur.execute("SELECT id, link_original, fuente, titulo_final, contenido_final, imagen_url FROM noticias")
+    filas = cur.fetchall()
+    reparadas = 0
+    for id_not, link, fuente, titulo, contenido, img_actual in filas:
+        if img_actual and es_url_imagen_valida(img_actual):
+            continue
+        resumen_limpio = limpiar_texto(re.sub(r"Fuente:\s*.*$", "", contenido or ""))
+        nueva_img = obtener_imagen_noticia(None, link, titulo, resumen_limpio)
+        if nueva_img:
+            nuevo_cuerpo = armar_cuerpo_html(titulo, resumen_limpio, fuente, nueva_img)
+            cur.execute(
+                "UPDATE noticias SET imagen_url = ?, contenido_final = ? WHERE id = ?",
+                (nueva_img, nuevo_cuerpo, id_not),
+            )
+            reparadas += 1
+    if reparadas:
+        conn.commit()
+        print(f"[Imágenes reparadas] {reparadas} noticias existentes actualizadas con foto.")
+
+
 def ejecutar_actualizacion():
     conn = init_db()
     cur = conn.cursor()
+    reparar_noticias_sin_imagen(conn, cur)
     agregadas = 0
 
     for medio in FUENTES_MEDIOS:
         nombre_medio = medio["nombre"]
         url_feed = medio["url"]
         try:
-            feed = feedparser.parse(url_feed)
+            feed = feedparser.parse(url_feed, request_headers=HEADERS_WEB)
         except Exception as e:
             print(f"[Aviso] No se pudo leer {nombre_medio}: {e}")
             continue
@@ -226,8 +327,7 @@ def ejecutar_actualizacion():
             if not resumen_limpio:
                 resumen_limpio = f"Leé la nota completa en {link}"
 
-            consulta_ia = ordenar_busqueda_imagen_con_gemini(titulo_limpio, resumen_limpio)
-            imagen_url = buscar_imagen_por_consulta(consulta_ia, titulo_limpio)
+            imagen_url = obtener_imagen_noticia(entry, link, titulo_limpio, resumen_limpio)
             cuerpo_final = armar_cuerpo_html(titulo_limpio, resumen_limpio, nombre_medio, imagen_url)
 
             keywords_str = ",".join(sorted(extraer_palabras_clave(titulo_orig)))
@@ -243,7 +343,7 @@ def ejecutar_actualizacion():
             ))
             conn.commit()
             agregadas += 1
-            print(f"[Publicada] ({nombre_medio}) {titulo_limpio} | IA: '{consulta_ia}' -> {imagen_url}")
+            print(f"[Publicada] ({nombre_medio}) {titulo_limpio} | Img: {imagen_url}")
 
     generar_rss(cur)
     conn.close()
@@ -252,6 +352,7 @@ def ejecutar_actualizacion():
 
 def generar_rss(cur):
     fg = FeedGenerator()
+    fg.load_extension("media")
     fg.id(FEED_PUBLICO_URL)
     fg.title("Noticias de Corrientes")
     fg.link(href=SITIO_URL, rel="alternate")
@@ -266,13 +367,20 @@ def generar_rss(cur):
         LIMIT 30
     """)
     for link_orig, titulo, cuerpo, imagen_url, fecha_iso in cur.fetchall():
-        img_final = imagen_url or IMAGEN_RESPALDO
         fe = fg.add_entry()
         fe.id(link_orig)
         fe.title(titulo)
         fe.link(href=link_orig)
         fe.description(cuerpo)
-        fe.enclosure(img_final, "102400", "image/jpeg")
+        if imagen_url:
+            tipo_mime = (
+                "image/png" if ".png" in imagen_url.lower()
+                else "image/webp" if ".webp" in imagen_url.lower()
+                else "image/jpeg"
+            )
+            fe.enclosure(imagen_url, "102400", tipo_mime)
+            fe.media.thumbnail({"url": imagen_url, "width": "180", "height": "120"})
+            fe.media.content({"url": imagen_url, "type": tipo_mime, "medium": "image"})
         fe.pubDate(datetime.fromisoformat(fecha_iso))
 
     fg.rss_file(ARCHIVO_XML, pretty=True)
