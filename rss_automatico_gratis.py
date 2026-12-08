@@ -25,6 +25,16 @@ ARCHIVO_XML = "rss.xml"
 DB_FILE = "noticias_corrientes.db"
 VENTANA_DUPLICADOS_HORAS = 36
 
+HEADERS_NAVEGADOR = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "es-AR,es;q=0.9",
+}
+
 PALABRAS_VACIAS = {
     "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al",
     "en", "por", "para", "con", "sin", "sobre", "entre", "hasta", "desde",
@@ -36,37 +46,47 @@ PALABRAS_VACIAS = {
 TEMAS_NOTICIA = {
     "policiales": {
         "palabras": {"policia", "policial", "robo", "delito", "detenido", "fiscalia", "justicia", "comisaria", "secuestro", "allanamiento", "homicidio", "estafa"},
-        "etiqueta_busqueda": "policia operativo seguridad noticia",
+        "consulta": "policia patrullero seguridad",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg",
     },
     "transito": {
         "palabras": {"accidente", "choque", "siniestro", "ruta", "transito", "auto", "moto", "camion", "avenida", "puente", "vial"},
-        "etiqueta_busqueda": "transito ruta calle vehiculo noticia",
+        "consulta": "ruta puente transito",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Puente_General_Belgrano_Corrientes.jpg/640px-Puente_General_Belgrano_Corrientes.jpg",
     },
     "salud": {
         "palabras": {"salud", "hospital", "medico", "medica", "paciente", "enfermedad", "dengue", "vacuna", "atencion", "clinica", "emergencia"},
-        "etiqueta_busqueda": "hospital salud medicina atencion",
+        "consulta": "hospital medicina salud",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg",
     },
     "clima": {
         "palabras": {"lluvia", "tormenta", "clima", "alerta", "rio", "creciente", "inundacion", "calor", "viento", "pronostico"},
-        "etiqueta_busqueda": "clima lluvia tormenta rio",
+        "consulta": "tormenta lluvia rio parana",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg",
     },
     "politica_gestion": {
         "palabras": {"gobierno", "municipalidad", "intendente", "gobernador", "legislatura", "senado", "diputados", "obra", "obras", "gestion", "decreto", "presupuesto"},
-        "etiqueta_busqueda": "gobierno obras publicas institucional",
+        "consulta": "casa de gobierno corrientes",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg",
     },
     "economia": {
         "palabras": {"economia", "precio", "precios", "comercio", "empleo", "trabajo", "salario", "sueldo", "banco", "inflacion", "mercado", "turismo"},
-        "etiqueta_busqueda": "comercio economia trabajo ciudad",
+        "consulta": "peatonal junin corrientes comercio",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg",
     },
     "deportes": {
         "palabras": {"futbol", "deporte", "deportes", "seleccion", "mundial", "liga", "torneo", "partido", "club", "basquet", "tenis"},
-        "etiqueta_busqueda": "deporte futbol estadio partido",
+        "consulta": "futbol estadio pelota",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Football_iu_1996.jpg/640px-Football_iu_1996.jpg",
     },
     "educacion_comunidad": {
         "palabras": {"escuela", "escuelas", "docente", "docentes", "universidad", "alumno", "alumnos", "barrio", "vecinos", "familia", "festival", "cultura"},
-        "etiqueta_busqueda": "escuela comunidad vecinos actividad",
+        "consulta": "corrientes ciudad plaza",
+        "respaldo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg",
     },
 }
+
+IMAGEN_GENERAL_CORRIENTES = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg"
 
 BLOQUEADAS_URL = (
     "logo", "avatar", "icon", "favicon", "sprite", "banner", "publicidad",
@@ -111,10 +131,7 @@ def normalizar_sin_acentos(texto: str) -> str:
 
 def extraer_palabras_clave(titulo: str) -> set[str]:
     limpio = normalizar_sin_acentos(titulo)
-    return {
-        p for p in limpio.split()
-        if len(p) > 3 and p not in PALABRAS_VACIAS
-    }
+    return {p for p in limpio.split() if len(p) > 3 and p not in PALABRAS_VACIAS}
 
 
 def detectar_tema_noticia(titulo: str, resumen: str) -> tuple[str, set[str]]:
@@ -168,7 +185,7 @@ def es_url_imagen_valida(url: str) -> bool:
         return False
     if any(b in baja for b in BLOQUEADAS_URL):
         return False
-    return True
+    return url.startswith("http://") or url.startswith("https://")
 
 
 def puntuar_candidata_imagen(url: str, alt_o_epigrafe: str, palabras_clave: set[str], tokens_tema: set[str]) -> int:
@@ -176,10 +193,8 @@ def puntuar_candidata_imagen(url: str, alt_o_epigrafe: str, palabras_clave: set[
     contexto_norm = normalizar_sin_acentos(f"{url} {alt_o_epigrafe}")
     tokens_ctx = set(contexto_norm.split())
 
-    coinc_kw = len(palabras_clave.intersection(tokens_ctx))
-    coinc_tema = len(tokens_tema.intersection(tokens_ctx))
-    puntaje += coinc_kw * 15
-    puntaje += coinc_tema * 10
+    puntaje += len(palabras_clave.intersection(tokens_ctx)) * 15
+    puntaje += len(tokens_tema.intersection(tokens_ctx)) * 10
 
     if re.search(r"(foto|nota|noticia|articulo|article|upload|uploads|images|img|media)", url.lower()):
         puntaje += 5
@@ -188,12 +203,14 @@ def puntuar_candidata_imagen(url: str, alt_o_epigrafe: str, palabras_clave: set[
     return puntaje
 
 
-def buscar_imagen_en_wikimedia_por_tema(titulo: str, tema: str) -> str:
+def buscar_imagen_tematica_wikimedia(titulo: str, tema: str) -> str:
     palabras = [p for p in extraer_palabras_clave(titulo) if p not in {"corrientes", "argentina"}]
-    if tema != "general" and tema in TEMAS_NOTICIA:
-        consulta = f"{TEMAS_NOTICIA[tema]['etiqueta_busqueda']} {' '.join(palabras[:2])}".strip()
+    if tema in TEMAS_NOTICIA:
+        consulta = f"{TEMAS_NOTICIA[tema]['consulta']} {' '.join(palabras[:1])}".strip()
+        respaldo = TEMAS_NOTICIA[tema]["respaldo"]
     else:
-        consulta = f"{' '.join(palabras[:3])} noticia".strip() or "noticia ciudad"
+        consulta = f"{' '.join(palabras[:2])} argentina".strip() or "corrientes argentina"
+        respaldo = IMAGEN_GENERAL_CORRIENTES
 
     params = urllib.parse.urlencode({
         "action": "query",
@@ -203,7 +220,7 @@ def buscar_imagen_en_wikimedia_por_tema(titulo: str, tema: str) -> str:
         "gsrnamespace": "6",
         "gsrlimit": "6",
         "prop": "imageinfo",
-        "iiprop": "url|mime|width|height",
+        "iiprop": "url|mime|width",
     })
     url_api = f"https://commons.wikimedia.org/w/api.php?{params}"
     try:
@@ -213,8 +230,7 @@ def buscar_imagen_en_wikimedia_por_tema(titulo: str, tema: str) -> str:
         )
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        paginas = data.get("query", {}).get("pages", {})
-        for info_pag in paginas.values():
+        for info_pag in data.get("query", {}).get("pages", {}).values():
             infos = info_pag.get("imageinfo", [])
             if not infos:
                 continue
@@ -226,7 +242,7 @@ def buscar_imagen_en_wikimedia_por_tema(titulo: str, tema: str) -> str:
                 return img_url
     except Exception:
         pass
-    return ""
+    return respaldo
 
 
 def obtener_imagen_relacionada(entry, link: str, titulo: str, resumen: str) -> str:
@@ -234,23 +250,26 @@ def obtener_imagen_relacionada(entry, link: str, titulo: str, resumen: str) -> s
     tema, tokens_tema = detectar_tema_noticia(titulo, resumen)
     candidatas: list[tuple[int, str]] = []
 
-    for media in getattr(entry, "media_content", []) or []:
-        url = urljoin(link, media.get("url", "").strip())
-        if es_url_imagen_valida(url):
-            alt = limpiar_texto(media.get("description", "") or media.get("title", ""))
-            candidatas.append((puntuar_candidata_imagen(url, alt, palabras_clave, tokens_tema) + 8, url))
+    if entry is not None:
+        for media in getattr(entry, "media_content", []) or []:
+            url = urljoin(link, media.get("url", "").strip())
+            if es_url_imagen_valida(url):
+                alt = limpiar_texto(media.get("description", "") or media.get("title", ""))
+                candidatas.append((puntuar_candidata_imagen(url, alt, palabras_clave, tokens_tema) + 8, url))
 
-    for enc in getattr(entry, "enclosures", []) or []:
-        url = urljoin(link, (enc.get("href") or enc.get("url", "")).strip())
-        tipo = enc.get("type", "")
-        if es_url_imagen_valida(url) and ("image" in tipo or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", url, re.I)):
-            candidatas.append((puntuar_candidata_imagen(url, "", palabras_clave, tokens_tema) + 6, url))
+        for thumb in getattr(entry, "media_thumbnail", []) or []:
+            url = urljoin(link, thumb.get("url", "").strip())
+            if es_url_imagen_valida(url):
+                candidatas.append((puntuar_candidata_imagen(url, "", palabras_clave, tokens_tema) + 6, url))
+
+        for enc in getattr(entry, "enclosures", []) or []:
+            url = urljoin(link, (enc.get("href") or enc.get("url", "")).strip())
+            tipo = enc.get("type", "")
+            if es_url_imagen_valida(url) and ("image" in tipo or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", url, re.I)):
+                candidatas.append((puntuar_candidata_imagen(url, "", palabras_clave, tokens_tema) + 6, url))
 
     try:
-        req = urllib.request.Request(
-            link,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; SolFMRSSBot/1.0)"},
-        )
+        req = urllib.request.Request(link, headers=HEADERS_NAVEGADOR)
         with urllib.request.urlopen(req, timeout=8) as resp:
             pagina = resp.read().decode("utf-8", errors="ignore")
         soup = BeautifulSoup(pagina, "html.parser")
@@ -260,7 +279,7 @@ def obtener_imagen_relacionada(entry, link: str, titulo: str, resumen: str) -> s
             if meta and meta.get("content"):
                 url_meta = urljoin(link, meta["content"].strip())
                 if es_url_imagen_valida(url_meta):
-                    candidatas.append((puntuar_candidata_imagen(url_meta, titulo, palabras_clave, tokens_tema) + 10, url_meta))
+                    candidatas.append((puntuar_candidata_imagen(url_meta, titulo, palabras_clave, tokens_tema) + 12, url_meta))
 
         for img in soup.find_all("img", limit=18):
             src = img.get("src") or img.get("data-src") or img.get("data-lazy-src") or ""
@@ -273,34 +292,66 @@ def obtener_imagen_relacionada(entry, link: str, titulo: str, resumen: str) -> s
                 epigrafe = padre_fig.find("figcaption")
                 if epigrafe:
                     alt_texto = f"{alt_texto} {limpiar_texto(epigrafe.get_text())}"
-            puntaje = puntuar_candidata_imagen(src, alt_texto, palabras_clave, tokens_tema)
-            candidatas.append((puntaje, src))
+            candidatas.append((puntuar_candidata_imagen(src, alt_texto, palabras_clave, tokens_tema), src))
     except Exception:
         pass
 
     if candidatas:
         candidatas.sort(key=lambda x: x[0], reverse=True)
-        mejor_puntaje, mejor_url = candidatas[0]
-        if mejor_puntaje >= 5:
-            return mejor_url
+        if candidatas[0][0] >= 5:
+            return candidatas[0][1]
 
-    img_tematica = buscar_imagen_en_wikimedia_por_tema(titulo, tema)
+    img_tematica = buscar_imagen_tematica_wikimedia(titulo, tema)
     if img_tematica:
         return img_tematica
 
-    return candidatas[0][1] if candidatas else ""
+    return candidatas[0][1] if candidatas else IMAGEN_GENERAL_CORRIENTES
+
+
+def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
+    bloque_img = (
+        f'<p><img src="{imagen_url}" alt="{titulo}" width="640" style="max-width:100%;height:auto;display:block;"/></p>'
+        if imagen_url else ""
+    )
+    return (
+        f"{bloque_img}"
+        f"<p>{resumen}</p>"
+        f"<hr/>"
+        f"<p><strong>Fuente:</strong> {fuente}</p>"
+    )
+
+
+def completar_imagenes_faltantes(conn, cur):
+    cur.execute("""
+        SELECT id, link_original, fuente, titulo_final, contenido_final, imagen_url
+        FROM noticias
+        WHERE imagen_url IS NULL OR imagen_url = ''
+    """)
+    filas = cur.fetchall()
+    for id_not, link, fuente, titulo, contenido, _ in filas:
+        resumen_limpio = limpiar_texto(re.sub(r"Fuente:\s*.*$", "", contenido or ""))
+        img_url = obtener_imagen_relacionada(None, link, titulo, resumen_limpio)
+        nuevo_cuerpo = armar_cuerpo_html(titulo, resumen_limpio, fuente, img_url)
+        cur.execute(
+            "UPDATE noticias SET imagen_url = ?, contenido_final = ? WHERE id = ?",
+            (img_url, nuevo_cuerpo, id_not),
+        )
+    if filas:
+        conn.commit()
+        print(f"[Imágenes completadas] Se agregaron miniaturas a {len(filas)} noticias existentes.")
 
 
 def ejecutar_actualizacion():
     conn = init_db()
     cur = conn.cursor()
+    completar_imagenes_faltantes(conn, cur)
     agregadas = 0
 
     for medio in FUENTES_MEDIOS:
         nombre_medio = medio["nombre"]
         url_feed = medio["url"]
         try:
-            feed = feedparser.parse(url_feed)
+            feed = feedparser.parse(url_feed, request_headers=HEADERS_NAVEGADOR)
         except Exception as e:
             print(f"[Aviso] No se pudo leer {nombre_medio}: {e}")
             continue
@@ -328,16 +379,10 @@ def ejecutar_actualizacion():
                 resumen_limpio = f"Leé la nota completa en {link}"
 
             imagen_url = obtener_imagen_relacionada(entry, link, titulo_limpio, resumen_limpio)
-            bloque_img = f'<p><img src="{imagen_url}" alt="{titulo_limpio}" style="max-width:100%;height:auto;"/></p>' if imagen_url else ""
+            cuerpo_final = armar_cuerpo_html(titulo_limpio, resumen_limpio, nombre_medio, imagen_url)
 
             keywords_str = ",".join(sorted(extraer_palabras_clave(titulo_orig)))
             fecha_ahora = datetime.now(timezone.utc).isoformat()
-            cuerpo_final = (
-                f"{bloque_img}"
-                f"<p>{resumen_limpio}</p>"
-                f"<hr/>"
-                f"<p><strong>Fuente:</strong> {nombre_medio}</p>"
-            )
 
             cur.execute("""
                 INSERT INTO noticias
@@ -349,7 +394,7 @@ def ejecutar_actualizacion():
             ))
             conn.commit()
             agregadas += 1
-            print(f"[Publicada] ({nombre_medio}) {titulo_limpio} | Img: {imagen_url or 'Sin imagen'}")
+            print(f"[Publicada] ({nombre_medio}) {titulo_limpio} | Img: {imagen_url}")
 
     generar_rss(cur)
     conn.close()
@@ -358,6 +403,7 @@ def ejecutar_actualizacion():
 
 def generar_rss(cur):
     fg = FeedGenerator()
+    fg.load_extension("media")
     fg.id(FEED_PUBLICO_URL)
     fg.title("Noticias de Corrientes")
     fg.link(href=SITIO_URL, rel="alternate")
@@ -378,8 +424,14 @@ def generar_rss(cur):
         fe.link(href=link_orig)
         fe.description(cuerpo)
         if imagen_url:
-            tipo_mime = "image/png" if imagen_url.lower().endswith(".png") else "image/webp" if imagen_url.lower().endswith(".webp") else "image/jpeg"
-            fe.enclosure(imagen_url, "0", tipo_mime)
+            tipo_mime = (
+                "image/png" if imagen_url.lower().endswith(".png")
+                else "image/webp" if imagen_url.lower().endswith(".webp")
+                else "image/jpeg"
+            )
+            fe.enclosure(imagen_url, "102400", tipo_mime)
+            fe.media.thumbnail({"url": imagen_url, "width": "640", "height": "360"})
+            fe.media.content({"url": imagen_url, "type": tipo_mime, "medium": "image"})
         fe.pubDate(datetime.fromisoformat(fecha_iso))
 
     fg.rss_file(ARCHIVO_XML, pretty=True)
