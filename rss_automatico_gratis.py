@@ -18,6 +18,9 @@ FUENTES_MEDIOS = [
     {"nombre": "El Litoral", "url": "https://www.ellitoral.com.ar/rss/"},
     {"nombre": "Radio Dos", "url": "https://www.radiodos.com.ar/rss/"},
     {"nombre": "LT7 Noticias", "url": "https://www.lt7noticias.com/feed/"},
+    {"nombre": "La Nación", "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"},
+    {"nombre": "Clarín", "url": "https://www.clarin.com/rss/lo-ultimo/"},
+    {"nombre": "Perfil", "url": "https://www.perfil.com/feed"},
 ]
 
 SITIO_URL = "https://solfm.ar"
@@ -196,7 +199,6 @@ def buscar_foto_automatica_openverse(consulta: str) -> str:
 
 
 def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
-    # 1. Revisar si la nota original o el feed trae una imagen propia válida
     if entry is not None:
         for media in getattr(entry, "media_content", []) or []:
             url = urljoin(link, media.get("url", "").strip())
@@ -229,13 +231,11 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
     except Exception:
         pass
 
-    # 2. Pedir a Gemini la consulta visual y buscar automáticamente la foto
     consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
     foto_ia = buscar_foto_automatica_openverse(consulta_ia)
     if foto_ia:
         return foto_ia
 
-    # 3. Respaldo automático con palabras clave de la noticia
     palabras = " ".join(list(extraer_palabras_clave(titulo))[:2]) or "news city"
     return buscar_foto_automatica_openverse(palabras) or buscar_foto_automatica_openverse("city street")
 
@@ -388,9 +388,9 @@ def generar_rss(cur):
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
         "  <channel>\n"
-        "    <title>Noticias de Corrientes</title>\n"
+        "    <title>Noticias de Corrientes y Argentina</title>\n"
         f"    <link>{saxutils.escape(SITIO_URL)}</link>\n"
-        "    <description>Noticias de Radio Sudamericana, Diario Época, El Litoral, Radio Dos y LT7 Noticias, sin duplicados entre medios y con la fuente al final.</description>\n"
+        "    <description>Noticias de Corrientes y nacionales sin duplicados entre medios y con la fuente al final.</description>\n"
         "    <language>es-ar</language>\n"
         f"    <lastBuildDate>{ahora_str}</lastBuildDate>\n"
         + "\n".join(items_xml)
