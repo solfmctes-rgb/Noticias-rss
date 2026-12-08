@@ -1,47 +1,97 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>Noticias de Corrientes - Redacción Amigable</title>
-    <link>https://solfm.ar</link>
-    <atom:link href="https://solfm.ar/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Noticias de Radio Sudamericana, Diario Época, El Litoral, Radio Dos y LT7 Noticias, redactadas en tono amigable, sin duplicados entre medios y con la fuente al final.</description>
+    <title>Noticias de Corrientes</title>
+    <link>https://solfmctes-rgb.github.io/Noticias-rss/rss.xml</link>
+    <description>Noticias de Radio Sudamericana, Diario Época, El Litoral, Radio Dos y LT7 Noticias, sin duplicados entre medios y con la fuente al final.</description>
+    <atom:link href="https://solfmctes-rgb.github.io/Noticias-rss/rss.xml" rel="self"/>
+    <docs>http://www.rssboard.org/rss-specification</docs>
+    <generator>python-feedgen</generator>
     <language>es-ar</language>
-    <lastBuildDate>Mon, 07 Dec 2026 23:19:00 -0300</lastBuildDate>
-    <generator>Sol FM 104.9 RSS Publisher</generator>
+    <lastBuildDate>Tue, 08 Dec 2026 03:25:55 +0000</lastBuildDate>
     <item>
-      <title>Avanzan los trabajos en calles y desagües para facilitar la circulación en la ciudad</title>
-      <link>https://solfm.ar/noticias/trabajos-calles-desagues-ciudad</link>
-      <guid isPermaLink="false">solfm-20261207-101</guid>
-      <pubDate>Mon, 07 Dec 2026 22:30:00 -0300</pubDate>
-      <description><![CDATA[<p>Si andás circulando por distintos barrios de Corrientes, vas a notar cuadrillas trabajando en limpieza de desagües y mejoras viales. Son tareas pensadas para que el tránsito sea más ágil y el agua escurra mejor cuando llueve fuerte, así que conviene salir con un poquito de anticipación por las zonas intervenidas.</p><hr/><p><strong>Fuente:</strong> Radio Sudamericana</p>]]></description>
+      <title>Insólito: Palmeiras se olvidó del "Flaco" López antes de viajar</title>
+      <link>https://www.diarioepoca.com/1397135-insolito-palmeiras-se-olvido-del-flaco-lopez-antes-de-viajar?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El delantero correntino se demoró en el hotel en Brasilia y el micro partió sin él rumbo a Qatar. Tuvo que llegar al aeropuerto en una camioneta particular.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397135-insolito-palmeiras-se-olvido-del-flaco-lopez-antes-de-viajar?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:54 +0000</pubDate>
     </item>
     <item>
-      <title>Comercios y servicios locales organizan sus horarios pensando en las fiestas</title>
-      <link>https://solfm.ar/noticias/comercios-servicios-horarios-fiestas</link>
-      <guid isPermaLink="false">solfm-20261207-102</guid>
-      <pubDate>Mon, 07 Dec 2026 20:45:00 -0300</pubDate>
-      <description><![CDATA[<p>Se acercan las fiestas y varios negocios y espacios de atención al público ya están acomodando sus horarios para acompañar el movimiento de fin de año. Si tenés trámites o compras pendientes en el centro o en los corredores comerciales, te conviene chequear los horarios antes de salir para no encontrarte con las puertas cerradas.</p><hr/><p><strong>Fuente:</strong> Diario Época</p>]]></description>
+      <title>Echaron a un juvenil de Independiente por festejar la goleada River</title>
+      <link>https://www.diarioepoca.com/1397134-echaron-a-un-juvenil-de-independiente-por-festejar-la-goleada-river?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;Neyen Rivarola, de Séptima División, se burló en Instagram tras el 6-1 de River en el Monumental. La dirigencia decidió expulsarlo del club.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397134-echaron-a-un-juvenil-de-independiente-por-festejar-la-goleada-river?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:54 +0000</pubDate>
     </item>
     <item>
-      <title>Cuidados simples para pasar los días de calor y prevenir molestias por mosquitos</title>
-      <link>https://solfm.ar/noticias/cuidados-calor-prevencion-mosquitos</link>
-      <guid isPermaLink="false">solfm-20261207-103</guid>
-      <pubDate>Mon, 07 Dec 2026 19:00:00 -0300</pubDate>
-      <description><![CDATA[<p>Con las jornadas calurosas, lo mejor es cuidarse entre todos con hábitos bien prácticos: tomar bastante agua, evitar la exposición directa al sol en las horas más pesadas y revisar patios o macetas para que no quede agua acumulada. Pequeños gestos en casa ayudan un montón a prevenir problemas y a pasar el verano más tranquilos.</p><hr/><p><strong>Fuente:</strong> El Litoral</p>]]></description>
+      <title>Buscaban a un hombre por abuso sexual y lo encontraron en una zona de montes</title>
+      <link>https://www.diarioepoca.com/1397127-buscaban-a-un-hombre-por-abuso-sexual-y-lo-encontraron-en-una-zona-de-montes?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;Un hombre de 33 años identificado como José Raúl P. alias "Charly", fue aprehendido este lunes por la mañana en el paraje Toro Pichay, en Berón de Astrada, durante un operativo de búsqueda y rastrillaje realizado en distintos establecimientos rurales.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397127-buscaban-a-un-hombre-por-abuso-sexual-y-lo-encontraron-en-una-zona-de-montes?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:54 +0000</pubDate>
     </item>
     <item>
-      <title>Propuestas culturales y paseos al aire libre para disfrutar en familia</title>
-      <link>https://solfm.ar/noticias/propuestas-culturales-paseos-familia</link>
-      <guid isPermaLink="false">solfm-20261207-104</guid>
-      <pubDate>Mon, 07 Dec 2026 17:15:00 -0300</pubDate>
-      <description><![CDATA[<p>Si estás buscando un plan distinto para compartir en familia o con amigos, en distintos puntos de la provincia vienen sumándose ferias, encuentros musicales y actividades abiertas. Es una linda oportunidad para darse una vuelta, apoyar a emprendedores locales y disfrutar de un buen rato.</p><hr/><p><strong>Fuente:</strong> Radio Dos</p>]]></description>
+      <title>Duki anunció una gira nacional en Argentina: 23 provincias, 23 shows</title>
+      <link>https://www.diarioepoca.com/1397133-duki-anuncio-una-gira-nacional-en-argentina-23-provincias-23-shows?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;Tras los rumores de las últimas horas, la productora Dale Play Live confirmó la gira nacional con una imagen de un pasaporte argentino.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397133-duki-anuncio-una-gira-nacional-en-argentina-23-provincias-23-shows?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:54 +0000</pubDate>
     </item>
     <item>
-      <title>Novedades en servicios y atención comunitaria para tener en cuenta esta semana</title>
-      <link>https://solfm.ar/noticias/novedades-servicios-atencion-comunitaria</link>
-      <guid isPermaLink="false">solfm-20261207-105</guid>
-      <pubDate>Mon, 07 Dec 2026 15:20:00 -0300</pubDate>
-      <description><![CDATA[<p>Durante estos días se difunden recordatorios y canales de atención útiles para vecinos y familias de la provincia. Tener a mano los días, lugares y requisitos evita vueltas innecesarias y facilita resolver gestiones cotidianas de forma más sencilla.</p><hr/><p><strong>Fuente:</strong> LT7 Noticias</p>]]></description>
+      <title>Cayó otra vez "Chiquitín" tras atacar a martillazos a dos adultos mayores</title>
+      <link>https://www.diarioepoca.com/1397132-cayo-otra-vez-chiquitin-tras-atacar-a-martillazos-a-dos-adultos-mayores?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El hombre, de 33 años, habría ingresado a una vivienda de calle Sargento Cabral, donde amenazó a dos personas de entre 65 y 70 años y le robó una cadena de oro a una de ellas. Intentó escapar por los techos, pero fue reducido por efectivos policiales.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397132-cayo-otra-vez-chiquitin-tras-atacar-a-martillazos-a-dos-adultos-mayores?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:54 +0000</pubDate>
+    </item>
+    <item>
+      <title>El mensaje de Luck Ra que muchos creen que fue para La Joaqui</title>
+      <link>https://www.diarioepoca.com/1397131-el-mensaje-de-luck-ra-que-muchos-creen-que-fue-para-la-joaqui?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El cantante publicó una frase en Instagram que despertó especulaciones, pero luego se supo que es un fragmento de "Bebé", el tema que grabó con La T y la M.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397131-el-mensaje-de-luck-ra-que-muchos-creen-que-fue-para-la-joaqui?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:54 +0000</pubDate>
+    </item>
+    <item>
+      <title>Barrio Las Tejas: violentaron accesos de una casa y robaron mientras dormían</title>
+      <link>https://www.radiodos.com.ar/218245-barrio-las-tejas-violentaron-accesos-de-una-casa-y-robaron-mientras-dormian?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El hecho ocurrió el domingo a la madrugada en Viedma y avenida Sarmiento. Los delincuentes violentaron el portón lateral y la puerta principal y se llevaron celulares, una notebook, documentación, tarjetas y unos $200.000. No hay detenidos.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.radiodos.com.ar/218245-barrio-las-tejas-violentaron-accesos-de-una-casa-y-robaron-mientras-dormian?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>El Dibu Martínez reveló su plan para el retiro: "No seré entrenador, quiero disfrutar de la vida"</title>
+      <link>https://www.radiodos.com.ar/218243-el-dibu-martinez-revelo-su-plan-para-el-retiro-no-sere-entrenador-quiero-disfrutar-de-la-vida?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;En una entrevista televisiva, el arquero de la Selección Argentina detalló cómo se formó en finanzas durante su etapa en España, enumeró sus emprendimientos inmobiliarios y agropecuarios, y confesó el extremo desgaste físico que sufrió el plantel antes de jugar la final ante España.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.radiodos.com.ar/218243-el-dibu-martinez-revelo-su-plan-para-el-retiro-no-sere-entrenador-quiero-disfrutar-de-la-vida?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>"Cuando me retire, lo diré": Dibu Martínez habló del problema que condicionó a la Selección antes de la final</title>
+      <link>https://www.radiodos.com.ar/218244-cuando-me-retire-lo-dire-dibu-martinez-hablo-del-problema-que-condiciono-a-la-seleccion-antes-de-la-final?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El arquero contó cómo fueron los días previos al choque decisivo ante España y deslizó una crítica a la organización del certamen.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.radiodos.com.ar/218244-cuando-me-retire-lo-dire-dibu-martinez-hablo-del-problema-que-condiciono-a-la-seleccion-antes-de-la-final?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>Detuvieron a un hombre acusado de estafar a ganaderos por más de $1.000 millones</title>
+      <link>https://www.radiodos.com.ar/218242-detuvieron-a-un-hombre-acusado-de-estafar-a-ganaderos-por-mas-de-1000-millones?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El detenido, conocido como "Titi" y de apellido Torres, era buscado por operar como supuesto comisionista y entregar cheques sin fondos a productores de Curuzú Cuatiá y otras zonas. En un allanamiento en el paraje Isoquí secuestraron hacienda y abrieron otra causa por presunta receptación dolosa.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.radiodos.com.ar/218242-detuvieron-a-un-hombre-acusado-de-estafar-a-ganaderos-por-mas-de-1000-millones?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>El Trece confirmó la fecha del esperado regreso de Mirtha Legrand con una mesa muy especial</title>
+      <link>https://www.radiodos.com.ar/218241-el-trece-confirmo-la-fecha-del-esperado-regreso-de-mirtha-legrand-con-una-mesa-muy-especial?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;A través de sus redes sociales, el canal del solcito oficializó la vuelta de la diva a la televisión para el próximo sábado 19 de diciembre. El programa será grabado, reunirá por primera vez en mucho tiempo a todo su círculo íntimo y funcionará como la antesala de los mega festejos por sus 100 años.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.radiodos.com.ar/218241-el-trece-confirmo-la-fecha-del-esperado-regreso-de-mirtha-legrand-con-una-mesa-muy-especial?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:55 +0000</pubDate>
+    </item>
+    <item>
+      <title>Corrientes: chocó a un motociclista y se fugó del lugar</title>
+      <link>https://www.radiodos.com.ar/218240-corrientes-choco-a-un-motociclista-y-se-fugo-del-lugar?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;Un hombre está grave tras el choque entre una moto y una camioneta que se dio a la fuga en el interior de Corrientes. El siniestro vial ocurrió en la intersección de las calles Pedro Ferré y Juan Pujol, de la ciudad de Mercedes. La víctima tiene 30 años y sufrió lesiones de carácter grave.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.radiodos.com.ar/218240-corrientes-choco-a-un-motociclista-y-se-fugo-del-lugar?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 03:25:55 +0000</pubDate>
     </item>
   </channel>
 </rss>
