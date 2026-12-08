@@ -28,7 +28,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python rss_automatico_gratis.py
 
-      -       - name: Guardar cambios en rss.xml y base de datos
+      - name: Guardar cambios en rss.xml y base de datos
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
