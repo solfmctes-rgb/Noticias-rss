@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
     <title>Noticias de Corrientes</title>
     <link>https://solfmctes-rgb.github.io/Noticias-rss/rss.xml</link>
@@ -8,23 +8,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>es-ar</language>
-    <lastBuildDate>Tue, 08 Dec 2026 18:19:00 +0000</lastBuildDate>
-    <item>
-      <title>Las ventas minoristas pyme bajaron 1,2% interanual en noviembre</title>
-      <link>https://www.radiodos.com.ar/218257-las-ventas-minoristas-pyme-bajaron-12-interanual-en-noviembre?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
-      <description>&lt;p&gt;&lt;img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" alt="Las ventas minoristas pyme bajaron 1,2% interanual en noviembre" width="640" style="max-width:100%;height:auto;display:block;"/&gt;&lt;/p&gt;&lt;p&gt;Asimismo, las ventas online realizadas por los comercios con local a la calle registraron un incremento interanual del 7,5%.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
-      <guid isPermaLink="false">https://www.radiodos.com.ar/218257-las-ventas-minoristas-pyme-bajaron-12-interanual-en-noviembre?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
-      <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
-      <pubDate>Tue, 08 Dec 2026 12:39:20 +0000</pubDate>
-    </item>
-    <item>
-      <title>Grupo ERSA lanza Vilma, el primer vendedor de pasajes 100% con inteligencia artificial</title>
-      <link>https://www.radiodos.com.ar/218256-grupo-ersa-lanza-vilma-el-primer-vendedor-de-pasajes-100-con-inteligencia-artificial?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
-      <description>&lt;p&gt;&lt;img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" alt="Grupo ERSA lanza Vilma, el primer vendedor de pasajes 100% con inteligencia artificial" width="640" style="max-width:100%;height:auto;display:block;"/&gt;&lt;/p&gt;&lt;p&gt;Desde el lunes 7 de diciembre, los pasajeros podrán comprar su boleto por WhatsApp, escribiendo o con un audio, a cualquier hora y para todos los destinos de ERSA.&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Radio Dos&lt;/p&gt;</description>
-      <guid isPermaLink="false">https://www.radiodos.com.ar/218256-grupo-ersa-lanza-vilma-el-primer-vendedor-de-pasajes-100-con-inteligencia-artificial?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
-      <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
-      <pubDate>Tue, 08 Dec 2026 12:39:21 +0000</pubDate>
-    </item>
+    <lastBuildDate>Tue, 08 Dec 2026 18:32:15 +0000</lastBuildDate>
     <item>
       <title>Prefectura realizó allanamientos en Ushuaia y Corrientes y secuestró casi medio kilo de cocaína</title>
       <link>https://www.radiodos.com.ar/218255-prefectura-realizo-allanamientos-en-ushuaia-y-corrientes-y-secuestro-casi-medio-kilo-de-cocaina?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
@@ -32,6 +16,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218255-prefectura-realizo-allanamientos-en-ushuaia-y-corrientes-y-secuestro-casi-medio-kilo-de-cocaina?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 12:39:22 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Feriado largo: viajaron 9,6% más de turistas, pero cayó el gasto diario</title>
@@ -40,6 +28,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397181-feriado-largo-viajaron-96-mas-de-turistas-pero-cayo-el-gasto-diario?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:27 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Evra, el francés que cuestionó a Messi y estará en la despedida de Tévez</title>
@@ -48,6 +40,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397179-evra-el-frances-que-cuestiono-a-messi-y-estara-en-la-despedida-de-tevez?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:28 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Alejo Pérez Esquivel cerró el año con tres podios en natación adaptada</title>
@@ -56,6 +52,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397180-alejo-perez-esquivel-cerro-el-ano-con-tres-podios-en-natacion-adaptada?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:28 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Intentó robar una camioneta y terminó detenido en Villa Gesell</title>
@@ -64,6 +64,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397178-intento-robar-una-camioneta-y-termino-detenido-en-villa-gesell?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:29 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Cantó un tema de Damas Gratis en Inglés: Pablo Lescano reaccionó</title>
@@ -72,6 +76,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397177-canto-un-tema-de-damas-gratis-en-ingles-pablo-lescano-reacciono?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:29 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Bomberos de Corrientes reciben juguetes para el Día de Reyes</title>
@@ -80,6 +88,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397176-bomberos-de-corrientes-reciben-juguetes-para-el-dia-de-reyes?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:30 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Una funcionaria del Reino Unido aseguró que Argentina "fracasó" ante el Tribunal del Mar por las Malvinas</title>
@@ -88,6 +100,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218282-una-funcionaria-del-reino-unido-aseguro-que-argentina-fracaso-ante-el-tribunal-del-mar-por-las-malvinas?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:32 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Dejó un riñon abandonado en Aeroparque y ahora tendrá que pagar una multa de $5 millones por el caos que causó</title>
@@ -96,6 +112,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218281-dejo-un-rinon-abandonado-en-aeroparque-y-ahora-tendra-que-pagar-una-multa-de-5-millones-por-el-caos-que-causo?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:33 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Trabajadores de Anses cobrarán un bono de Navidad de $300.000</title>
@@ -104,6 +124,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218280-trabajadores-de-anses-cobraran-un-bono-de-navidad-de-300000?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:33 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Cambió la previsión y la OMM advierte que El Niño convertirá al planeta en una olla hasta marzo de 2027</title>
@@ -112,6 +136,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218279-cambio-la-prevision-y-la-omm-advierte-que-el-nino-convertira-al-planeta-en-una-olla-hasta-marzo-de-2027?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:33 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Presupuesto 2027: Milei prepara una propuesta para destrabar la puja por los fondos con las universidades</title>
@@ -120,6 +148,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218278-presupuesto-2027-milei-prepara-una-propuesta-para-destrabar-la-puja-por-los-fondos-con-las-universidades?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:34 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Policía y Tránsito Municipal secuestraron 31 vehículos y demoraron a dos personas</title>
@@ -128,6 +160,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218277-policia-y-transito-municipal-secuestraron-31-vehiculos-y-demoraron-a-dos-personas?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Puente_General_Belgrano_Corrientes.jpg/640px-Puente_General_Belgrano_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 14:18:35 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Puente_General_Belgrano_Corrientes.jpg/640px-Puente_General_Belgrano_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Puente_General_Belgrano_Corrientes.jpg/640px-Puente_General_Belgrano_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Salarios: cayeron 15% en el sector público y 1,6% en el privado desde 2023</title>
@@ -136,6 +172,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397183-salarios-cayeron-15-en-el-sector-publico-y-16-en-el-privado-desde-2023?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 15:35:25 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>El Gobierno le respondió a Reino Unido por Malvinas: "Están preocupados, nuestra estrategia es efectiva"</title>
@@ -144,6 +184,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397182-el-gobierno-le-respondio-a-reino-unido-por-malvinas-estan-preocupados-nuestra-estrategia-es-efectiva?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 15:35:26 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Bélgica: una expsiquiatra condenada por matar a su marido escapó de la cárcel cambiándose de ropa con su hija</title>
@@ -152,6 +196,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218285-belgica-una-expsiquiatra-condenada-por-matar-a-su-marido-escapo-de-la-carcel-cambiandose-de-ropa-con-su-hija?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 15:35:28 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>San Luis del Palmar presentó su temporada de verano en el complejo La Unidad</title>
@@ -160,6 +208,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218283-san-luis-del-palmar-presento-su-temporada-de-verano-en-el-complejo-la-unidad?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 15:35:29 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Autismo: diez mitos que la ciencia desmiente y que todavía crean prejuicios</title>
@@ -168,6 +220,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397191-autismo-diez-mitos-que-la-ciencia-desmiente-y-que-todavia-crean-prejuicios?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 17:06:14 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Colapinto terminó décimo en los tests de postemporada de la Fórmula 1 en Abu Dhabi</title>
@@ -176,6 +232,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397190-colapinto-termino-decimo-en-los-tests-de-postemporada-de-la-formula-1-en-abu-dhabi?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 17:06:14 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Desarticularon una presunta banda dedicada al abigeato en Santo Tomé</title>
@@ -184,6 +244,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397189-desarticularon-una-presunta-banda-dedicada-al-abigeato-en-santo-tome?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 17:06:14 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Milei habló de una posible recompra de deuda por USD 30.000 millones para eliminar el riesgo país</title>
@@ -192,6 +256,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397188-milei-hablo-de-una-posible-recompra-de-deuda-por-usd-30000-millones-para-eliminar-el-riesgo-pais?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 17:06:14 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>La música que marcó a GTA San Andreas</title>
@@ -200,6 +268,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397187-la-musica-que-marco-a-gta-san-andreas?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 17:06:14 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Una escuela de gimnasia cierra el año con un show inspirado en los videojuegos de los 90</title>
@@ -208,6 +280,10 @@
       <guid isPermaLink="false">https://www.radiodos.com.ar/218286-una-escuela-de-gimnasia-cierra-el-ano-con-un-show-inspirado-en-los-videojuegos-de-los-90?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 17:06:16 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Leonel Flores está en el radar de un club importante del fútbol europeo</title>
@@ -216,6 +292,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397198-leonel-flores-esta-en-el-radar-de-un-club-importante-del-futbol-europeo?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 18:18:56 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Bochini: "Nunca entré a una cancha sintiéndome inferior a un equipo"</title>
@@ -224,6 +304,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397194-bochini-nunca-entre-a-una-cancha-sintiendome-inferior-a-un-equipo?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 18:18:56 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Detuvieron a un hombre por el robo de $130 mil en un kiosco</title>
@@ -232,6 +316,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397196-detuvieron-a-un-hombre-por-el-robo-de-130-mil-en-un-kiosco?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 18:18:57 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>Recuperaron un auto vinculado a una causa por robo en Santa Lucía</title>
@@ -240,6 +328,10 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397195-recuperaron-un-auto-vinculado-a-una-causa-por-robo-en-santa-lucia?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 18:18:58 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
     </item>
     <item>
       <title>El Niño rompe un récord histórico y pone la mirada sobre el Paraná</title>
@@ -248,6 +340,24 @@
       <guid isPermaLink="false">https://www.diarioepoca.com/1397193-el-nino-rompe-un-record-historico-y-pone-la-mirada-sobre-el-parana?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
       <enclosure url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" length="102400" type="image/jpeg"/>
       <pubDate>Tue, 08 Dec 2026 18:18:58 +0000</pubDate>
+      <media:group>
+        <media:content url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" type="image/jpeg" medium="image"/>
+        <media:thumbnail url="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg" height="120" width="180"/>
+      </media:group>
+    </item>
+    <item>
+      <title>Rodrigo Tapari recibió el alta médica tras cinco días internado por una apendicitis perforada</title>
+      <link>https://www.diarioepoca.com/1397197-rodrigo-tapari-recibio-el-alta-medica-tras-cinco-dias-internado-por-una-apendicitis-perforada?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;El cantante continuará su recuperación en su domicilio bajo tratamiento con antibióticos.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397197-rodrigo-tapari-recibio-el-alta-medica-tras-cinco-dias-internado-por-una-apendicitis-perforada?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 18:32:12 +0000</pubDate>
+    </item>
+    <item>
+      <title>Pampita volvió a peregrinar a Luján y se emocionó en la basílica</title>
+      <link>https://www.diarioepoca.com/1397199-pampita-volvio-a-peregrinar-a-lujan-y-se-emociono-en-la-basilica?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</link>
+      <description>&lt;p&gt;Ardohain compartió distintas imágenes de la experiencia y videos de su llegada al templo, donde cantó canciones religiosas junto a otros peregrinos.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Diario Época&lt;/p&gt;</description>
+      <guid isPermaLink="false">https://www.diarioepoca.com/1397199-pampita-volvio-a-peregrinar-a-lujan-y-se-emociono-en-la-basilica?utm_source=feed&amp;utm_medium=rss&amp;utm_term=rss&amp;utm_campaign=Rss%20Feed</guid>
+      <pubDate>Tue, 08 Dec 2026 18:32:13 +0000</pubDate>
     </item>
   </channel>
 </rss>
