@@ -1,6 +1,10 @@
+import json
+import os
 import re
 import sqlite3
 import unicodedata
+import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import feedparser
@@ -21,26 +25,7 @@ ARCHIVO_XML = "rss.xml"
 DB_FILE = "noticias_corrientes.db"
 VENTANA_DUPLICADOS_HORAS = 36
 
-IMAGEN_POR_TEMA = {
-    "policiales": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Patrullero_Policia.jpg/640px-Patrullero_Policia.jpg",
-    "transito": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Puente_General_Belgrano_Corrientes.jpg/640px-Puente_General_Belgrano_Corrientes.jpg",
-    "salud": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital_building_icon_or_photo.jpg/640px-Hospital_building_icon_or_photo.jpg",
-    "clima": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg",
-    "politica": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Casa_de_Gobierno_de_Corrientes.jpg/640px-Casa_de_Gobierno_de_Corrientes.jpg",
-    "economia": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Peatonal_Junin_Corrientes.jpg/640px-Peatonal_Junin_Corrientes.jpg",
-    "deportes": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Football_iu_1996.jpg/640px-Football_iu_1996.jpg",
-    "general": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg",
-}
-
-PALABRAS_TEMAS = {
-    "policiales": {"policia", "policial", "robo", "delito", "detenido", "fiscalia", "justicia", "comisaria", "secuestro", "allanamiento"},
-    "transito": {"accidente", "choque", "siniestro", "ruta", "transito", "auto", "moto", "camion", "avenida", "puente"},
-    "salud": {"salud", "hospital", "medico", "medica", "paciente", "enfermedad", "dengue", "vacuna", "clinica"},
-    "clima": {"lluvia", "tormenta", "clima", "alerta", "rio", "creciente", "inundacion", "calor", "viento"},
-    "politica": {"gobierno", "municipalidad", "intendente", "gobernador", "legislatura", "senado", "diputados", "obra", "obras", "gestion"},
-    "economia": {"economia", "precio", "precios", "comercio", "empleo", "trabajo", "salario", "sueldo", "banco", "inflacion", "turismo"},
-    "deportes": {"futbol", "deporte", "deportes", "seleccion", "mundial", "liga", "torneo", "partido", "club", "basquet"},
-}
+IMAGEN_RESPALDO = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Costanera_de_Corrientes.jpg/640px-Costanera_de_Corrientes.jpg"
 
 PALABRAS_VACIAS = {
     "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al",
@@ -87,18 +72,6 @@ def extraer_palabras_clave(titulo: str) -> set[str]:
     return {p for p in limpio.split() if len(p) > 3 and p not in PALABRAS_VACIAS}
 
 
-def detectar_imagen_por_tema(titulo: str, resumen: str) -> str:
-    tokens = set(normalizar_sin_acentos(f"{titulo} {resumen}").split())
-    mejor_tema = "general"
-    mejor_puntos = 0
-    for tema, palabras in PALABRAS_TEMAS.items():
-        puntos = len(tokens.intersection(palabras))
-        if puntos > mejor_puntos:
-            mejor_tema = tema
-            mejor_puntos = puntos
-    return IMAGEN_POR_TEMA.get(mejor_tema, IMAGEN_POR_TEMA["general"])
-
-
 def es_noticia_repetida_entre_medios(cur, titulo_nuevo: str) -> bool:
     nuevas_kw = extraer_palabras_clave(titulo_nuevo)
     if len(nuevas_kw) < 3:
@@ -125,6 +98,96 @@ def limpiar_nombre_medio_del_texto(texto: str, nombre_medio: str) -> str:
     limpio = re.sub(r"\s*[-–|•:]\s*$", "", limpio)
     limpio = re.sub(r"^\s*[-–|•:]\s*", "", limpio)
     return re.sub(r"\s+", " ", limpio).strip()
+
+
+def ordenar_busqueda_imagen_con_gemini(titulo: str, resumen: str) -> str:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return ""
+
+    endpoint = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"gemini-2.5-flash:generateContent?key={urllib.parse.quote(api_key)}"
+    )
+    prompt = (
+        "Sos editor gráfico de noticias. Leé este título y resumen y devolvé "
+        "ÚNICAMENTE una frase corta de 2 a 4 palabras que describa la foto o escena "
+        "más relacionada con la noticia (sin nombres de diarios, sin comillas ni explicaciones).\n"
+        f"Título: {titulo}\n"
+        f"Resumen: {resumen}"
+    )
+    cuerpo = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 25},
+    }
+    req = urllib.request.Request(
+        endpoint,
+        data=json.dumps(cuerpo).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            datos = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        partes = datos.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        if partes:
+            texto = partes[0].get("text", "").strip().strip('"').strip("'")
+            return re.sub(r"\s+", " ", texto)
+    except Exception as e:
+        print(f"[Aviso IA] No se pudo consultar Gemini: {e}")
+    return ""
+
+
+def buscar_imagen_por_consulta(consulta: str, titulo_fallback: str) -> str:
+    busqueda = consulta.strip() or " ".join(list(extraer_palabras_clave(titulo_fallback))[:2]) or "corrientes argentina"
+    params = urllib.parse.urlencode({
+        "action": "query",
+        "format": "json",
+        "generator": "search",
+        "gsrsearch": busqueda,
+        "gsrnamespace": "6",
+        "gsrlimit": "6",
+        "prop": "imageinfo",
+        "iiprop": "url|mime|width",
+    })
+    url_api = f"https://commons.wikimedia.org/w/api.php?{params}"
+    try:
+        req = urllib.request.Request(
+            url_api,
+            headers={"User-Agent": "SolFMRSSBot/1.0 (https://solfm.ar)"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        for info_pag in data.get("query", {}).get("pages", {}).values():
+            infos = info_pag.get("imageinfo", [])
+            if not infos:
+                continue
+            item = infos[0]
+            mime = item.get("mime", "")
+            img_url = item.get("url", "")
+            ancho = int(item.get("width") or 0)
+            baja = img_url.lower()
+            if (
+                mime in ("image/jpeg", "image/png", "image/webp")
+                and ancho >= 300
+                and not any(x in baja for x in ("logo", "icon", "flag", "map", "coat_of_arms"))
+            ):
+                return img_url
+    except Exception:
+        pass
+    return IMAGEN_RESPALDO
+
+
+def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
+    bloque_img = (
+        f'<p><img src="{imagen_url}" alt="{titulo}" width="160" style="width:160px;max-width:100%;height:auto;float:left;margin:0 12px 8px 0;"/></p>'
+        if imagen_url else ""
+    )
+    return (
+        f"{bloque_img}"
+        f"<p>{resumen}</p>"
+        f"<p><strong>Fuente:</strong> {fuente}</p>"
+    )
 
 
 def ejecutar_actualizacion():
@@ -163,14 +226,12 @@ def ejecutar_actualizacion():
             if not resumen_limpio:
                 resumen_limpio = f"Leé la nota completa en {link}"
 
-            imagen_url = detectar_imagen_por_tema(titulo_limpio, resumen_limpio)
+            consulta_ia = ordenar_busqueda_imagen_con_gemini(titulo_limpio, resumen_limpio)
+            imagen_url = buscar_imagen_por_consulta(consulta_ia, titulo_limpio)
+            cuerpo_final = armar_cuerpo_html(titulo_limpio, resumen_limpio, nombre_medio, imagen_url)
+
             keywords_str = ",".join(sorted(extraer_palabras_clave(titulo_orig)))
             fecha_ahora = datetime.now(timezone.utc).isoformat()
-            cuerpo_final = (
-                f'<p><img src="{imagen_url}" alt="{titulo_limpio}" /></p>'
-                f"<p>{resumen_limpio}</p>"
-                f"<p><strong>Fuente:</strong> {nombre_medio}</p>"
-            )
 
             cur.execute("""
                 INSERT INTO noticias
@@ -182,7 +243,7 @@ def ejecutar_actualizacion():
             ))
             conn.commit()
             agregadas += 1
-            print(f"[Publicada] ({nombre_medio}) {titulo_limpio}")
+            print(f"[Publicada] ({nombre_medio}) {titulo_limpio} | IA: '{consulta_ia}' -> {imagen_url}")
 
     generar_rss(cur)
     conn.close()
@@ -205,13 +266,13 @@ def generar_rss(cur):
         LIMIT 30
     """)
     for link_orig, titulo, cuerpo, imagen_url, fecha_iso in cur.fetchall():
+        img_final = imagen_url or IMAGEN_RESPALDO
         fe = fg.add_entry()
         fe.id(link_orig)
         fe.title(titulo)
         fe.link(href=link_orig)
         fe.description(cuerpo)
-        if imagen_url:
-            fe.enclosure(imagen_url, "102400", "image/jpeg")
+        fe.enclosure(img_final, "102400", "image/jpeg")
         fe.pubDate(datetime.fromisoformat(fecha_iso))
 
     fg.rss_file(ARCHIVO_XML, pretty=True)
