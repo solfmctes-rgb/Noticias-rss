@@ -14,8 +14,6 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
-        with:
-          ref: principal
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -46,7 +44,7 @@ jobs:
           git add -A
           if ! git diff --staged --quiet; then
             git commit -m "Actualizar rss.xml y rss_deportes.xml automáticamente"
-            git push origin HEAD:principal
+            git push
           else
             echo "Sin cambios en los archivos RSS."
           fi
