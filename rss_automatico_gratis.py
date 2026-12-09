@@ -227,6 +227,16 @@ def buscar_foto_unsplash(consulta: str) -> str:
 
 
 def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
+    # 1. Priorizar bancos de imágenes (Pixabay / Unsplash) con consulta de Gemini
+    consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
+    for consulta in [consulta_ia, "news city", "argentina"]:
+        if not consulta:
+            continue
+        foto = buscar_foto_pixabay(consulta) or buscar_foto_unsplash(consulta)
+        if foto:
+            return foto
+
+    # 2. Respaldo: revisar media/enclosure del feed si no hubo resultado en bancos
     if entry is not None:
         for media in getattr(entry, "media_content", []) or []:
             url = urljoin(link, media.get("url", "").strip())
@@ -244,6 +254,7 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
             if es_url_imagen_valida(url) and ("image" in tipo or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", url, re.I)):
                 return url
 
+    # 3. Último respaldo: og:image / twitter:image de la nota
     try:
         req = urllib.request.Request(link, headers=HEADERS_WEB)
         with urllib.request.urlopen(req, timeout=8) as resp:
@@ -259,13 +270,6 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
     except Exception:
         pass
 
-    consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
-    for consulta in [consulta_ia, "news city", "argentina"]:
-        if not consulta:
-            continue
-        foto = buscar_foto_pixabay(consulta) or buscar_foto_unsplash(consulta)
-        if foto:
-            return foto
     return ""
 
 
@@ -308,11 +312,13 @@ def ejecutar_actualizacion():
         url_feed = medio["url"]
         try:
             feed = feedparser.parse(url_feed, request_headers=HEADERS_WEB)
+            entries = getattr(feed, "entries", []) or []
+            print(f"[Feed] {nombre_medio} -> {len(entries)} entradas | bozo={bool(getattr(feed, 'bozo', False))}")
         except Exception as e:
             print(f"[Aviso] No se pudo leer {nombre_medio}: {e}")
             continue
 
-        for entry in getattr(feed, "entries", [])[:6]:
+        for entry in entries[:6]:
             link = limpiar_texto(getattr(entry, "link", ""))
             titulo_orig = limpiar_texto(getattr(entry, "title", ""))
             resumen_orig = limpiar_texto(
