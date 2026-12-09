@@ -270,9 +270,7 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
 
 
 def armar_cuerpo_html(titulo: str, resumen: str, fuente: str, imagen_url: str) -> str:
-    bloque_img = f'<p><img src="{imagen_url}" alt="{titulo}" /></p>' if imagen_url else ""
     return (
-        f"{bloque_img}"
         f"<p>{resumen}</p>"
         f"<p><strong>Fuente:</strong> {fuente}</p>"
     )
@@ -377,12 +375,9 @@ def generar_rss(cur):
         except Exception:
             pub_date_str = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
 
-        cuerpo_sin_img = re.sub(r"<p><img[^>]*></p>", "", cuerpo or "", flags=re.I).strip()
-        if img_limpia:
-            img_tag = f'<p><img src="{saxutils.escape(img_limpia)}" alt="{saxutils.escape(titulo)}" /></p>'
-            desc_html = f"{img_tag}\n{cuerpo_sin_img}"
-        else:
-            desc_html = cuerpo_sin_img
+        cuerpo_sin_img = re.sub(r"<p>\s*<img[^>]*>\s*</p>", "", cuerpo or "", flags=re.I)
+        cuerpo_sin_img = re.sub(r"<img[^>]*>", "", cuerpo_sin_img, flags=re.I).strip()
+        desc_html = cuerpo_sin_img
 
         media_tags = ""
         enclosure_tag = ""
