@@ -379,7 +379,6 @@ def generar_rss(cur):
         cuerpo_sin_img = re.sub(r"<img[^>]*>", "", cuerpo_sin_img, flags=re.I).strip()
         desc_html = cuerpo_sin_img
 
-        media_tags = ""
         enclosure_tag = ""
         if img_limpia:
             url_esc = saxutils.escape(img_limpia)
@@ -389,10 +388,6 @@ def generar_rss(cur):
                 else "image/jpeg"
             )
             enclosure_tag = f'\n      <enclosure url="{url_esc}" length="102400" type="{mime}" />'
-            media_tags = (
-                f'\n      <media:thumbnail url="{url_esc}" />'
-                f'\n      <media:content url="{url_esc}" type="{mime}" medium="image" />'
-            )
 
         item_block = (
             "    <item>\n"
@@ -400,8 +395,7 @@ def generar_rss(cur):
             f"      <link>{saxutils.escape(link_orig)}</link>\n"
             f'      <guid isPermaLink="false">{saxutils.escape(link_orig)}</guid>\n'
             f"      <description><![CDATA[{desc_html}]]></description>"
-            f"{enclosure_tag}"
-            f"{media_tags}\n"
+            f"{enclosure_tag}\n"
             f"      <pubDate>{pub_date_str}</pubDate>\n"
             "    </item>"
         )
@@ -410,7 +404,7 @@ def generar_rss(cur):
     ahora_str = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     rss_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
+        '<rss version="2.0">\n'
         "  <channel>\n"
         "    <title>Noticias de Corrientes y Argentina</title>\n"
         f"    <link>{saxutils.escape(SITIO_URL)}</link>\n"
