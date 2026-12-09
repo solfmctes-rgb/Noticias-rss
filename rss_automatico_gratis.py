@@ -23,6 +23,11 @@ FUENTES_MEDIOS = [
     {"nombre": "Perfil", "url": "https://www.perfil.com/feed"},
 ]
 
+MODELOS_GEMINI_CANDIDATOS = [
+    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
+]
+
 SITIO_URL = "https://solfm.ar"
 FEED_PUBLICO_URL = "https://solfmctes-rgb.github.io/Noticias-rss/rss.xml"
 ARCHIVO_XML = "rss.xml"
@@ -52,6 +57,8 @@ BLOQUEADAS_URL = (
     "ads", "pixel", "tracking", "placeholder", "default", "autor", "author",
     "wikimedia.org", "staticflickr.com",
 )
+
+_AVISO_GEMINI_MOSTRADO = False
 
 
 def init_db():
@@ -135,15 +142,20 @@ def es_url_imagen_valida(url: str) -> bool:
     return True
 
 
+def consulta_respaldo_desde_titulo(titulo: str) -> str:
+    palabras = [
+        p for p in normalizar_sin_acentos(titulo).split()
+        if len(p) > 3 and p not in PALABRAS_VACIAS
+    ]
+    return " ".join(palabras[:3]) if palabras else "news city"
+
+
 def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
+    global _AVISO_GEMINI_MOSTRADO
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        return ""
+        return consulta_respaldo_desde_titulo(titulo)
 
-    endpoint = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={urllib.parse.quote(api_key)}"
-    )
     prompt = (
         "Sos editor gráfico de un portal de noticias. Devolvé ÚNICAMENTE 2 o 3 palabras "
         "en inglés para buscar una fotografía real acorde a esta noticia "
@@ -155,21 +167,32 @@ def pedir_consulta_imagen_gemini(titulo: str, resumen: str) -> str:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": 20},
     }
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(cuerpo).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            datos = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        partes = datos.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        if partes:
-            return re.sub(r"\s+", " ", partes[0].get("text", "").strip().strip('"').strip("'"))
-    except Exception as e:
-        print(f"[Aviso Gemini] {e}")
-    return ""
+
+    for modelo in MODELOS_GEMINI_CANDIDATOS:
+        endpoint = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{modelo}:generateContent?key={urllib.parse.quote(api_key)}"
+        )
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(cuerpo).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                datos = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            partes = datos.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            if partes:
+                texto = re.sub(r"\s+", " ", partes[0].get("text", "").strip().strip('"').strip("'"))
+                if texto:
+                    return texto
+        except Exception as e:
+            if not _AVISO_GEMINI_MOSTRADO:
+                print(f"[Aviso Gemini ({modelo})] {e}")
+                _AVISO_GEMINI_MOSTRADO = True
+
+    return consulta_respaldo_desde_titulo(titulo)
 
 
 def buscar_foto_pixabay(consulta: str) -> str:
@@ -227,7 +250,6 @@ def buscar_foto_unsplash(consulta: str) -> str:
 
 
 def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
-    # 1. Priorizar bancos de imágenes (Pixabay / Unsplash) con consulta de Gemini
     consulta_ia = pedir_consulta_imagen_gemini(titulo, resumen)
     for consulta in [consulta_ia, "news city", "argentina"]:
         if not consulta:
@@ -236,7 +258,6 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
         if foto:
             return foto
 
-    # 2. Respaldo: revisar media/enclosure del feed si no hubo resultado en bancos
     if entry is not None:
         for media in getattr(entry, "media_content", []) or []:
             url = urljoin(link, media.get("url", "").strip())
@@ -254,7 +275,6 @@ def obtener_imagen_noticia(entry, link: str, titulo: str, resumen: str) -> str:
             if es_url_imagen_valida(url) and ("image" in tipo or re.search(r"\.(jpg|jpeg|png|webp)(\?|$)", url, re.I)):
                 return url
 
-    # 3. Último respaldo: og:image / twitter:image de la nota
     try:
         req = urllib.request.Request(link, headers=HEADERS_WEB)
         with urllib.request.urlopen(req, timeout=8) as resp:
