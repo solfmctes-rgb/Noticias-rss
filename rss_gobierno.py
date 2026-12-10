@@ -33,9 +33,9 @@ HEADERS_WEB = {
 }
 
 MODELOS_GEMINI = [
+    "gemini-1.5-flash",
+    "gemini-2.0-flash-lite",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
 ]
 
 QUERIES_INSTITUCIONALES = [
