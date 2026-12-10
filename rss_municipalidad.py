@@ -12,13 +12,11 @@ import requests
 from bs4 import BeautifulSoup
 
 # ==========================================
-# CONFIGURACIÓN DEL FEED DE LA MUNICIPALIDAD DE CORRIENTES
+# CONFIGURACIÓN DEL FEED DEL GOBIERNO DE CORRIENTES
 # ==========================================
-URLS_LISTADO = [
-    "https://ciudaddecorrientes.gov.ar/te-puede-interesar",
-]
-DOMINIO_BASE = "https://ciudaddecorrientes.gov.ar"
-ARCHIVO_SALIDA = "rss_municipalidad.xml"
+URL_PORTAL = "https://corrientes.gob.ar/noticias"
+DOMINIO_BASE = "https://corrientes.gob.ar"
+ARCHIVO_SALIDA = "rss_gobierno.xml"
 CATEGORIA_FIJA = "Locales"
 MAX_NOTICIAS = 10
 
@@ -35,24 +33,24 @@ HEADERS_WEB = {
 }
 
 MODELOS_GEMINI = [
+    "gemini-1.5-flash",
+    "gemini-2.0-flash-lite",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
 ]
 
-QUERIES_MUNICIPALES = [
-    "city street urban park",
-    "municipal building city hall",
-    "urban road maintenance city",
-    "community festival city square",
-    "public transport city street",
-    "trees park green city",
+QUERIES_INSTITUCIONALES = [
+    "government building architecture",
+    "city hall public service",
+    "infrastructure road construction",
+    "hospital healthcare medical",
+    "school education classroom",
+    "community meeting conference",
 ]
 
 IMAGENES_RESPALDO = [
-    "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=80",
-    "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80",
-    "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200&q=80",
+    "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=1200&q=80",
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80",
+    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=80",
 ]
 
 
@@ -72,19 +70,19 @@ def formatear_pie_fuente(medio: str, url_origen: str) -> str:
 
 def detectar_query_tematica(titulo: str, texto: str) -> str:
     contenido = f"{titulo} {texto}".lower()
-    if any(p in contenido for p in ["navidad", "navideñ", "vidriera", "fiestas", "árbol"]):
-        return "christmas lights city decoration"
-    if any(p in contenido for p in ["bacheo", "pavimento", "calle", "avenida", "obra", "desagüe", "iluminación"]):
-        return "road construction street city"
-    if any(p in contenido for p in ["tránsito", "colectivo", "estacionamiento", "licencia", "semáforo"]):
-        return "city traffic street urban"
-    if any(p in contenido for p in ["salud", "saps", "vacun", "dengue", "castración", "mascota"]):
-        return "healthcare clinic community"
-    if any(p in contenido for p in ["plaza", "parque", "costanera", "cultura", "feria", "turismo", "playa"]):
-        return "city park riverfront square"
-    if any(p in contenido for p in ["residuos", "recolección", "limpieza", "ambiente", "árbol"]):
-        return "clean green city park"
-    return random.choice(QUERIES_MUNICIPALES)
+    if any(p in contenido for p in ["salud", "hospital", "vacun", "médic", "dengue", "sanitari"]):
+        return "hospital healthcare medical"
+    if any(p in contenido for p in ["educación", "escuela", "docente", "alumno", "colegio", "universidad"]):
+        return "school education classroom"
+    if any(p in contenido for p in ["obra", "pavimento", "ruta", "vivienda", "infraestructura", "energía", "dpec"]):
+        return "infrastructure road construction"
+    if any(p in contenido for p in ["seguridad", "policía", "bombero", "prevención"]):
+        return "emergency services city"
+    if any(p in contenido for p in ["producción", "campo", "ganader", "agro", "industria", "turismo"]):
+        return "agriculture green field"
+    if any(p in contenido for p in ["sueldo", "bono", "economía", "hacienda", "inversión"]):
+        return "finance economy office"
+    return random.choice(QUERIES_INSTITUCIONALES)
 
 
 def obtener_imagen_libre(query: str) -> str:
@@ -134,43 +132,38 @@ def obtener_imagen_libre(query: str) -> str:
 
 
 def extraer_enlaces_noticias() -> list[tuple[str, str]]:
+    resp = requests.get(URL_PORTAL, headers=HEADERS_WEB, timeout=20)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
     candidatos = []
     vistos = set()
 
-    for url_base in URLS_LISTADO:
-        try:
-            resp = requests.get(url_base, headers=HEADERS_WEB, timeout=20)
-            resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "html.parser")
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        url_abs = urljoin(DOMINIO_BASE, href)
+        parsed = urlparse(url_abs)
 
-            for a in soup.find_all("a", href=True):
-                href = a["href"].strip()
-                url_abs = urljoin(DOMINIO_BASE, href)
-                parsed = urlparse(url_abs)
+        if "corrientes.gob.ar" not in parsed.netloc:
+            continue
 
-                if "ciudaddecorrientes.gov.ar" not in parsed.netloc:
-                    continue
+        path = parsed.path.rstrip("/")
+        if not path or path in ("/noticias", "/noticia"):
+            continue
+        if any(x in path.lower() for x in ["/categoria", "/tag", "/page", "/autor", "buscar", "#"]):
+            continue
 
-                path = parsed.path.rstrip("/")
-                if not path.startswith("/content/"):
-                    continue
+        heading = a.find(["h1", "h2", "h3", "h4"])
+        titulo = limpiar_espacios(heading.get_text(" ") if heading else a.get_text(" "))
 
-                heading = a.find(["h1", "h2", "h3", "h4"])
-                titulo = limpiar_espacios(heading.get_text(" ") if heading else a.get_text(" "))
+        if len(titulo) < 22:
+            continue
+        if any(p in titulo.lower() for p in ["leer más", "ver más", "siguiente", "anterior", "inicio"]):
+            continue
 
-                if len(titulo) < 22:
-                    continue
-                if any(p in titulo.lower() for p in ["leer más", "ver más", "siguiente", "anterior"]):
-                    continue
-
-                if url_abs not in vistos:
-                    vistos.add(url_abs)
-                    candidatos.append((titulo, url_abs))
-
-            if len(candidatos) >= MAX_NOTICIAS:
-                break
-        except Exception as e:
-            print(f"[Aviso leyendo listado {url_base}] {e}")
+        if url_abs not in vistos:
+            vistos.add(url_abs)
+            candidatos.append((titulo, url_abs))
 
     return candidatos[:MAX_NOTICIAS]
 
@@ -187,17 +180,17 @@ def extraer_contenido_nota(url_nota: str) -> tuple[str, str]:
 
         contenedor = (
             soup.find("article")
-            or soup.find("div", class_=re.compile(r"(field-name-body|node-content|content|contenido)", re.I))
             or soup.find("main")
+            or soup.find("div", class_=re.compile(r"(content|contenido|noticia|articulo|entry|body)", re.I))
             or soup
         )
 
         parrafos = []
         for p in contenedor.find_all("p"):
             txt = limpiar_espacios(p.get_text(" "))
-            if len(txt) >= 40 and not any(
+            if len(txt) >= 45 and not any(
                 basura in txt.lower()
-                for basura in ["todos los derechos", "municipalidad de la ciudad de corrientes", "25 de mayo 1132", "cookies"]
+                for basura in ["todos los derechos", "política de privacidad", "compartir en", "cookies"]
             ):
                 parrafos.append(txt)
 
@@ -209,16 +202,20 @@ def extraer_contenido_nota(url_nota: str) -> tuple[str, str]:
 
 
 def reescribir_con_gemini(titulo_orig: str, texto_orig: str, url_nota: str) -> tuple[str, str]:
-    pie_fuente = formatear_pie_fuente("Municipalidad de Corrientes", url_nota)
+    pie_fuente = formatear_pie_fuente("Gobierno de Corrientes", url_nota)
     prompt = f"""
-Sos un periodista redactor de un portal de noticias de radio en Corrientes Capital (Sol FM 104.9).
-Redactá una noticia periodística clara, cercana a los vecinos y en español rioplatense neutro a partir de la siguiente gacetilla de la Municipalidad de Corrientes, SIN copiar frases literales del comunicado original.
+Sos un periodista redactor de un portal de noticias de radio en Corrientes, Argentina (Sol FM 104.9).
+Redactá una noticia completa, descriptiva y en español rioplatense neutro a partir de la siguiente gacetilla oficial, SIN copiar frases literales del comunicado original.
 
 Reglas estrictas:
-1. No inventes datos, fechas, premios ni direcciones que no figuren en el texto base.
-2. Devolvé exactamente este formato:
+1. No inventes datos, montos, fechas ni declaraciones que no figuren en el texto base.
+2. Estructurá el cuerpo en 2 bloques claros: primero un párrafo de resumen y luego un segundo párrafo que amplíe los detalles y el alcance del anuncio.
+3. Devolvé exactamente este formato:
 TITULO: <titular informativo y claro para SEO, máximo 85 caracteres>
-CUERPO: <2 a 3 párrafos cortos y bien redactados que expliquen el anuncio o actividad municipal>
+CUERPO:
+<Párrafo 1: síntesis principal>
+
+<Párrafo 2: desarrollo descriptivo con más detalles>
 
 Datos base:
 Título original: {titulo_orig}
@@ -230,7 +227,7 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 550},
+                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 600},
             }
             try:
                 resp = requests.post(url, json=payload, timeout=22)
@@ -248,9 +245,7 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
                     for linea in texto.splitlines():
                         if linea.upper().startswith("TITULO:"):
                             titulo_nuevo = linea.split(":", 1)[1].strip()
-                        elif linea.upper().startswith("CUERPO:"):
-                            cuerpo_nuevo = linea.split(":", 1)[1].strip()
-                    if not cuerpo_nuevo and "CUERPO:" in texto:
+                    if "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
                         parrafos_html = "".join(
@@ -263,20 +258,24 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.5)
 
-    resumen_fallback = texto_orig[:450] + "..." if len(texto_orig) > 450 else (texto_orig or titulo_orig)
+    resumen_fallback = texto_orig[:650] + "..." if len(texto_orig) > 650 else (texto_orig or titulo_orig)
     cuerpo_fallback = (
-        f"<p>Novedad municipal en Corrientes Capital: {resumen_fallback}</p>"
+        f"<p>Información oficial de la provincia: {resumen_fallback}</p>"
         f"{pie_fuente}"
     )
     return titulo_orig, cuerpo_fallback
 
 
-def generar_rss_municipalidad():
-    print("Consultando https://ciudaddecorrientes.gov.ar/te-puede-interesar ...")
-    enlaces = extraer_enlaces_noticias()
+def generar_rss_gobierno():
+    print(f"Consultando portal oficial: {URL_PORTAL}")
+    try:
+        enlaces = extraer_enlaces_noticias()
+    except Exception as e:
+        print(f"Error al acceder a {URL_PORTAL}: {e}")
+        return
 
     if not enlaces:
-        print("No se detectaron enlaces /content/ en el listado municipal.")
+        print("No se detectaron enlaces de noticias en el portal.")
         return
 
     rss = ET.Element(
@@ -288,10 +287,10 @@ def generar_rss_municipalidad():
         },
     )
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Municipalidad de Corrientes"
+    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Gobierno de Corrientes"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de la Municipalidad de la Ciudad de Corrientes reescritas con atribución, enlace a fuente e imágenes libres."
+        "Novedades oficiales de la Provincia de Corrientes desarrolladas con atribución, enlace a fuente e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -309,7 +308,7 @@ def generar_rss_municipalidad():
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = titulo_final
         ET.SubElement(item, "link").text = url_nota
-        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"munictes-{huella}"
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"gobctes-{huella}"
         ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
         ET.SubElement(item, "category").text = CATEGORIA_FIJA
         ET.SubElement(item, "description").text = cuerpo_final
@@ -336,4 +335,4 @@ def generar_rss_municipalidad():
 
 
 if __name__ == "__main__":
-    generar_rss_municipalidad()
+    generar_rss_gobierno()
