@@ -15,8 +15,7 @@ from bs4 import BeautifulSoup
 # CONFIGURACIÓN DEL FEED DE LA MUNICIPALIDAD DE CORRIENTES
 # ==========================================
 URLS_LISTADO = [
-    "https://ciudaddecorrientes.gov.ar/noticias",
-    "https://ciudaddecorrientes.gov.ar/",
+    "https://ciudaddecorrientes.gov.ar/te-puede-interesar",
 ]
 DOMINIO_BASE = "https://ciudaddecorrientes.gov.ar"
 ARCHIVO_SALIDA = "rss_municipalidad.xml"
@@ -61,6 +60,14 @@ def limpiar_espacios(texto: str) -> str:
     if not texto:
         return ""
     return re.sub(r"\s+", " ", texto).strip()
+
+
+def formatear_pie_fuente(medio: str, url_origen: str) -> str:
+    return (
+        f'<p><strong>Fuente:</strong> {medio} — '
+        f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">'
+        f'Leer nota completa en {medio}</a></p>'
+    )
 
 
 def detectar_query_tematica(titulo: str, texto: str) -> str:
@@ -133,8 +140,7 @@ def extraer_enlaces_noticias() -> list[tuple[str, str]]:
     for url_base in URLS_LISTADO:
         try:
             resp = requests.get(url_base, headers=HEADERS_WEB, timeout=20)
-            if resp.status_code != 200:
-                continue
+            resp.raise_for_status()
             soup = BeautifulSoup(resp.text, "html.parser")
 
             for a in soup.find_all("a", href=True):
@@ -146,7 +152,6 @@ def extraer_enlaces_noticias() -> list[tuple[str, str]]:
                     continue
 
                 path = parsed.path.rstrip("/")
-                # El portal municipal usa rutas /content/<slug-de-la-noticia>
                 if not path.startswith("/content/"):
                     continue
 
@@ -203,7 +208,8 @@ def extraer_contenido_nota(url_nota: str) -> tuple[str, str]:
         return "", ""
 
 
-def reescribir_con_gemini(titulo_orig: str, texto_orig: str) -> tuple[str, str]:
+def reescribir_con_gemini(titulo_orig: str, texto_orig: str, url_nota: str) -> tuple[str, str]:
+    pie_fuente = formatear_pie_fuente("Municipalidad de Corrientes", url_nota)
     prompt = f"""
 Sos un periodista redactor de un portal de noticias de radio en Corrientes Capital (Sol FM 104.9).
 Redactá una noticia periodística clara, cercana a los vecinos y en español rioplatense neutro a partir de la siguiente gacetilla de la Municipalidad de Corrientes, SIN copiar frases literales del comunicado original.
@@ -247,7 +253,10 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
                     if not cuerpo_nuevo and "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        return titulo_nuevo, f"{cuerpo_nuevo}\n\nFuente: Municipalidad de Corrientes"
+                        parrafos_html = "".join(
+                            f"<p>{p.strip()}</p>" for p in cuerpo_nuevo.splitlines() if p.strip()
+                        )
+                        return titulo_nuevo, f"{parrafos_html}{pie_fuente}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
@@ -256,18 +265,18 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
 
     resumen_fallback = texto_orig[:450] + "..." if len(texto_orig) > 450 else (texto_orig or titulo_orig)
     cuerpo_fallback = (
-        f"Novedad municipal en Corrientes Capital: {resumen_fallback}\n\n"
-        f"Fuente: Municipalidad de Corrientes"
+        f"<p>Novedad municipal en Corrientes Capital: {resumen_fallback}</p>"
+        f"{pie_fuente}"
     )
     return titulo_orig, cuerpo_fallback
 
 
 def generar_rss_municipalidad():
-    print("Consultando portal de la Municipalidad de Corrientes...")
+    print("Consultando https://ciudaddecorrientes.gov.ar/te-puede-interesar ...")
     enlaces = extraer_enlaces_noticias()
 
     if not enlaces:
-        print("No se detectaron enlaces /content/ en el portal municipal.")
+        print("No se detectaron enlaces /content/ en el listado municipal.")
         return
 
     rss = ET.Element(
@@ -282,7 +291,7 @@ def generar_rss_municipalidad():
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Municipalidad de Corrientes"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de la Municipalidad de la Ciudad de Corrientes reescritas con atribución e imágenes libres."
+        "Noticias de la Municipalidad de la Ciudad de Corrientes reescritas con atribución, enlace a fuente e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -292,7 +301,7 @@ def generar_rss_municipalidad():
         titulo_interno, cuerpo_base = extraer_contenido_nota(url_nota)
         titulo_orig = titulo_interno if len(titulo_interno) >= 15 else titulo_lista
 
-        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, cuerpo_base)
+        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, cuerpo_base, url_nota)
         query_img = detectar_query_tematica(titulo_orig, cuerpo_base)
         url_imagen = obtener_imagen_libre(query_img)
         huella = hashlib.md5(url_nota.encode("utf-8")).hexdigest()
