@@ -1,0 +1,286 @@
+import os
+import re
+import time
+import hashlib
+import random
+from difflib import SequenceMatcher
+from datetime import datetime, timezone
+from email.utils import format_datetime
+import xml.etree.ElementTree as ET
+
+import feedparser
+import requests
+from bs4 import BeautifulSoup
+
+# ==========================================
+# CONFIGURACIÓN: INFOBAE + CLARÍN ESPECTÁCULOS Y TECNOLOGÍA
+# ==========================================
+FUENTES = [
+    {
+        "nombre": "Infobae",
+        "url": "https://www.infobae.com/arc/outboundfeeds/rss/",
+        "categoria": "Generales",
+        "cupo": 4,
+    },
+    {
+        "nombre": "Clarín",
+        "url": "https://www.clarin.com/rss/espectaculos/",
+        "categoria": "Espectáculos",
+        "cupo": 4,
+    },
+    {
+        "nombre": "Clarín",
+        "url": "https://www.clarin.com/rss/tecnologia/",
+        "categoria": "Tecnología",
+        "cupo": 4,
+    },
+]
+
+ARCHIVO_SALIDA = "rss_actualidad_tec.xml"
+MAX_TOTAL_NOTICIAS = 12
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
+UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "").strip()
+
+HEADERS_WEB = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    ),
+    "Accept-Language": "es-AR,es;q=0.9",
+}
+
+MODELOS_GEMINI = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash",
+]
+
+IMAGENES_RESPALDO = [
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&q=80",
+    "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80",
+]
+
+
+def limpiar_html(texto: str) -> str:
+    if not texto:
+        return ""
+    limpio = BeautifulSoup(texto, "html.parser").get_text(" ", strip=True)
+    return re.sub(r"\s+", " ", limpio).strip()
+
+
+def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
+    t1 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", titulo_nuevo.lower()).strip()
+    for previo in titulos_aceptados:
+        t2 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", previo.lower()).strip()
+        if SequenceMatcher(None, t1, t2).ratio() >= umbral:
+            return True
+    return False
+
+
+def detectar_query_imagen(titulo: str, resumen: str, categoria: str) -> str:
+    contenido = f"{titulo} {resumen}".lower()
+    if categoria == "Tecnología" or any(p in contenido for p in ["ia", "inteligencia artificial", "celular", "whatsapp", "app", "google", "chip", "robot"]):
+        return "technology digital innovation screen"
+    if categoria == "Espectáculos" or any(p in contenido for p in ["música", "recital", "serie", "película", "cine", "teatro", "tv", "show"]):
+        return "concert stage spotlight entertainment"
+    return "newspaper newsroom city journalism"
+
+
+def obtener_imagen_libre(query: str) -> str:
+    if PIXABAY_API_KEY:
+        try:
+            resp = requests.get(
+                "https://pixabay.com/api/",
+                params={
+                    "key": PIXABAY_API_KEY,
+                    "q": query,
+                    "image_type": "photo",
+                    "orientation": "horizontal",
+                    "safesearch": "true",
+                    "per_page": 10,
+                },
+                timeout=12,
+            )
+            if resp.status_code == 200:
+                hits = resp.json().get("hits", [])
+                if hits:
+                    elegida = random.choice(hits[:5])
+                    return elegida.get("largeImageURL") or elegida.get("webformatURL")
+        except Exception as e:
+            print(f"[Aviso Pixabay] {e}")
+
+    if UNSPLASH_ACCESS_KEY:
+        try:
+            resp = requests.get(
+                "https://api.unsplash.com/search/photos",
+                headers={"Authorization": f"Client-ID {UNSPLASH_ACCESS_KEY}"},
+                params={
+                    "query": query,
+                    "orientation": "landscape",
+                    "per_page": 10,
+                },
+                timeout=12,
+            )
+            if resp.status_code == 200:
+                results = resp.json().get("results", [])
+                if results:
+                    elegida = random.choice(results[:5])
+                    return elegida.get("urls", {}).get("regular")
+        except Exception as e:
+            print(f"[Aviso Unsplash] {e}")
+
+    return random.choice(IMAGENES_RESPALDO)
+
+
+def reescribir_con_gemini(titulo_orig: str, resumen_orig: str, medio: str) -> tuple[str, str]:
+    prompt = f"""
+Sos un redactor de noticias de una radio en Corrientes, Argentina (Sol FM 104.9).
+Redactá una nota breve, clara y en español rioplatense a partir de esta noticia de {medio}, SIN copiar frases literales del texto original.
+
+Reglas estrictas:
+1. No inventes datos, nombres ni cifras que no figuren en el texto base.
+2. Devolvé exactamente este formato:
+TITULO: <titular claro y atractivo para SEO, máximo 85 caracteres>
+CUERPO: <2 párrafos cortos y bien redactados>
+
+Datos base:
+Título original: {titulo_orig}
+Resumen original: {resumen_orig if resumen_orig else titulo_orig}
+""".strip()
+
+    if GEMINI_API_KEY:
+        for modelo in MODELOS_GEMINI:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 450},
+            }
+            try:
+                resp = requests.post(url, json=payload, timeout=20)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    texto = (
+                        data.get("candidates", [{}])[0]
+                        .get("content", {})
+                        .get("parts", [{}])[0]
+                        .get("text", "")
+                        .strip()
+                    )
+                    titulo_nuevo = ""
+                    cuerpo_nuevo = ""
+                    for linea in texto.splitlines():
+                        if linea.upper().startswith("TITULO:"):
+                            titulo_nuevo = linea.split(":", 1)[1].strip()
+                        elif linea.upper().startswith("CUERPO:"):
+                            cuerpo_nuevo = linea.split(":", 1)[1].strip()
+                    if not cuerpo_nuevo and "CUERPO:" in texto:
+                        cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
+                    if titulo_nuevo and cuerpo_nuevo:
+                        return titulo_nuevo, f"{cuerpo_nuevo}\n\nFuente: {medio}"
+            except Exception as e:
+                print(f"[Error Gemini {modelo}] {e}")
+            time.sleep(1.2)
+
+    cuerpo_fallback = (
+        f"{resumen_orig if resumen_orig else titulo_orig}\n\n"
+        f"Fuente: {medio}"
+    )
+    return titulo_orig, cuerpo_fallback
+
+
+def generar_rss_actualidad_tec():
+    rss = ET.Element(
+        "rss",
+        {
+            "version": "2.0",
+            "xmlns:media": "http://search.yahoo.com/mrss/",
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/",
+        },
+    )
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología"
+    ET.SubElement(channel, "link").text = "https://solfm.ar"
+    ET.SubElement(channel, "description").text = (
+        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con atribución e imágenes libres."
+    )
+    ET.SubElement(channel, "language").text = "es-AR"
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
+
+    titulos_aceptados = []
+    enlaces_vistos = set()
+    procesadas = 0
+
+    for fuente in FUENTES:
+        medio = fuente["nombre"]
+        url_feed = fuente["url"]
+        categoria = fuente["categoria"]
+        cupo = fuente["cupo"]
+        print(f"Leyendo {medio} ({categoria}): {url_feed}")
+
+        try:
+            resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
+            feed = feedparser.parse(resp.content)
+        except Exception as e:
+            print(f"[Error leyendo {url_feed}] {e}")
+            continue
+
+        tomadas = 0
+        for entry in feed.entries:
+            if tomadas >= cupo or procesadas >= MAX_TOTAL_NOTICIAS:
+                break
+
+            titulo_orig = limpiar_html(getattr(entry, "title", ""))
+            enlace = getattr(entry, "link", "").strip()
+            resumen_orig = limpiar_html(
+                getattr(entry, "summary", "") or getattr(entry, "description", "")
+            )
+
+            if not titulo_orig or not enlace or enlace in enlaces_vistos:
+                continue
+
+            if es_titulo_duplicado(titulo_orig, titulos_aceptados):
+                continue
+
+            enlaces_vistos.add(enlace)
+            titulos_aceptados.append(titulo_orig)
+
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, resumen_orig, medio)
+            query_img = detectar_query_imagen(titulo_orig, resumen_orig, categoria)
+            url_imagen = obtener_imagen_libre(query_img)
+            huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
+
+            item = ET.SubElement(channel, "item")
+            ET.SubElement(item, "title").text = titulo_final
+            ET.SubElement(item, "link").text = enlace
+            ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"actec-{huella}"
+            ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
+            ET.SubElement(item, "category").text = categoria
+            ET.SubElement(item, "description").text = cuerpo_final
+
+            ET.SubElement(
+                item,
+                "enclosure",
+                {"url": url_imagen, "type": "image/jpeg", "length": "0"},
+            )
+            ET.SubElement(
+                item,
+                "media:content",
+                {"url": url_imagen, "medium": "image", "type": "image/jpeg"},
+            )
+
+            tomadas += 1
+            procesadas += 1
+            print(f"[{procesadas}/{MAX_TOTAL_NOTICIAS}] ({medio} - {categoria}) OK -> {titulo_final}")
+            time.sleep(1.0)
+
+    tree = ET.ElementTree(rss)
+    ET.indent(tree, space="  ", level=0)
+    tree.write(ARCHIVO_SALIDA, encoding="utf-8", xml_declaration=True)
+    print(f"Archivo {ARCHIVO_SALIDA} generado con {procesadas} noticias.")
+
+
+if __name__ == "__main__":
+    generar_rss_actualidad_tec()
