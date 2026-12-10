@@ -1,178 +1,338 @@
-<?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <channel>
-    <title>Sol FM 104.9 - Actualidad, Espectáculos y Tecnología</title>
-    <link>https://solfm.ar</link>
-    <description>Noticias de Infobae y Clarín (Espectáculos y Tecnología) con desarrollo ampliado, fuente e imágenes libres.</description>
-    <language>es-AR</language>
-    <lastBuildDate>Thu, 10 Dec 2026 18:34:01 +0000</lastBuildDate>
-    <item>
-      <title>Polanco, una camioneta de lujo y un operativo: así fue la captura de Michelle Núñez, según Héctor de Mauleón</title>
-      <link>https://www.infobae.com/mexico/2026/12/10/polanco-una-camioneta-de-lujo-y-un-operativo-asi-fue-la-captura-de-michelle-nunez-segun-hector-de-mauleon/</link>
-      <guid isPermaLink="false">actec-5d02b6dbf1ebafab518511bc6f65000c</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:05 +0000</pubDate>
-      <category>Generales</category>
-      <description>Un viaje de compras por exclusivos centros comerciales de la capital del país, a bordo de una camioneta de lujo y sin su equipo habitual de seguridad, fue el factor determinante que permitió a las autoridades federales y estatales concretar la detención de Michelle Núñez Ponce , presidenta municipal de Valle de Bravo.
+import os
+import re
+import time
+import hashlib
+import random
+from difflib import SequenceMatcher
+from datetime import datetime, timezone
+from email.utils import format_datetime
+import xml.etree.ElementTree as ET
 
-De acuerdo con una columna periodística publicada por el periodista Héctor de Mauleón, la captura de la edil morenista —identificada en la carpeta de investigación bajo el nombre clave de “Kelly”— se gestó en absoluto sigilo tras una indicación directa desde la Presidencia de la República. Aunque Valle de Bravo no estaba contemplado originalmente en esta fase del llamado Operativo Enjambre , la publicación de un reportaje del diario británico Financial Times sobre las extorsiones y el control de precios en dicho municipio aceleró las acciones. Desde el 20 de noviembre, equipos de la Secretaría de Seguridad y Protección Ciudadana (SSPC) y de la Fiscalía General de Justicia del Estado de Méxic
+import feedparser
+import requests
+from bs4 import BeautifulSoup
 
-Fuente: Infobae — Leer nota original completa en: https://www.infobae.com/mexico/2026/12/10/polanco-una-camioneta-de-lujo-y-un-operativo-asi-fue-la-captura-de-michelle-nunez-segun-hector-de-mauleon/</description>
-      <enclosure url="https://pixabay.com/get/g3c632fb803565fa56d47fe84ed2b114f63afc526a14c76035027d536cdf825c5a5130da710a165eef4fa291526039098f60235bc56ffb6b3f77a74c110d9fd37_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g3c632fb803565fa56d47fe84ed2b114f63afc526a14c76035027d536cdf825c5a5130da710a165eef4fa291526039098f60235bc56ffb6b3f77a74c110d9fd37_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>La clase Europe decide su Europeo en el 50 aniversario de la Christmas Race de Palamós</title>
-      <link>https://www.infobae.com/america/agencias/2026/12/10/la-clase-europe-decide-su-europeo-en-el-50-aniversario-de-la-christmas-race-de-palamos/</link>
-      <guid isPermaLink="false">actec-9e6e74203a0a10389b0699484eac7c32</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:11 +0000</pubDate>
-      <category>Generales</category>
-      <description>La 50ª edición de la Christmas Race de Palamós (Girona), que se disputará del 19 al 22 de diciembre con más de doscientas tripulaciones, acogerá el Campeonato de Europa de la clase Europe dentro de su programa conmemorativo del medio siglo de historia, según ha informado el Club Nàutic Costa Brava-Vela Palamós.
+# ==========================================
+# CONFIGURACIÓN: INFOBAE + CLARÍN ESPECTÁCULOS Y TECNOLOGÍA
+# ==========================================
+FUENTES = [
+    {
+        "nombre": "Infobae",
+        "url": "https://www.infobae.com/arc/outboundfeeds/rss/",
+        "categoria": "Generales",
+        "cupo": 4,
+    },
+    {
+        "nombre": "Clarín",
+        "url": "https://www.clarin.com/rss/espectaculos/",
+        "categoria": "Espectáculos",
+        "cupo": 4,
+    },
+    {
+        "nombre": "Clarín",
+        "url": "https://www.clarin.com/rss/tecnologia/",
+        "categoria": "Tecnología",
+        "cupo": 4,
+    },
+]
 
-La organización ha preparado un calendario de actos alrededor de la regata para recordar estas cinco décadas en la localidad gerundense, que reunirán a regatistas de países como España, Francia, Gran Bretaña, Alemania, Brasil y Canadá en las clases Europe, 420 y 29er. El 17 de diciembre tendrá lugar la celebración conmemorativa en el puerto de Palamós, dos días antes de que arranque la competición, con presencia institucional y de figuras vinculadas a la vela olímpica española como Alejandro Abascal y Josele Doreste.
+ARCHIVO_SALIDA = "rss_actualidad_tec.xml"
+MAX_TOTAL_NOTICIAS = 12
 
-Fuente: Infobae — Leer nota original completa en: https://www.infobae.com/america/agencias/2026/12/10/la-clase-europe-decide-su-europeo-en-el-50-aniversario-de-la-christmas-race-de-palamos/</description>
-      <enclosure url="https://pixabay.com/get/g44a07f29a03b458e82cf2840a7cae1c9988d9fac3ad88ef5de44bd9ef57aa486ba2effb71ef5ea21031c418465982dccb97fa30f99c3375beba8ede3b3434068_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g44a07f29a03b458e82cf2840a7cae1c9988d9fac3ad88ef5de44bd9ef57aa486ba2effb71ef5ea21031c418465982dccb97fa30f99c3375beba8ede3b3434068_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>El Valencia aprueba un presupuesto récord de 48 millones, 4 más del gasto real en la 25-26</title>
-      <link>https://www.infobae.com/espana/agencias/2026/12/10/el-valencia-aprueba-un-presupuesto-record-de-48-millones-4-mas-del-gasto-real-en-la-25-26/</link>
-      <guid isPermaLink="false">actec-cbf84cc62f2169d2b4670b2580d55688</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:16 +0000</pubDate>
-      <category>Generales</category>
-      <description>Valencia, 10 dic (EFE).- El Valencia Basket aprobó este jueves en su junta general de accionistas un presupuesto récord para la campaña 2026-27 de 48 millones de euros, 4 millones más de los 44 que gastó en la 2025-26, en la que había presupuestado 35 millones, que ya eran la cifra más alta de su historia y que superó en un 25,7%.
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
+UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "").strip()
 
-El club explicó que el coste neto del equipo masculino para este nuevo ejercicio es “ligeramente inferior a 14 millones de euros”, cuando la pasada campaña gastó 9,5 millones netos en los sueldos de ese equipo. El crecimiento lo enmarca en la “escalada de gasto” de los equipos de la Euroliga y con el fin de “seguir siendo competitivo” en el torneo. El coste neto del equipo femenino es de 1,4 millones tras tener presupuestado el curso pasado 1,25 para los sueldos netos de esa plantilla y la entidad explica que lo incrementa para “adaptarse a las distintas fases de una temporada diferente debido al panorama cambiante del baloncesto femenino a nivel global”.
+HEADERS_WEB = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    ),
+    "Accept-Language": "es-AR,es;q=0.9",
+}
 
-Fuente: Infobae — Leer nota original completa en: https://www.infobae.com/espana/agencias/2026/12/10/el-valencia-aprueba-un-presupuesto-record-de-48-millones-4-mas-del-gasto-real-en-la-25-26/</description>
-      <enclosure url="https://pixabay.com/get/g3c632fb803565fa56d47fe84ed2b114f63afc526a14c76035027d536cdf825c5a5130da710a165eef4fa291526039098f60235bc56ffb6b3f77a74c110d9fd37_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g3c632fb803565fa56d47fe84ed2b114f63afc526a14c76035027d536cdf825c5a5130da710a165eef4fa291526039098f60235bc56ffb6b3f77a74c110d9fd37_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Popocatépetl tuvo 50 emisiones este 10 de diciembre</title>
-      <link>https://www.infobae.com/mexico/2026/12/10/popocatepetl-tuvo-50-emisiones-este-10-de-diciembre/</link>
-      <guid isPermaLink="false">actec-fd11a2923c896bdbc8b996b49d6dc724</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:21 +0000</pubDate>
-      <category>Generales</category>
-      <description>El volcán Popocatépetl reportó 50 exhalaciones en las últimas 24 horas, de acuerdo con el monitoreo diario que realiza el Centro Nacional de Prevención de Desastres (Cenapred) junto a la Universidad Nacional Autónoma de México (UNAM).
+MODELOS_GEMINI = [
+    "gemini-1.5-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-2.0-flash",
+]
 
-Actualmente, Don Goyo , como también es conocido, se encuentra en Amarillo Fase 2 , detalla el Semáforo de Alerta Volcánica del Cenapred y la UNAM. En consecuencia, se hace un llamado a la gente a no acercarse al volcán, sobre todo al cráter, por el peligro que implica la caída de fragmentos balísticos.
+IMAGENES_RESPALDO = [
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&q=80",
+    "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80",
+]
 
-Fuente: Infobae — Leer nota original completa en: https://www.infobae.com/mexico/2026/12/10/popocatepetl-tuvo-50-emisiones-este-10-de-diciembre/</description>
-      <enclosure url="https://pixabay.com/get/g06b74765356bb81e43a61a1a6c85aa5eb6f3fd559d86658d0eee6c1808b09eca329712f3a92599ff03f5fe605c43b5d33b5273f01d8dd82ab7a35c59d8459144_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g06b74765356bb81e43a61a1a6c85aa5eb6f3fd559d86658d0eee6c1808b09eca329712f3a92599ff03f5fe605c43b5d33b5273f01d8dd82ab7a35c59d8459144_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Subastan por una cifra millonaria la chaqueta de “Thriller” que Michael Jackson regaló a un músico</title>
-      <link>https://www.clarin.com/espectaculos/subastan-cifra-millonaria-chaqueta-thriller-michael-jackson-regalo-musico_0_2hmaDzOYue.html</link>
-      <guid isPermaLink="false">actec-2665be43c604aa7f124329b6d953db6d</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:26 +0000</pubDate>
-      <category>Espectáculos</category>
-      <description>En 1983, Michael Jackson revolucionó la industria musical con el videoclip de Thriller , una producción de casi 14 minutos que mezcló música, baile y terror que actualmente acumula 1224 millones de reproducciones . Entre zombis y una coreografía inolvidable, lucía una chaqueta de cuero rojo intenso , con detalles negros, hombreras pronunciadas y un diseño geométrico que el cantante eligió llevar abierta, sobre una remera negra lisa.
 
-Más de cuatro décadas después, otra chaqueta vinculada a ese fenómeno llegó a una subasta organizada por Julien's Auctions en Abu Dhabi, Emiratos Árabes Unidos. El precio inicial fue de entre 4.000 y 6.000 dólares , pero el interés de los coleccionistas hizo que las ofertas superaran ampliamente ese cálculo. Al momento de la consulta, la puja más alta alcanza los 20.000 dólares y el remate todavía sigue abierto hasta este viernes 11 de diciembre.
+def limpiar_html(texto: str) -> str:
+    if not texto:
+        return ""
+    limpio = BeautifulSoup(texto, "html.parser").get_text(" ", strip=True)
+    return re.sub(r"\s+", " ", limpio).strip()
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/espectaculos/subastan-cifra-millonaria-chaqueta-thriller-michael-jackson-regalo-musico_0_2hmaDzOYue.html</description>
-      <enclosure url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>No mires a Sydney Sweeney en 'La empleada' si fantaseabas con ella</title>
-      <link>https://www.clarin.com/espectaculos/mires-sydney-sweeney-empleada-fantaseabas_0_E0GbiyrdRQ.html</link>
-      <guid isPermaLink="false">actec-824a9bc1e263b8f649a3eebefa26f133</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:30 +0000</pubDate>
-      <category>Espectáculos</category>
-      <description>Fuimos a su encuentro –digámoslo rapidito– porque asumimos que La empleada era, más que un título, un eufemismo super elegante. En realidad se llama The Housemaid . Hacia allí nos dirigimos imaginando a Sydney Sweeney con el delantal de mucamita.
 
-La peli se filmó con un modesto presupuesto de USD 35 millones y, pese a estrenarse el mismo día que Avatar: Fuego y cenizas , este thriller psicológico –ponele– recaudó más de USD 400 millones a nivel mundial. Fue un éxito en los cines y lo sigue siendo ahora en la plataforma Prime Video . Hola, soy Sydney Sweeney, la chica de la polémica campaña que levantó polvoreda en el mundo del deporte , haciendo de empleada doméstica. ¿Qué tul?
+def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
+    try:
+        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=14)
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, "html.parser")
+            contenedor = soup.find("article") or soup.find("main") or soup
+            parrafos = []
+            for p in contenedor.find_all("p"):
+                txt = limpiar_html(p.get_text(" "))
+                if (
+                    len(txt) >= 60
+                    and txt.lower() != resumen_feed.lower()
+                    and not any(
+                        b in txt.lower()
+                        for b in [
+                            "suscribite",
+                            "todos los derechos",
+                            "política de privacidad",
+                            "cookies",
+                            "iniciá sesión",
+                            "seguí leyendo",
+                            "temas que aparecen",
+                            "mirá también",
+                        ]
+                    )
+                ):
+                    parrafos.append(txt)
+            if len(parrafos) >= 2:
+                return parrafos[:4]
+    except Exception as e:
+        print(f"[Aviso leyendo nota {url_nota}] {e}")
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/espectaculos/mires-sydney-sweeney-empleada-fantaseabas_0_E0GbiyrdRQ.html</description>
-      <enclosure url="https://pixabay.com/get/g06b74765356bb81e43a61a1a6c85aa5eb6f3fd559d86658d0eee6c1808b09eca329712f3a92599ff03f5fe605c43b5d33b5273f01d8dd82ab7a35c59d8459144_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g06b74765356bb81e43a61a1a6c85aa5eb6f3fd559d86658d0eee6c1808b09eca329712f3a92599ff03f5fe605c43b5d33b5273f01d8dd82ab7a35c59d8459144_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>La música hecha con inteligencia artificial, bajo la lupa de las grandes plataformas</title>
-      <link>https://www.clarin.com/espectaculos/musica-hecha-inteligencia-artificial-lupa-grandes-plataformas_0_4mwjXYonI6.html</link>
-      <guid isPermaLink="false">actec-ca9ed170eaf143a552426a54a6528234</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:35 +0000</pubDate>
-      <category>Espectáculos</category>
-      <description>Crear una canción con inteligencia artificial ya no es algo reservado para expertos en tecnología. Con unas pocas instrucciones, hoy cualquiera puede generar una melodía, escribir una letra, armar los arreglos e incluso conseguir una voz que se parezca a la de un cantante famoso. El problema es que, mientras estas herramientas se vuelven cada vez más accesibles, la industria musical todavía intenta ponerse de acuerdo sobre cómo manejar el fenómeno.
+    return [resumen_feed] if resumen_feed else []
 
-Por eso, las grandes plataformas de streaming empezaron a mover sus fichas. YouTube , Spotify, Deezer y Tidal anunciaron distintas medidas para identificar la música generada con inteligencia artificial, controlar cómo circula y, en algunos casos, evitar que esas canciones reciban dinero por sus reproducciones. La preocupación tiene varios frentes: desde las voces clonadas sin permiso hasta las canciones producidas en masa para conseguir reproducciones y cobrar regalías. En definitiva, la pregunta es quién gana plata cuando una canción se hace con inteligencia artificial y qué pasa con los músicos que viven de su trabajo.
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/espectaculos/musica-hecha-inteligencia-artificial-lupa-grandes-plataformas_0_4mwjXYonI6.html</description>
-      <enclosure url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Mirtha, AC/DC y Stranger Things: qué tienen en común y por qué los argentinos los buscaron en Google</title>
-      <link>https://www.clarin.com/espectaculos/mirtha-acdc-stranger-things-comun-argentinos-buscaron-google_0_t4kiVat7W4.html</link>
-      <guid isPermaLink="false">actec-9d31e30c5bb6744d9d3087b03e69e87d</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:40 +0000</pubDate>
-      <category>Espectáculos</category>
-      <description>Si hubiera que resumir el 2026 argentino a partir de las búsquedas de Google , la combinación podría parecer salida de una conversación bastante extraña. Sin embargo, nombres como Mirtha Legrand , AC/DC , Bad Bunny y Stranger Things tienen en común que despertaron la curiosidad del público y se metieron entre las tendencias del año .
+def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
+    t1 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", titulo_nuevo.lower()).strip()
+    for previo in titulos_aceptados:
+        t2 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", previo.lower()).strip()
+        if SequenceMatcher(None, t1, t2).ratio() >= umbral:
+            return True
+    return False
 
-Google presentó este miércoles 9 de diciembre su informe "El año en búsquedas 2026" , que recopila los términos que registraron mayor crecimiento en el Buscador durante los doce meses. Y entre la fiebre mundialista, la inteligencia artificial y los acontecimientos internacionales, el espectáculo tuvo un lugar destacado . Uno de los datos más llamativos fue el de Mirtha Legrand , quien se ubicó tercera en el ranking general de búsquedas y encabezó la lista de personalidades más consultadas, por encima de Lionel Messi, Erling Haaland, Jude Bellingham y Bad Bunny .
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/espectaculos/mirtha-acdc-stranger-things-comun-argentinos-buscaron-google_0_t4kiVat7W4.html</description>
-      <enclosure url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Amazon desafía a Nvidia: cómo son los chips con los que busca cambiar las reglas del negocio de la IA</title>
-      <link>https://www.clarin.com/tecnologia/amazon-desafia-nvidia-chips-busca-cambiar-reglas-negocio-ia_0_lnojMVHubf.html</link>
-      <guid isPermaLink="false">actec-206e46846b4e571963489cdddcdb9eea</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:45 +0000</pubDate>
-      <category>Tecnología</category>
-      <description>La próxima batalla por el dominio de la inteligencia artificial se librará en el terreno de los chips . Nvidia , hasta ahora dueña indiscutida de ese negocio, encontró en Amazon Web Services (AWS) un rival de fuste. Durante re:Invent 2026 , la compañía presentó sus cartas para disputar ese mercado con una apuesta propia, la familia de procesadores Trainium .
+def detectar_query_imagen(titulo: str, resumen: str, categoria: str) -> str:
+    contenido = f"{titulo} {resumen}".lower()
+    if categoria == "Tecnología" or any(
+        p in contenido for p in ["ia", "inteligencia artificial", "celular", "whatsapp", "app", "google", "chip", "robot"]
+    ):
+        return "technology digital innovation screen"
+    if categoria == "Espectáculos" or any(
+        p in contenido for p in ["música", "recital", "serie", "película", "cine", "teatro", "tv", "show"]
+    ):
+        return "concert stage spotlight entertainment"
+    return "newspaper newsroom city journalism"
 
-Durante el evento, AWS presentó los detalles de Trainium3SR y anticipó la llegada de Trainium4 . Ambos desarrollos responden a una estrategia que la compañía sostiene desde hace años. En muchas aplicaciones de IA, el desafío no consiste en fabricar el procesador más potente , sino en conseguir que cada operación demande menos recursos y dinero. Nvidia concentra sus esfuerzos en ampliar la capacidad de cálculo de sus aceleradores. Amazon, en cambio, busca ganar terreno con chips propios que permitan atender millones de consultas sin disparar los costos de infraestructura . La apuesta apunta a un mercado en el que la eficiencia económica será tan decisiva como el rendimiento.
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/tecnologia/amazon-desafia-nvidia-chips-busca-cambiar-reglas-negocio-ia_0_lnojMVHubf.html</description>
-      <enclosure url="https://pixabay.com/get/g3c632fb803565fa56d47fe84ed2b114f63afc526a14c76035027d536cdf825c5a5130da710a165eef4fa291526039098f60235bc56ffb6b3f77a74c110d9fd37_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g3c632fb803565fa56d47fe84ed2b114f63afc526a14c76035027d536cdf825c5a5130da710a165eef4fa291526039098f60235bc56ffb6b3f77a74c110d9fd37_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Dario Amodei, el CEO de Anthropic, fue elegido personaje del año por la revista Time</title>
-      <link>https://www.clarin.com/tecnologia/dario-amodei-ceo-anthropic-elegido-personaje-ano-revista-time_0_zJtoiqIMVA.html</link>
-      <guid isPermaLink="false">actec-d1cf87b79d6bb0de9d7fabc3798e3d26</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:50 +0000</pubDate>
-      <category>Tecnología</category>
-      <description>En una época en la que el desarrollo de la Inteligencia Artificial se lleva casi todas las miradas del mundo, la revista estadounidense Time eligió este jueves a Dario Amodei , cofundador y consejero delegado de Anthropic , como personaje del año 2026 . Su empresa debutó el pasado noviembre en Wall Street con una valoración de 1,5 billones de dólares.
+def obtener_imagen_libre(query: str) -> str:
+    if PIXABAY_API_KEY:
+        try:
+            resp = requests.get(
+                "https://pixabay.com/api/",
+                params={
+                    "key": PIXABAY_API_KEY,
+                    "q": query,
+                    "image_type": "photo",
+                    "orientation": "horizontal",
+                    "safesearch": "true",
+                    "per_page": 10,
+                },
+                timeout=12,
+            )
+            if resp.status_code == 200:
+                hits = resp.json().get("hits", [])
+                if hits:
+                    elegida = random.choice(hits[:5])
+                    return elegida.get("largeImageURL") or elegida.get("webformatURL")
+        except Exception as e:
+            print(f"[Aviso Pixabay] {e}")
 
-Amodei, de 43 años, se convirtió en una de las figuras más influyentes de Silicon Valley al frente de Anthropic, empresa que fundó en 2021 junto a otros antiguos empleados de OpenAI. Fue elegido por Time por su papel en el desarrollo de la IA, una tecnología cuyo potencial para transformar el mundo defiende al tiempo que advierte de sus riesgos para la humanidad . El director de Time, Sam Jacobs, destacó que buena parte de las grandes noticias de este año estuvieron relacionadas con los avances de esta nueva tecnología y, en muchas ocasiones, con el propio Amodei.
+    if UNSPLASH_ACCESS_KEY:
+        try:
+            resp = requests.get(
+                "https://api.unsplash.com/search/photos",
+                headers={"Authorization": f"Client-ID {UNSPLASH_ACCESS_KEY}"},
+                params={
+                    "query": query,
+                    "orientation": "landscape",
+                    "per_page": 10,
+                },
+                timeout=12,
+            )
+            if resp.status_code == 200:
+                results = resp.json().get("results", [])
+                if results:
+                    elegida = random.choice(results[:5])
+                    return elegida.get("urls", {}).get("regular")
+        except Exception as e:
+            print(f"[Aviso Unsplash] {e}")
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/tecnologia/dario-amodei-ceo-anthropic-elegido-personaje-ano-revista-time_0_zJtoiqIMVA.html</description>
-      <enclosure url="https://pixabay.com/get/g44a07f29a03b458e82cf2840a7cae1c9988d9fac3ad88ef5de44bd9ef57aa486ba2effb71ef5ea21031c418465982dccb97fa30f99c3375beba8ede3b3434068_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g44a07f29a03b458e82cf2840a7cae1c9988d9fac3ad88ef5de44bd9ef57aa486ba2effb71ef5ea21031c418465982dccb97fa30f99c3375beba8ede3b3434068_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Microsoft advierte que las IA empiezan a comunicarse en un lenguaje incomprensible para los humanos: qué es el "neuralese"</title>
-      <link>https://www.clarin.com/tecnologia/microsoft-advierte-ia-empiezan-comunicarse-lenguaje-incomprensible-humanos-neuralese_0_7LF7HeBfO3.html</link>
-      <guid isPermaLink="false">actec-1940bf0e8c8c2959aa17a65f8274a203</guid>
-      <pubDate>Thu, 10 Dec 2026 18:34:55 +0000</pubDate>
-      <category>Tecnología</category>
-      <description>Una escena que hasta hace poco parecía reservada a las películas de ciencia ficción empieza a preocupar a los principales referentes de la industria tecnológica. Los sistemas de inteligencia artificial (IA) están comenzando a comunicarse entre sí mediante un lenguaje que los seres humanos no pueden comprender y que podría dificultar cada vez más la supervisión de sus acciones.
+    return random.choice(IMAGENES_RESPALDO)
 
-La advertencia proviene de Brad Smith , presidente y vicepresidente del directorio de Microsoft , quien publicó este martes un extenso documento en el blog oficial de la compañía en el que alertó sobre los riesgos asociados al creciente nivel de autonomía de estos sistemas. Uno de los fenómenos que más inquietud genera en el gigante tecnológico es el denominado neuralese , una forma de comunicación que permite a las inteligencias artificiales intercambiar información sin necesidad de utilizar un idioma humano .
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/tecnologia/microsoft-advierte-ia-empiezan-comunicarse-lenguaje-incomprensible-humanos-neuralese_0_7LF7HeBfO3.html</description>
-      <enclosure url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g877b5849a7cea190a255ab9fc928ddc226fdc97cf92d8b69894500f01e8ddb9af7aa9a993300688860d9d320a30f67a169150400db94e6e69e44518a3d13ba22_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Qué es y qué hace Vercel, la empresa de un argentino que encontró un negocio multimillonario detrás del boom de la IA</title>
-      <link>https://www.clarin.com/tecnologia/hace-vercel-empresa-argentino-encontro-negocio-multimillonario-detras-boom-ia_0_jsAaAWCt8Y.html</link>
-      <guid isPermaLink="false">actec-b03e8fea1e18421785bacf859a5fa08f</guid>
-      <pubDate>Thu, 10 Dec 2026 18:35:00 +0000</pubDate>
-      <category>Tecnología</category>
-      <description>Cada vez que una persona le hace una pregunta a un chatbot de inteligencia artificial , detrás de esa sencilla acción se pone en marcha un complejo entramado tecnológico .
+def reescribir_con_gemini(titulo_orig: str, parrafos_nota: list[str], medio: str) -> tuple[str, str]:
+    texto_base = " ".join(parrafos_nota)[:2400] if parrafos_nota else titulo_orig
 
-Hay chips, centros de datos, modelos capaces de interpretar el lenguaje humano y programas que permiten que todas esas piezas funcionen en conjunto. En una parte de ese engranaje aparece el nombre de una empresa fundada por un argentino: Vercel . Creada en 2015 por Guillermo Rauch , un programador autodidacta criado en Lanús , la compañía estadounidense se convirtió en uno de los proveedores de tecnología más relevantes para el desarrollo de sitios web y aplicaciones . El auge de la inteligencia artificial generativa, lejos de amenazar su modelo de negocios, le abrió un mercado todavía más grande.
+    prompt = f"""
+Sos un redactor de noticias de una radio en Corrientes, Argentina (Sol FM 104.9).
+Redactá una nota periodística clara, descriptiva y en español rioplatense a partir de esta información de {medio}, SIN copiar frases literales del texto original.
 
-Fuente: Clarín — Leer nota original completa en: https://www.clarin.com/tecnologia/hace-vercel-empresa-argentino-encontro-negocio-multimillonario-detras-boom-ia_0_jsAaAWCt8Y.html</description>
-      <enclosure url="https://pixabay.com/get/gc90a04918cdb7b7ed887ec6e8dfbcf82851f3b71275de5baff4d6700cceb3aaf172ac4eea7e0936ac78da9940d893fbd0fb583e05ec344a950ac0691e8128b9d_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gc90a04918cdb7b7ed887ec6e8dfbcf82851f3b71275de5baff4d6700cceb3aaf172ac4eea7e0936ac78da9940d893fbd0fb583e05ec344a950ac0691e8128b9d_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-  </channel>
-</rss>
+Reglas estrictas:
+1. No inventes datos, nombres ni cifras que no figuren en el texto base.
+2. Estructurá el cuerpo en 2 párrafos distintos y complementarios:
+   - Párrafo 1: síntesis clara del hecho principal.
+   - Párrafo 2: ampliación descriptiva con contexto, detalles o consecuencias.
+3. No incluyas líneas de "Fuente:" ni enlaces dentro del cuerpo.
+4. Devolvé exactamente este formato:
+TITULO: <titular claro y atractivo para SEO, máximo 85 caracteres>
+CUERPO:
+<Párrafo 1>
+
+<Párrafo 2>
+
+Datos base:
+Título original: {titulo_orig}
+Texto base: {texto_base}
+""".strip()
+
+    if GEMINI_API_KEY:
+        for modelo in MODELOS_GEMINI:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
+            payload = {
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 600},
+            }
+            try:
+                resp = requests.post(url, json=payload, timeout=20)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    texto = (
+                        data.get("candidates", [{}])[0]
+                        .get("content", {})
+                        .get("parts", [{}])[0]
+                        .get("text", "")
+                        .strip()
+                    )
+                    titulo_nuevo = ""
+                    cuerpo_nuevo = ""
+                    for linea in texto.splitlines():
+                        if linea.upper().startswith("TITULO:"):
+                            titulo_nuevo = linea.split(":", 1)[1].strip()
+                    if "CUERPO:" in texto:
+                        cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
+                    if titulo_nuevo and cuerpo_nuevo:
+                        parrafos_limpios = [p.strip() for p in cuerpo_nuevo.splitlines() if p.strip()]
+                        return titulo_nuevo, "\n\n".join(parrafos_limpios)
+                else:
+                    print(f"[Gemini {modelo}] HTTP {resp.status_code}")
+            except Exception as e:
+                print(f"[Error Gemini {modelo}] {e}")
+            time.sleep(1.2)
+
+    if len(parrafos_nota) >= 2:
+        bloque_1 = parrafos_nota[0]
+        bloque_2 = " ".join(parrafos_nota[1:3])[:700]
+        return titulo_orig, f"{bloque_1}\n\n{bloque_2}"
+    elif len(parrafos_nota) == 1:
+        return titulo_orig, parrafos_nota[0]
+    return titulo_orig, titulo_orig
+
+
+def generar_rss_actualidad_tec():
+    rss = ET.Element(
+        "rss",
+        {
+            "version": "2.0",
+            "xmlns:media": "http://search.yahoo.com/mrss/",
+            "xmlns:dc": "http://purl.org/dc/elements/1.1/",
+        },
+    )
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología"
+    ET.SubElement(channel, "link").text = "https://solfm.ar"
+    ET.SubElement(channel, "description").text = (
+        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con desarrollo ampliado e imágenes libres."
+    )
+    ET.SubElement(channel, "language").text = "es-AR"
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
+
+    titulos_aceptados = []
+    enlaces_vistos = set()
+    procesadas = 0
+
+    for fuente in FUENTES:
+        medio = fuente["nombre"]
+        url_feed = fuente["url"]
+        categoria = fuente["categoria"]
+        cupo = fuente["cupo"]
+        print(f"Leyendo {medio} ({categoria}): {url_feed}")
+
+        try:
+            resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
+            feed = feedparser.parse(resp.content)
+        except Exception as e:
+            print(f"[Error leyendo {url_feed}] {e}")
+            continue
+
+        tomadas = 0
+        for entry in feed.entries:
+            if tomadas >= cupo or procesadas >= MAX_TOTAL_NOTICIAS:
+                break
+
+            titulo_orig = limpiar_html(getattr(entry, "title", ""))
+            enlace = getattr(entry, "link", "").strip()
+            resumen_orig = limpiar_html(
+                getattr(entry, "summary", "") or getattr(entry, "description", "")
+            )
+
+            if not titulo_orig or not enlace or enlace in enlaces_vistos:
+                continue
+
+            if es_titulo_duplicado(titulo_orig, titulos_aceptados):
+                continue
+
+            enlaces_vistos.add(enlace)
+            titulos_aceptados.append(titulo_orig)
+
+            parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio)
+            query_img = detectar_query_imagen(titulo_orig, " ".join(parrafos_nota), categoria)
+            url_imagen = obtener_imagen_libre(query_img)
+            huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
+
+            item = ET.SubElement(channel, "item")
+            ET.SubElement(item, "title").text = titulo_final
+            ET.SubElement(item, "link").text = enlace
+            ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"actec-{huella}"
+            ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
+            ET.SubElement(item, "category").text = categoria
+            ET.SubElement(item, "description").text = cuerpo_final
+
+            ET.SubElement(
+                item,
+                "enclosure",
+                {"url": url_imagen, "type": "image/jpeg", "length": "0"},
+            )
+            ET.SubElement(
+                item,
+                "media:content",
+                {"url": url_imagen, "medium": "image", "type": "image/jpeg"},
+            )
+
+            tomadas += 1
+            procesadas += 1
+            print(f"[{procesadas}/{MAX_TOTAL_NOTICIAS}] ({medio} - {categoria}) OK -> {titulo_final}")
+            time.sleep(1.0)
+
+    tree = ET.ElementTree(rss)
+    ET.indent(tree, space="  ", level=0)
+    tree.write(ARCHIVO_SALIDA, encoding="utf-8", xml_declaration=True)
+    print(f"Archivo {ARCHIVO_SALIDA} generado con {procesadas} noticias.")
+
+
+if __name__ == "__main__":
+    generar_rss_actualidad_tec()
