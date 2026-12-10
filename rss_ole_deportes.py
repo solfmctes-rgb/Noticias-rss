@@ -3,24 +3,51 @@ import re
 import time
 import hashlib
 import random
+from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from email.utils import format_datetime
 import xml.etree.ElementTree as ET
 
 import feedparser
 import requests
+from bs4 import BeautifulSoup
 
 # ==========================================
-# CONFIGURACIÓN DEL FEED EXCLUSIVO DE OLÉ
+# CONFIGURACIÓN DE FUENTES DEPORTIVAS (OLÉ + TYC + ESPN)
 # ==========================================
-FEED_OLE_URL = "https://www.ole.com.ar/rss/ultimas-noticias/"
+FUENTES_DEPORTES = [
+    {
+        "nombre": "Olé",
+        "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
+        "cupo": 4,
+    },
+    {
+        "nombre": "TyC Sports",
+        "url": "https://www.tycsports.com/rss/futbol.xml",
+        "cupo": 4,
+    },
+    {
+        "nombre": "ESPN",
+        "url": "https://www.espn.com.ar/espn/rss/futbol/news",
+        "cupo": 4,
+    },
+]
+
 ARCHIVO_SALIDA = "rss_deportes.xml"
 CATEGORIA_FIJA = "Deportes"
-MAX_NOTICIAS = 12  # Cantidad máxima de notas en el XML final
+MAX_TOTAL_NOTICIAS = 12
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
 UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "").strip()
+
+HEADERS_WEB = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    ),
+    "Accept-Language": "es-AR,es;q=0.9",
+}
 
 MODELOS_GEMINI = [
     "gemini-2.5-flash",
@@ -28,49 +55,63 @@ MODELOS_GEMINI = [
     "gemini-2.0-flash",
 ]
 
-# Consultas seguras en inglés para evitar fotos con copyright
-QUERIES_DEPORTES = [
-    "soccer stadium match",
-    "football pitch ball",
-    "soccer players action",
-    "football fans stadium",
-    "soccer goalkeeper field",
-    "sports stadium lights",
+QUERIES_FUTBOL = [
+    "soccer stadium night match",
+    "football ball green pitch",
+    "soccer players stadium grass",
+    "football goal net stadium",
 ]
 
-# Respaldo final libre de derechos si ambas APIs fallan o llegan al límite
 IMAGENES_RESPALDO = [
-    "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80",
+    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1200&q=80",
     "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1200&q=80",
-    "https://images.unsplash.com/photo-1518605368461-1ee7e33f0d3d?w=1200&q=80",
+    "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&q=80",
+    "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&q=80",
 ]
 
 
 def limpiar_html(texto: str) -> str:
     if not texto:
         return ""
-    texto = re.sub(r"<[^>]+>", " ", texto)
-    texto = re.sub(r"\s+", " ", texto).strip()
-    return texto
+    limpio = BeautifulSoup(texto, "html.parser").get_text(" ", strip=True)
+    return re.sub(r"\s+", " ", limpio).strip()
 
 
-def detectar_query_deportiva(titulo: str, resumen: str) -> str:
-    texto = f"{titulo} {resumen}".lower()
-    if any(p in texto for p in ["arquero", "atajada", "penal", "dibu", "armani", "romero"]):
-        return "soccer goalkeeper"
-    if any(p in texto for p in ["selección", "scaloni", "messi", "eliminatorias", "mundial"]):
-        return "soccer stadium celebration"
-    if any(p in texto for p in ["básquet", "nba", "liga nacional", "basquet"]):
-        return "basketball court game"
-    if any(p in texto for p in ["tenis", "atp", "roland garros", "wimbledon"]):
-        return "tennis court match"
-    if any(p in texto for p in ["fórmula 1", "colapinto", "tc", "turismo carretera", "autos"]):
-        return "race car track"
-    return random.choice(QUERIES_DEPORTES)
+def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
+    t1 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", titulo_nuevo.lower()).strip()
+    palabras_1 = {p for p in t1.split() if len(p) > 3}
+
+    for previo in titulos_aceptados:
+        t2 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", previo.lower()).strip()
+        if SequenceMatcher(None, t1, t2).ratio() >= umbral:
+            return True
+        palabras_2 = {p for p in t2.split() if len(p) > 3}
+        if palabras_1 and palabras_2:
+            coincidencia = len(palabras_1 & palabras_2) / min(len(palabras_1), len(palabras_2))
+            if coincidencia >= 0.65:
+                return True
+    return False
+
+
+def detectar_query_deporte(titulo: str, resumen: str) -> str:
+    contenido = f"{titulo} {resumen}".lower()
+    if any(p in contenido for p in ["tenis", "atp", "wta", "roland garros", "wimbledon", "us open", "australian open"]):
+        return "tennis court racket ball"
+    if any(p in contenido for p in ["básquet", "nba", "basquet", "liga nacional"]):
+        return "basketball court hoop"
+    if any(p in contenido for p in ["fórmula 1", "f1", "colapinto", "tc", "turismo carretera", "automovilismo", "motogp"]):
+        return "formula 1 race car track"
+    if any(p in contenido for p in ["rugby", "pumas", "los pumas"]):
+        return "rugby stadium ball"
+    if any(p in contenido for p in ["boxeo", "pelea", "ufc"]):
+        return "boxing ring gloves"
+    if any(p in contenido for p in ["hockey", "leonas", "leones"]):
+        return "field hockey match"
+    return random.choice(QUERIES_FUTBOL)
 
 
 def obtener_imagen_libre(query: str) -> str:
-    # 1. Intentar con Pixabay
+    # Descarta cualquier foto del feed original y busca siempre en bancos libres
     if PIXABAY_API_KEY:
         try:
             resp = requests.get(
@@ -80,21 +121,19 @@ def obtener_imagen_libre(query: str) -> str:
                     "q": query,
                     "image_type": "photo",
                     "orientation": "horizontal",
-                    "category": "sports",
                     "safesearch": "true",
-                    "per_page": 10,
+                    "per_page": 12,
                 },
                 timeout=12,
             )
             if resp.status_code == 200:
                 hits = resp.json().get("hits", [])
                 if hits:
-                    elegida = random.choice(hits[:5])
+                    elegida = random.choice(hits[:6])
                     return elegida.get("largeImageURL") or elegida.get("webformatURL")
         except Exception as e:
             print(f"[Aviso Pixabay] {e}")
 
-    # 2. Intentar con Unsplash
     if UNSPLASH_ACCESS_KEY:
         try:
             resp = requests.get(
@@ -103,36 +142,35 @@ def obtener_imagen_libre(query: str) -> str:
                 params={
                     "query": query,
                     "orientation": "landscape",
-                    "per_page": 10,
+                    "per_page": 12,
                 },
                 timeout=12,
             )
             if resp.status_code == 200:
                 results = resp.json().get("results", [])
                 if results:
-                    elegida = random.choice(results[:5])
+                    elegida = random.choice(results[:6])
                     return elegida.get("urls", {}).get("regular")
         except Exception as e:
             print(f"[Aviso Unsplash] {e}")
 
-    # 3. Respaldo fijo seguro
     return random.choice(IMAGENES_RESPALDO)
 
 
-def reescribir_con_gemini(titulo_orig: str, resumen_orig: str) -> tuple[str, str]:
+def reescribir_con_gemini(titulo_orig: str, resumen_orig: str, medio: str) -> tuple[str, str]:
     prompt = f"""
-Sos un redactor deportivo para un portal de noticias de radio en Argentina (Sol FM 104.9).
-Reescribí desde cero la siguiente noticia deportiva con estilo periodístico ágil, claro y en español rioplatense neutro, SIN copiar frases literales del texto original.
+Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
+Redactá una noticia deportiva breve, ágil y en español rioplatense a partir de los siguientes datos de {medio}, SIN copiar frases literales del texto original.
 
 Reglas estrictas:
-1. No inventes datos, resultados ni declaraciones que no estén en el texto base.
-2. Devolvé exactamente dos líneas con este formato:
-TITULO: <titular atractivo y claro para SEO, máximo 85 caracteres>
-CUERPO: <2 párrafos cortos y bien redactados que resuman lo principal>
+1. No inventes resultados, goles, horarios ni nombres que no estén en el texto base.
+2. Devolvé exactamente este formato:
+TITULO: <titular deportivo atractivo y claro para SEO, máximo 85 caracteres>
+CUERPO: <2 párrafos cortos y bien redactados con la información principal>
 
 Datos base:
 Título original: {titulo_orig}
-Resumen original: {resumen_orig}
+Resumen original: {resumen_orig if resumen_orig else titulo_orig}
 """.strip()
 
     if GEMINI_API_KEY:
@@ -140,7 +178,7 @@ Resumen original: {resumen_orig}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.6, "maxOutputTokens": 450},
+                "generationConfig": {"temperature": 0.55, "maxOutputTokens": 450},
             }
             try:
                 resp = requests.post(url, json=payload, timeout=20)
@@ -163,30 +201,19 @@ Resumen original: {resumen_orig}
                     if not cuerpo_nuevo and "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        return titulo_nuevo, f"{cuerpo_nuevo}\n\nFuente: Olé"
-                else:
-                    print(f"[Gemini {modelo}] HTTP {resp.status_code}")
+                        return titulo_nuevo, f"{cuerpo_nuevo}\n\nFuente: {medio}"
             except Exception as e:
                 print(f"[Error Gemini {modelo}] {e}")
-            time.sleep(1.5)
+            time.sleep(1.2)
 
-    # Fallback sin IA si se agota la cuota: síntesis limpia con atribución
-    resumen_limpio = resumen_orig if resumen_orig else titulo_orig
     cuerpo_fallback = (
-        f"Novedades en el ámbito deportivo: {resumen_limpio}\n\n"
-        f"Fuente: Olé"
+        f"{resumen_orig if resumen_orig else titulo_orig}\n\n"
+        f"Fuente: {medio}"
     )
     return titulo_orig, cuerpo_fallback
 
 
-def generar_rss_ole():
-    print(f"Leyendo feed oficial de Olé: {FEED_OLE_URL}")
-    feed = feedparser.parse(FEED_OLE_URL)
-
-    if not feed.entries:
-        print("No se encontraron entradas en el feed de Olé.")
-        return
-
+def generar_rss_deportes():
     rss = ET.Element(
         "rss",
         {
@@ -196,66 +223,87 @@ def generar_rss_ole():
         },
     )
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Deportes (Olé)"
-    ET.SubElement(channel, "link").text = "https://solfm.ar/categoria/deportes"
+    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Deportes (Olé, TyC Sports y ESPN)"
+    ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias deportivas reescritas con atribución a Olé e imágenes libres de derechos."
+        "Noticias de fútbol y deportes reescritas con atribución e imágenes libres de derechos."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
+    titulos_aceptados = []
+    enlaces_vistos = set()
     procesadas = 0
-    vistos = set()
 
-    for entry in feed.entries:
-        if procesadas >= MAX_NOTICIAS:
-            break
+    for fuente in FUENTES_DEPORTES:
+        medio = fuente["nombre"]
+        url_feed = fuente["url"]
+        cupo = fuente["cupo"]
+        print(f"Leyendo feed deportivo de {medio}: {url_feed}")
 
-        titulo_orig = limpiar_html(entry.get("title", ""))
-        resumen_orig = limpiar_html(entry.get("summary", "") or entry.get("description", ""))
-        link_orig = entry.get("link", "https://www.ole.com.ar/").strip()
-
-        if not titulo_orig:
+        try:
+            resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
+            feed = feedparser.parse(resp.content)
+        except Exception as e:
+            print(f"[Error leyendo {medio}] {e}")
             continue
 
-        huella = hashlib.md5(titulo_orig.lower().encode("utf-8")).hexdigest()
-        if huella in vistos:
-            continue
-        vistos.add(huella)
+        tomadas_medio = 0
+        for entry in feed.entries:
+            if tomadas_medio >= cupo or procesadas >= MAX_TOTAL_NOTICIAS:
+                break
 
-        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, resumen_orig)
-        query_img = detectar_query_deportiva(titulo_orig, resumen_orig)
-        url_imagen = obtener_imagen_libre(query_img)
+            titulo_orig = limpiar_html(getattr(entry, "title", ""))
+            enlace = getattr(entry, "link", "").strip()
+            resumen_orig = limpiar_html(
+                getattr(entry, "summary", "") or getattr(entry, "description", "")
+            )
 
-        item = ET.SubElement(channel, "item")
-        ET.SubElement(item, "title").text = titulo_final
-        ET.SubElement(item, "link").text = link_orig
-        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"ole-{huella}"
-        ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
-        ET.SubElement(item, "category").text = CATEGORIA_FIJA
-        ET.SubElement(item, "description").text = cuerpo_final
+            if not titulo_orig or not enlace or enlace in enlaces_vistos:
+                continue
 
-        # Descarta cualquier foto original de Olé y adjunta solo la imagen libre
-        ET.SubElement(
-            item,
-            "enclosure",
-            {"url": url_imagen, "type": "image/jpeg", "length": "0"},
-        )
-        ET.SubElement(
-            item,
-            "media:content",
-            {"url": url_imagen, "medium": "image", "type": "image/jpeg"},
-        )
+            if es_titulo_duplicado(titulo_orig, titulos_aceptados):
+                print(f"[Duplicada descartada] ({medio}) {titulo_orig}")
+                continue
 
-        procesadas += 1
-        print(f"[{procesadas}/{MAX_NOTICIAS}] OK -> {titulo_final}")
-        time.sleep(1.2)
+            enlaces_vistos.add(enlace)
+            titulos_aceptados.append(titulo_orig)
+
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, resumen_orig, medio)
+            query_img = detectar_query_deporte(titulo_orig, resumen_orig)
+            url_imagen = obtener_imagen_libre(query_img)
+            huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
+
+            item = ET.SubElement(channel, "item")
+            ET.SubElement(item, "title").text = titulo_final
+            ET.SubElement(item, "link").text = enlace
+            ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"dep-{huella}"
+            ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
+            ET.SubElement(item, "category").text = CATEGORIA_FIJA
+            ET.SubElement(item, "description").text = cuerpo_final
+
+            # Solo imagen libre (Pixabay/Unsplash/respaldo), nunca del medio original
+            ET.SubElement(
+                item,
+                "enclosure",
+                {"url": url_imagen, "type": "image/jpeg", "length": "0"},
+            )
+            ET.SubElement(
+                item,
+                "media:content",
+                {"url": url_imagen, "medium": "image", "type": "image/jpeg"},
+            )
+
+            tomadas_medio += 1
+            procesadas += 1
+            print(f"[{procesadas}/{MAX_TOTAL_NOTICIAS}] ({medio}) OK -> {titulo_final}")
+            time.sleep(1.0)
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
     tree.write(ARCHIVO_SALIDA, encoding="utf-8", xml_declaration=True)
-    print(f"Archivo {ARCHIVO_SALIDA} generado con {procesadas} noticias.")
+    print(f"Archivo {ARCHIVO_SALIDA} generado con {procesadas} noticias deportivas.")
 
 
 if __name__ == "__main__":
-    generar_rss_ole()
+    generar_rss_deportes()
