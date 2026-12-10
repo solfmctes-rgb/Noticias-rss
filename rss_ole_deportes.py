@@ -50,9 +50,9 @@ HEADERS_WEB = {
 }
 
 MODELOS_GEMINI = [
+    "gemini-1.5-flash",
+    "gemini-2.0-flash-lite",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash",
 ]
 
 QUERIES_FUTBOL = [
@@ -83,6 +83,27 @@ def formatear_pie_fuente(medio: str, url_origen: str) -> str:
         f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">'
         f'Leer nota completa en {medio}</a></p>'
     )
+
+
+def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> str:
+    try:
+        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=12)
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, "html.parser")
+            contenedor = soup.find("article") or soup.find("main") or soup
+            parrafos = []
+            for p in contenedor.find_all("p"):
+                txt = limpiar_html(p.get_text(" "))
+                if len(txt) >= 55 and not any(
+                    b in txt.lower()
+                    for b in ["suscribite", "todos los derechos", "política de privacidad", "cookies", "iniciá sesión"]
+                ):
+                    parrafos.append(txt)
+            if len(parrafos) >= 2:
+                return " ".join(parrafos[:4])[:2200]
+    except Exception:
+        pass
+    return resumen_feed
 
 
 def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
@@ -164,21 +185,25 @@ def obtener_imagen_libre(query: str) -> str:
     return random.choice(IMAGENES_RESPALDO)
 
 
-def reescribir_con_gemini(titulo_orig: str, resumen_orig: str, medio: str, enlace: str) -> tuple[str, str]:
+def reescribir_con_gemini(titulo_orig: str, texto_ampliado: str, medio: str, enlace: str) -> tuple[str, str]:
     pie_fuente = formatear_pie_fuente(medio, enlace)
     prompt = f"""
 Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
-Redactá una noticia deportiva breve, ágil y en español rioplatense a partir de los siguientes datos de {medio}, SIN copiar frases literales del texto original.
+Redactá una nota deportiva completa, descriptiva y en español rioplatense a partir de los siguientes datos de {medio}, SIN copiar frases literales del texto original.
 
 Reglas estrictas:
 1. No inventes resultados, goles, horarios ni nombres que no estén en el texto base.
-2. Devolvé exactamente este formato:
+2. Estructurá el cuerpo en 2 bloques claros: primero un párrafo de resumen y luego un segundo párrafo que amplíe los detalles y el contexto de la noticia.
+3. Devolvé exactamente este formato:
 TITULO: <titular deportivo atractivo y claro para SEO, máximo 85 caracteres>
-CUERPO: <2 párrafos cortos y bien redactados con la información principal>
+CUERPO:
+<Párrafo 1: síntesis principal>
+
+<Párrafo 2: desarrollo descriptivo con más detalles del hecho>
 
 Datos base:
 Título original: {titulo_orig}
-Resumen original: {resumen_orig if resumen_orig else titulo_orig}
+Información base: {texto_ampliado if texto_ampliado else titulo_orig}
 """.strip()
 
     if GEMINI_API_KEY:
@@ -186,7 +211,7 @@ Resumen original: {resumen_orig if resumen_orig else titulo_orig}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.55, "maxOutputTokens": 450},
+                "generationConfig": {"temperature": 0.55, "maxOutputTokens": 600},
             }
             try:
                 resp = requests.post(url, json=payload, timeout=20)
@@ -204,9 +229,7 @@ Resumen original: {resumen_orig if resumen_orig else titulo_orig}
                     for linea in texto.splitlines():
                         if linea.upper().startswith("TITULO:"):
                             titulo_nuevo = linea.split(":", 1)[1].strip()
-                        elif linea.upper().startswith("CUERPO:"):
-                            cuerpo_nuevo = linea.split(":", 1)[1].strip()
-                    if not cuerpo_nuevo and "CUERPO:" in texto:
+                    if "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
                         parrafos_html = "".join(
@@ -217,8 +240,9 @@ Resumen original: {resumen_orig if resumen_orig else titulo_orig}
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
+    texto_limpio = texto_ampliado if texto_ampliado else titulo_orig
     cuerpo_fallback = (
-        f"<p>{resumen_orig if resumen_orig else titulo_orig}</p>"
+        f"<p>{texto_limpio[:650]}{'...' if len(texto_limpio) > 650 else ''}</p>"
         f"{pie_fuente}"
     )
     return titulo_orig, cuerpo_fallback
@@ -237,7 +261,7 @@ def generar_rss_deportes():
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Deportes (Olé, TyC Sports y ESPN)"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de fútbol y deportes reescritas con atribución, enlace a fuente e imágenes libres de derechos."
+        "Noticias de fútbol y deportes desarrolladas con atribución, enlace a fuente e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -280,8 +304,9 @@ def generar_rss_deportes():
             enlaces_vistos.add(enlace)
             titulos_aceptados.append(titulo_orig)
 
-            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, resumen_orig, medio, enlace)
-            query_img = detectar_query_deporte(titulo_orig, resumen_orig)
+            texto_ampliado = extraer_cuerpo_ampliado(enlace, resumen_orig)
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, texto_ampliado, medio, enlace)
+            query_img = detectar_query_deporte(titulo_orig, texto_ampliado)
             url_imagen = obtener_imagen_libre(query_img)
             huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
 
