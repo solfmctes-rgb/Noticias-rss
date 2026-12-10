@@ -71,6 +71,14 @@ def limpiar_html(texto: str) -> str:
     return re.sub(r"\s+", " ", limpio).strip()
 
 
+def formatear_pie_fuente(medio: str, url_origen: str) -> str:
+    return (
+        f'<p><strong>Fuente:</strong> {medio} — '
+        f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">'
+        f'Leer nota completa en {medio}</a></p>'
+    )
+
+
 def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
     t1 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", titulo_nuevo.lower()).strip()
     for previo in titulos_aceptados:
@@ -135,7 +143,8 @@ def obtener_imagen_libre(query: str) -> str:
     return random.choice(IMAGENES_RESPALDO)
 
 
-def reescribir_con_gemini(titulo_orig: str, resumen_orig: str, medio: str) -> tuple[str, str]:
+def reescribir_con_gemini(titulo_orig: str, resumen_orig: str, medio: str, enlace: str) -> tuple[str, str]:
+    pie_fuente = formatear_pie_fuente(medio, enlace)
     prompt = f"""
 Sos un redactor de noticias de una radio en Corrientes, Argentina (Sol FM 104.9).
 Redactá una nota breve, clara y en español rioplatense a partir de esta noticia de {medio}, SIN copiar frases literales del texto original.
@@ -179,14 +188,17 @@ Resumen original: {resumen_orig if resumen_orig else titulo_orig}
                     if not cuerpo_nuevo and "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        return titulo_nuevo, f"{cuerpo_nuevo}\n\nFuente: {medio}"
+                        parrafos_html = "".join(
+                            f"<p>{p.strip()}</p>" for p in cuerpo_nuevo.splitlines() if p.strip()
+                        )
+                        return titulo_nuevo, f"{parrafos_html}{pie_fuente}"
             except Exception as e:
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
     cuerpo_fallback = (
-        f"{resumen_orig if resumen_orig else titulo_orig}\n\n"
-        f"Fuente: {medio}"
+        f"<p>{resumen_orig if resumen_orig else titulo_orig}</p>"
+        f"{pie_fuente}"
     )
     return titulo_orig, cuerpo_fallback
 
@@ -204,7 +216,7 @@ def generar_rss_actualidad_tec():
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con atribución e imágenes libres."
+        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con atribución, enlace a fuente e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -247,7 +259,7 @@ def generar_rss_actualidad_tec():
             enlaces_vistos.add(enlace)
             titulos_aceptados.append(titulo_orig)
 
-            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, resumen_orig, medio)
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, resumen_orig, medio, enlace)
             query_img = detectar_query_imagen(titulo_orig, resumen_orig, categoria)
             url_imagen = obtener_imagen_libre(query_img)
             huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
