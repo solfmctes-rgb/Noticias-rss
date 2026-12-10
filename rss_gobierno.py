@@ -60,6 +60,14 @@ def limpiar_espacios(texto: str) -> str:
     return re.sub(r"\s+", " ", texto).strip()
 
 
+def formatear_pie_fuente(medio: str, url_origen: str) -> str:
+    return (
+        f'<p><strong>Fuente:</strong> {medio} — '
+        f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">'
+        f'Leer nota completa en {medio}</a></p>'
+    )
+
+
 def detectar_query_tematica(titulo: str, texto: str) -> str:
     contenido = f"{titulo} {texto}".lower()
     if any(p in contenido for p in ["salud", "hospital", "vacun", "médic", "dengue", "sanitari"]):
@@ -193,7 +201,8 @@ def extraer_contenido_nota(url_nota: str) -> tuple[str, str]:
         return "", ""
 
 
-def reescribir_con_gemini(titulo_orig: str, texto_orig: str) -> tuple[str, str]:
+def reescribir_con_gemini(titulo_orig: str, texto_orig: str, url_nota: str) -> tuple[str, str]:
+    pie_fuente = formatear_pie_fuente("Gobierno de Corrientes", url_nota)
     prompt = f"""
 Sos un periodista redactor de un portal de noticias de radio en Corrientes, Argentina (Sol FM 104.9).
 Redacta una noticia periodística clara, objetiva y en español rioplatense neutro a partir de la siguiente gacetilla oficial del Gobierno de Corrientes, SIN copiar frases literales del comunicado original.
@@ -237,7 +246,10 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
                     if not cuerpo_nuevo and "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        return titulo_nuevo, f"{cuerpo_nuevo}\n\nFuente: Gobierno de Corrientes"
+                        parrafos_html = "".join(
+                            f"<p>{p.strip()}</p>" for p in cuerpo_nuevo.splitlines() if p.strip()
+                        )
+                        return titulo_nuevo, f"{parrafos_html}{pie_fuente}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
@@ -246,8 +258,8 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
 
     resumen_fallback = texto_orig[:450] + "..." if len(texto_orig) > 450 else (texto_orig or titulo_orig)
     cuerpo_fallback = (
-        f"Información oficial de la provincia: {resumen_fallback}\n\n"
-        f"Fuente: Gobierno de Corrientes"
+        f"<p>Información oficial de la provincia: {resumen_fallback}</p>"
+        f"{pie_fuente}"
     )
     return titulo_orig, cuerpo_fallback
 
@@ -276,7 +288,7 @@ def generar_rss_gobierno():
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Gobierno de Corrientes"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Novedades oficiales de la Provincia de Corrientes reescritas con atribución e imágenes libres."
+        "Novedades oficiales de la Provincia de Corrientes reescritas con atribución, enlace a fuente e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -286,7 +298,7 @@ def generar_rss_gobierno():
         titulo_interno, cuerpo_base = extraer_contenido_nota(url_nota)
         titulo_orig = titulo_interno if len(titulo_interno) >= 15 else titulo_lista
 
-        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, cuerpo_base)
+        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, cuerpo_base, url_nota)
         query_img = detectar_query_tematica(titulo_orig, cuerpo_base)
         url_imagen = obtener_imagen_libre(query_img)
         huella = hashlib.md5(url_nota.encode("utf-8")).hexdigest()
