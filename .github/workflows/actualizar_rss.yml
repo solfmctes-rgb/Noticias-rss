@@ -26,7 +26,7 @@ jobs:
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
           fi
-          pip install feedparser requests
+          pip install feedparser requests beautifulsoup4
 
       - name: Ejecutar scripts RSS
         env:
@@ -36,6 +36,8 @@ jobs:
         run: |
           python rss_automatico_gratis.py
           python rss_ole_deportes.py
+          python rss_gobierno.py
+          python rss_municipalidad.py
 
       - name: Publicar XMLs en GitHub Pages
         run: |
@@ -43,7 +45,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Actualizar rss.xml y rss_deportes.xml automáticamente"
+            git commit -m "Actualizar feeds RSS automáticamente"
             git push
           else
             echo "Sin cambios en los archivos RSS."
