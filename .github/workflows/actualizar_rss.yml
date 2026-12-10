@@ -38,6 +38,7 @@ jobs:
           python rss_ole_deportes.py
           python rss_gobierno.py
           python rss_municipalidad.py
+          python rss_actualidad_tec.py
 
       - name: Publicar XMLs en GitHub Pages
         run: |
