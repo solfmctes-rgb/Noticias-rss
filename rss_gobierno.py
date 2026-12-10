@@ -205,13 +205,17 @@ def reescribir_con_gemini(titulo_orig: str, texto_orig: str, url_nota: str) -> t
     pie_fuente = formatear_pie_fuente("Gobierno de Corrientes", url_nota)
     prompt = f"""
 Sos un periodista redactor de un portal de noticias de radio en Corrientes, Argentina (Sol FM 104.9).
-Redacta una noticia periodística clara, objetiva y en español rioplatense neutro a partir de la siguiente gacetilla oficial del Gobierno de Corrientes, SIN copiar frases literales del comunicado original.
+Redactá una noticia completa, descriptiva y en español rioplatense neutro a partir de la siguiente gacetilla oficial, SIN copiar frases literales del comunicado original.
 
 Reglas estrictas:
 1. No inventes datos, montos, fechas ni declaraciones que no figuren en el texto base.
-2. Devolvé exactamente este formato:
+2. Estructurá el cuerpo en 2 bloques claros: primero un párrafo de resumen y luego un segundo párrafo que amplíe los detalles y el alcance del anuncio.
+3. Devolvé exactamente este formato:
 TITULO: <titular informativo y claro para SEO, máximo 85 caracteres>
-CUERPO: <2 a 3 párrafos cortos y bien redactados que expliquen el anuncio o medida>
+CUERPO:
+<Párrafo 1: síntesis principal>
+
+<Párrafo 2: desarrollo descriptivo con más detalles>
 
 Datos base:
 Título original: {titulo_orig}
@@ -223,7 +227,7 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 550},
+                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 600},
             }
             try:
                 resp = requests.post(url, json=payload, timeout=22)
@@ -241,9 +245,7 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
                     for linea in texto.splitlines():
                         if linea.upper().startswith("TITULO:"):
                             titulo_nuevo = linea.split(":", 1)[1].strip()
-                        elif linea.upper().startswith("CUERPO:"):
-                            cuerpo_nuevo = linea.split(":", 1)[1].strip()
-                    if not cuerpo_nuevo and "CUERPO:" in texto:
+                    if "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
                         parrafos_html = "".join(
@@ -256,7 +258,7 @@ Texto base: {texto_orig if texto_orig else titulo_orig}
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.5)
 
-    resumen_fallback = texto_orig[:450] + "..." if len(texto_orig) > 450 else (texto_orig or titulo_orig)
+    resumen_fallback = texto_orig[:650] + "..." if len(texto_orig) > 650 else (texto_orig or titulo_orig)
     cuerpo_fallback = (
         f"<p>Información oficial de la provincia: {resumen_fallback}</p>"
         f"{pie_fuente}"
@@ -288,7 +290,7 @@ def generar_rss_gobierno():
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Gobierno de Corrientes"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Novedades oficiales de la Provincia de Corrientes reescritas con atribución, enlace a fuente e imágenes libres."
+        "Novedades oficiales de la Provincia de Corrientes desarrolladas con atribución, enlace a fuente e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
