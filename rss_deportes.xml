@@ -1,70 +1,66 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Sol FM 104.9 - Deportes</title>
     <link>https://solfm.ar</link>
     <description>Noticias de fútbol y deportes con desarrollo ampliado e imágenes libres.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 11 Dec 2026 18:02:41 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 18:14:30 +0000</lastBuildDate>
+    <item>
+      <title>La increíble anécdota de Baggio con Maradona en un avión</title>
+      <link>https://www.ole.com.ar/futbol-internacional/italia/increible-anecdota-baggio-maradona-avion-jueguitos-diego_0_XQUshpx1UI.html</link>
+      <guid isPermaLink="false">dep-46ddeef6ad464ebbf598efd738353015</guid>
+      <pubDate>Fri, 11 Dec 2026 18:14:35 +0000</pubDate>
+      <category>Deportes</category>
+      <description>Roberto Baggio recordó una de las anécdotas más curiosas de su carrera: el día en que, junto a su hijo, se encontró con Diego Maradona en un avión e hicieron jueguitos, a 10.000 metros de altura .
+
+Baggio y Francesco Totti , dos de los máximos ídolos del fútbol italiano y dueños de la camiseta número 10, compartieron una charla con el periodista Fabrizio Romano, en la que repasaron sus carreras. En medio de los recuerdos, el ex jugador de la Fiorentina, Juventus y Milan sacó a relucir una historia con el Diego como protagonista . La pregunta esaba orientada al número 10, la camiseta de ambos. "Me decían que una vez, hablando de 10, bueno, 10.000 en este caso, metros de altura de vuelo, se cuenta que hiciste jueguitos con Diego , ¿es verdad?", consultó Romano.
+
+Olé</description>
+      <enclosure url="https://pixabay.com/get/g3e7029a190e8340209058c944fab4c41e0d74ab2611f64deabd826722f81aba234170cc25492703d43ff4e9504b3548d69c924c77ddc827c9db1303a0fb7656f_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/g3e7029a190e8340209058c944fab4c41e0d74ab2611f64deabd826722f81aba234170cc25492703d43ff4e9504b3548d69c924c77ddc827c9db1303a0fb7656f_1280.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Armá tu 11 de River para la final del Clausura ante Rosario Central</title>
+      <link>https://www.ole.com.ar/river-plate/arma-11-river-final-torneoclausura-rosariocentral-formacion-leonardoponzio_0_qyLy7yN1Kz.html</link>
+      <guid isPermaLink="false">dep-c5a199543c9a3970863b880dca90996b</guid>
+      <pubDate>Fri, 11 Dec 2026 18:14:40 +0000</pubDate>
+      <category>Deportes</category>
+      <description>River va por el título del Torneo Clausura , este sábado a las 19 en el estadio Único de La Plata. En frente tendrá a nada menos que Rosario Central , que de la mano de Di María buscará arruinarle los planes. Por eso, Leonardo Ponzio piensa los 11 para un partido en el que su equipo no sólo se juega sumar una estrella, sino que también la clasificación a la Copa Libertadores.
+
+Por eso, se viene un partido complejo ante el Canalla, que terminó primero en la Zona B y viene de eliminar a Boca en semis. Es así que te invitamos a que hagas del DT de River y elijas a los 11 que pensás que pueden imponerse y quedarse con el título. ¿Mantenés a Espíndola de cinco? ¿En la delantera lo ponés a Beltrán o a Driussi? ¿En el lateral izquierdo juega Ortega o Acuña? Esas son tan solo algunas de las cuestiones que deberás resolver. Es así que acá tenés la posibilidad de armar el 11 que pensás que debería poner Ponzio.
+
+Olé</description>
+      <enclosure url="https://pixabay.com/get/g7a31868bc64fe81ce5875091c51cb301c96aee752a89068c3b87e37f5f28761ebb02158f20d1ec897a23ff4993d552882a986dfc57d988d308f26436462ef599_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/g7a31868bc64fe81ce5875091c51cb301c96aee752a89068c3b87e37f5f28761ebb02158f20d1ec897a23ff4993d552882a986dfc57d988d308f26436462ef599_1280.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>Teo Gutiérrez respaldó a Ponzio y bancó a River antes de la final vs. Central</title>
       <link>https://www.ole.com.ar/river-plate/river-plate-rosario-central_0_spiNX7i35z.html</link>
       <guid isPermaLink="false">dep-dfe045cd5cb24ad8bef582cbd059e2de</guid>
-      <pubDate>Fri, 11 Dec 2026 18:02:46 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 18:14:45 +0000</pubDate>
       <category>Deportes</category>
       <description>A horas de una nueva final entre River y Rosario Central , una voz con historia en ambos clubes se sumó a la previa. Teófilo Gutiérrez , quien supo vestir las dos camisetas, analizó el partido decisivo del Torneo Clausura, dio su pronóstico y dejó en claro de qué lado estará el sábado. Además, respaldó la continuidad de Leonardo Ponzio al frente del equipo y hasta se animó a imaginar su futuro en el fútbol.
 
 "Las finales son finales y se tienen que jugar para ganar. River llega un poco mejor , pero eso no quiere decir que va a ser fácil", comenzó el colombiano, que conoce bien lo que significa disputar esta clase de encuentros. Y enseguida puso el foco en uno de los grandes nombres del Canalla: " Rosario Central tiene a Di María , que es un símbolo del fútbol argentino y que va a luchar para que su equipo se lleve la copa", dijo en diálogo con ESPN. Sin embargo, su deseo está del lado de Núñez. " Ojalá que River pueda terminar ganándola , que su hinchada, nosotros, nos merecemos un título. Yo sé que Ponzio la va a ganar", expresó Teo, quien también destacó el trabajo del actual entrenador . "Hiz
 
 Olé</description>
-      <dc:creator>Olé</dc:creator>
-      <enclosure url="https://pixabay.com/get/g82b5660617e0610e5019157daa86a48157f1fb48cf0fac6a5c99c611932496d15249850ba65f548cdd19a8c588d246045c170828553a72640c5ce99cd7356f43_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g82b5660617e0610e5019157daa86a48157f1fb48cf0fac6a5c99c611932496d15249850ba65f548cdd19a8c588d246045c170828553a72640c5ce99cd7356f43_1280.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://pixabay.com/get/gaab46c4f2d51ea6634d1656d5b13f7c5c966cb1dbc315d578395dc0a9c55e3f843d9ab051b191013f1dedcf321452b1b79e397d1aecab495907f4e0a17d9f4c0_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/gaab46c4f2d51ea6634d1656d5b13f7c5c966cb1dbc315d578395dc0a9c55e3f843d9ab051b191013f1dedcf321452b1b79e397d1aecab495907f4e0a17d9f4c0_1280.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Se sorteó el Mundial Femenino 2027: los rivales de Argentina y su picante cruce con España, la vigente campeona</title>
       <link>https://www.ole.com.ar/futbol-femenino/sorteo-mundial-femenino-argentina-grupo-clasificados-juega-brasil_0_0NGDXLz9sq.html</link>
       <guid isPermaLink="false">dep-53f100738c68a7501cb93ff0af4ac201</guid>
-      <pubDate>Fri, 11 Dec 2026 18:02:51 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 18:14:50 +0000</pubDate>
       <category>Deportes</category>
       <description>Rebeca Andrade tras abrir la bolilla de Argentina (Reuters).
 
 El 2027 es año mundialista. Sí, luego del subcampeonato de la Scaloneta en el torneo que se celebró en Estados Unidos, México y Canadá, ahora llega el turno de las mujeres: se celebrará la Copa del Mundo Femenina en Brasil . Y el certamen ya comenzó a palpitarse con el sorteo de este viernes, donde la Selección Argentina conoció sus tres rivales de grupo. El evento, que se llevó a cabo en el Museo de Arte Moderno de Río de Janeiro y del que formaron parte Formiga (ex futbolista brasileña), Kaká, Rebeca Andrade y Jade Picón, decretó la participación de la Argentina en el Grupo C. Allí, deberá verse las caras con España (actual campeona del mundo), Austria y Malawi.
 
 Olé</description>
-      <dc:creator>Olé</dc:creator>
-      <enclosure url="https://pixabay.com/get/g22cf15d4a98412ed47466db45d151e8b141b3849e956e14e8de6d8c7e8104aa720e9def9675f3cfa9a99d4ca3b4c6fa7_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g22cf15d4a98412ed47466db45d151e8b141b3849e956e14e8de6d8c7e8104aa720e9def9675f3cfa9a99d4ca3b4c6fa7_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Video: la divertida arenga de la Mona Jiménez a General Paz Juniors antes de la final de la Región Centro</title>
-      <link>https://www.ole.com.ar/futbol-ascenso/video-divertida-arenga-mona-jimenez-general-paz-juniors-final-region-centro_0_hZLwHHzrs2.html</link>
-      <guid isPermaLink="false">dep-8129280867bf4df065514a62f5def890</guid>
-      <pubDate>Fri, 11 Dec 2026 18:02:56 +0000</pubDate>
-      <category>Deportes</category>
-      <description>General Paz Juniors de Córdoba ganó por 1-0 la ida de la final de la Región Centro del Regional Amateur ante Sportivo Villa Cubas de Catamarca y ahora busca liquidar la serie en la vuelta para poder meterse a una de las cuatro finales por el Torneo Federal A. Y en la previa a ese partido decisivo, el legendario cuartetero cordobés, la Mona Jiménez , le envió un video de arenga a los Poetas del Césped.
-
-"Para todos los jugadores, director técnico y también para la hinchada, que le hace la barra, para que salgan... A ver si ganan muchachos, si no los voy a ir y los voy a cagar a patadas en el culo a todos ", comenzó en el video el Mandamás. "Tenemos, tienen que ganar. ¿Sabés para qué? Porque si ganan, vamos a la final . General Paz Juniors, vamos. General Paz Juniors, vamos con todas las ganas de ganar y salir campeón, amigo. Les mando un abrazo de corazón a corazón. Chau", completó la Mona.
-
-Olé</description>
-      <dc:creator>Olé</dc:creator>
-      <enclosure url="https://pixabay.com/get/g4a174c3732a289e1527c3cab59d45843dd6410f10e7d7a4bd442c4666669fdee5acce6ccf13375d69d96ee9ba65f57ef7e5a550c76094cdb56285b92e53fee1c_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g4a174c3732a289e1527c3cab59d45843dd6410f10e7d7a4bd442c4666669fdee5acce6ccf13375d69d96ee9ba65f57ef7e5a550c76094cdb56285b92e53fee1c_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Con Chelsea-Manchester United como cruce top, se sorteó la tercera ronda de la FA Cup</title>
-      <link>https://www.ole.com.ar/futbol-internacional/inglaterra/fa-cup-sorteo-duelo-manchester-united-chelsea-pochettino-dibu-lisandro-martinez_0_xUUc8GZiHv.html</link>
-      <guid isPermaLink="false">dep-b7d63850f061ba17741aecf84d719afa</guid>
-      <pubDate>Fri, 11 Dec 2026 18:03:01 +0000</pubDate>
-      <category>Deportes</category>
-      <description>La FA Cup ya tiene definidos los cruces de su tercera ronda . Entre el viernes 8 y el domingo 10 de enero se disputarán los 32 partidos que juntarán a los 64 equipos que siguen en carrera por el trofeo más antiguo del fútbol mundial. Todavía falta confirmar el día y el horario de cada encuentro, pero el panorama ya invita a las especulaciones.
-
-Esta instancia tendrá un condimento especial: por primera vez en la temporada, los equipos de la Premier League se enfrentarán con los del Championship en esta competencia. Y el sorteo dejó un choque entre dos de los integrantes del Big Six inglés que se roba todas las miradas: Chelsea , dirigido por Xabi Alonso , se medirá con el Manchester United de Mauricio Pochettino . El cruce promete ser uno de los más grandes de esta ronda. Los Diablos Rojos de Lisandro Martínez están intentando dejar atrás una mala racha que los llevó a ubicarse en los últimos puestos de la Premier y buscarán cambiar la cara en la copa. Del otro lado, el Chelsea, con el Dibu Martinez al arco, intentará aprovechar la 
-
-Olé</description>
-      <dc:creator>Olé</dc:creator>
-      <enclosure url="https://pixabay.com/get/gfc6a7bf05029d02687a23816f50d7368dc7bd728273e62e08598fe1c746906373c88b5efdf458ada416dde002f284c60eddd76c2a4222f5556995cfccaafb635_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gfc6a7bf05029d02687a23816f50d7368dc7bd728273e62e08598fe1c746906373c88b5efdf458ada416dde002f284c60eddd76c2a4222f5556995cfccaafb635_1280.jpg" medium="image" type="image/jpeg" />
+      <enclosure url="https://pixabay.com/get/gc4b1571a4e3a9b1a926faab7cea9f1e9873c29bb95bf41eae46376d90c3be1aeb8b54c092862b062ee422361222079e56f5cd64053c29d77ece42701445c1302_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/gc4b1571a4e3a9b1a926faab7cea9f1e9873c29bb95bf41eae46376d90c3be1aeb8b54c092862b062ee422361222079e56f5cd64053c29d77ece42701445c1302_1280.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>
