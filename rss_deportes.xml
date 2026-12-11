@@ -1,50 +1,70 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Sol FM 104.9 - Deportes (Olé, TyC Sports y ESPN)</title>
+    <title>Sol FM 104.9 - Deportes</title>
     <link>https://solfm.ar</link>
-    <description>Noticias de fútbol y deportes desarrolladas con atribución, enlace a fuente e imágenes libres.</description>
+    <description>Noticias de fútbol y deportes con desarrollo ampliado e imágenes libres.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 11 Dec 2026 17:39:30 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 17:52:30 +0000</lastBuildDate>
+    <item>
+      <title>Video: la divertida arenga de la Mona Jiménez a General Paz Juniors antes de la final de la Región Centro</title>
+      <link>https://www.ole.com.ar/futbol-ascenso/video-divertida-arenga-mona-jimenez-general-paz-juniors-final-region-centro_0_hZLwHHzrs2.html</link>
+      <guid isPermaLink="false">dep-8129280867bf4df065514a62f5def890</guid>
+      <pubDate>Fri, 11 Dec 2026 17:52:34 +0000</pubDate>
+      <category>Deportes</category>
+      <description>General Paz Juniors de Córdoba ganó por 1-0 la ida de la final de la Región Centro del Regional Amateur ante Sportivo Villa Cubas de Catamarca y ahora busca liquidar la serie en la vuelta para poder meterse a una de las cuatro finales por el Torneo Federal A. Y en la previa a ese partido decisivo, el legendario cuartetero cordobés, la Mona Jiménez , le envió un video de arenga a los Poetas del Césped.
+
+"Para todos los jugadores, director técnico y también para la hinchada, que le hace la barra, para que salgan... A ver si ganan muchachos, si no los voy a ir y los voy a cagar a patadas en el culo a todos ", comenzó en el video el Mandamás. "Tenemos, tienen que ganar. ¿Sabés para qué? Porque si ganan, vamos a la final . General Paz Juniors, vamos. General Paz Juniors, vamos con todas las ganas de ganar y salir campeón, amigo. Les mando un abrazo de corazón a corazón. Chau", completó la Mona.
+
+Olé</description>
+      <dc:creator>Olé</dc:creator>
+      <enclosure url="https://pixabay.com/get/g6e310900d4da4024b29376b0623e9bac3498c67282b07eb456afd9aa6e50e1af8f0aa6aa1680743344f6f629ec57740336dff3b99ec8658656067163866a7007_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/g6e310900d4da4024b29376b0623e9bac3498c67282b07eb456afd9aa6e50e1af8f0aa6aa1680743344f6f629ec57740336dff3b99ec8658656067163866a7007_1280.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>Con Chelsea-Manchester United como cruce top, se sorteó la tercera ronda de la FA Cup</title>
       <link>https://www.ole.com.ar/futbol-internacional/inglaterra/fa-cup-sorteo-duelo-manchester-united-chelsea-pochettino-dibu-lisandro-martinez_0_xUUc8GZiHv.html</link>
       <guid isPermaLink="false">dep-b7d63850f061ba17741aecf84d719afa</guid>
-      <pubDate>Fri, 11 Dec 2026 17:39:34 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 17:52:40 +0000</pubDate>
       <category>Deportes</category>
-      <description>&lt;p&gt;La FA Cup ya tiene definidos los cruces de su tercera ronda . Entre el viernes 8 y el domingo 10 de enero se disputarán los 32 partidos que juntarán a los 64 equipos que siguen en carrera por el trofeo más antiguo del fútbol mundial. Todavía falta confirmar el día y el horario de cada encuentro, pero el panorama ya invita a las especulaciones. Esta instancia tendrá un condimento especial: por primera vez en la temporada, los equipos de la Premier League se enfrentarán con los del Championship en esta competencia. Y el sorteo dejó un choque entre dos de los integrantes del Big Six inglés que se roba todas las miradas: Chelsea , dirigido por Xa...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Olé — &lt;a href="https://www.ole.com.ar/futbol-internacional/inglaterra/fa-cup-sorteo-duelo-manchester-united-chelsea-pochettino-dibu-lisandro-martinez_0_xUUc8GZiHv.html" target="_blank" rel="noopener noreferrer"&gt;Leer nota completa en Olé&lt;/a&gt;&lt;/p&gt;</description>
-      <enclosure url="https://pixabay.com/get/g979e0302562dcb9dcad46a1cf49d88810a7e399dcd014fd9d0b342830ba937db8e76e84f1a0667cfa813d1e15d5e0493f03ffae7f7f13116fa63f51502560c01_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g979e0302562dcb9dcad46a1cf49d88810a7e399dcd014fd9d0b342830ba937db8e76e84f1a0667cfa813d1e15d5e0493f03ffae7f7f13116fa63f51502560c01_1280.jpg" medium="image" type="image/jpeg" />
+      <description>La FA Cup ya tiene definidos los cruces de su tercera ronda . Entre el viernes 8 y el domingo 10 de enero se disputarán los 32 partidos que juntarán a los 64 equipos que siguen en carrera por el trofeo más antiguo del fútbol mundial. Todavía falta confirmar el día y el horario de cada encuentro, pero el panorama ya invita a las especulaciones.
+
+Esta instancia tendrá un condimento especial: por primera vez en la temporada, los equipos de la Premier League se enfrentarán con los del Championship en esta competencia. Y el sorteo dejó un choque entre dos de los integrantes del Big Six inglés que se roba todas las miradas: Chelsea , dirigido por Xabi Alonso , se medirá con el Manchester United de Mauricio Pochettino . El cruce promete ser uno de los más grandes de esta ronda. Los Diablos Rojos de Lisandro Martínez están intentando dejar atrás una mala racha que los llevó a ubicarse en los últimos puestos de la Premier y buscarán cambiar la cara en la copa. Del otro lado, el Chelsea, con el Dibu Martinez al arco, intentará aprovechar la 
+
+Olé</description>
+      <dc:creator>Olé</dc:creator>
+      <enclosure url="https://pixabay.com/get/ge5f926c59a63d5a308a75dc4c394339c831bf37eb86bc1fee18c31551772b701c37e7fe2ec2d7166456420a45716fc78bdb3e34785d267e7bd532c1db1c615d0_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/ge5f926c59a63d5a308a75dc4c394339c831bf37eb86bc1fee18c31551772b701c37e7fe2ec2d7166456420a45716fc78bdb3e34785d267e7bd532c1db1c615d0_1280.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>El gesto de Enzo Pérez con River antes de la final ante Central</title>
       <link>https://www.ole.com.ar/river-plate/enzonicolasperez-rosariocentral-river-laplata_0_XaeHCR3HWY.html</link>
       <guid isPermaLink="false">dep-df4204e4935010ff9177c7855b036ffe</guid>
-      <pubDate>Fri, 11 Dec 2026 17:39:39 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 17:52:45 +0000</pubDate>
       <category>Deportes</category>
-      <description>&lt;p&gt;La banda de Enzo Pérez junto a River en el Kempes (Instagram). Doscientos setenta y nueve partidos. Diez títulos. Un turbante que se volvió eterno en Madrid. Un buzo verde como traje de emergencia de un superhéroe del arco. Todo eso representa Enzo Nicolás Pérez . Un hincha de River que subió los escalones del Kempes para ver junto a los fanas el 3-0 ante Belgrano . Y que, como antes de aquella goleada en Córdoba, visitó a sus compañeros una vez más para alentarlos a horas de la final frente a Rosario Central. Enzo estuvo presente en el River Camp : fue el visitante ilustre de una jornada de trabajos que cerró la víspera del encuentro que se ...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Olé — &lt;a href="https://www.ole.com.ar/river-plate/enzonicolasperez-rosariocentral-river-laplata_0_XaeHCR3HWY.html" target="_blank" rel="noopener noreferrer"&gt;Leer nota completa en Olé&lt;/a&gt;&lt;/p&gt;</description>
-      <enclosure url="https://pixabay.com/get/gb74d8045ced282afe91366547577370e37ab08e8b2f7bb42fc883e1a1e085ed2b1b1bf1548d66c7add3d805056bdcf959518f80c29007c21ee12df5a1b93b1e0_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gb74d8045ced282afe91366547577370e37ab08e8b2f7bb42fc883e1a1e085ed2b1b1bf1548d66c7add3d805056bdcf959518f80c29007c21ee12df5a1b93b1e0_1280.jpg" medium="image" type="image/jpeg" />
+      <description>La banda de Enzo Pérez junto a River en el Kempes (Instagram).
+
+Doscientos setenta y nueve partidos. Diez títulos. Un turbante que se volvió eterno en Madrid. Un buzo verde como traje de emergencia de un superhéroe del arco. Todo eso representa Enzo Nicolás Pérez . Un hincha de River que subió los escalones del Kempes para ver junto a los fanas el 3-0 ante Belgrano . Y que, como antes de aquella goleada en Córdoba, visitó a sus compañeros una vez más para alentarlos a horas de la final frente a Rosario Central. Enzo estuvo presente en el River Camp : fue el visitante ilustre de una jornada de trabajos que cerró la víspera del encuentro que se desarrollará este sábado desde las 19 en el estadio Único Diego Armando Maradona de La Plata. Al igual que en la 
+
+Olé</description>
+      <dc:creator>Olé</dc:creator>
+      <enclosure url="https://pixabay.com/get/gbe572f486e1a9e3501caf6a701fdb307406560d6b8535dc4860187e0fdd861d316514472f6475f6a2e09d4694102882769ea38223c632474a3352c0b3ce1fbdc_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/gbe572f486e1a9e3501caf6a701fdb307406560d6b8535dc4860187e0fdd861d316514472f6475f6a2e09d4694102882769ea38223c632474a3352c0b3ce1fbdc_1280.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>El juvenil de Boca que debe volver y sueña con quedarse</title>
       <link>https://www.ole.com.ar/boca-juniors/boca-regreso-jugadores-cedidos-declaraciones-gabriel-aranda-defensor_0_5DDrlmHw5v.html</link>
       <guid isPermaLink="false">dep-06e0d7b94572df56fcdd5274a07545dd</guid>
-      <pubDate>Fri, 11 Dec 2026 17:39:45 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 17:52:50 +0000</pubDate>
       <category>Deportes</category>
-      <description>&lt;p&gt;Son 26 los jugadores que tienen que volver a Boca en este mercado de pases. Boca ya comienza a preparar el equipo para el 2027, en la que esta dirigencia comandada por Juan Román Riquelme tendrá que analizar a los 26 jugadores que regresarán al club en este mercado de pases. Uno de ellos es Gabriel Aranda , que habló en DSports Radio sobre su sueño de poder ser parte del plantel para la próxima temporada. "Yo tengo la ilusión de jugar en Boca , me crié en el club, fue mi segunda casa. Es lo más grande que hay ”, dijo el futbolista de 25 años, dejando en claro su anhelo por tener una oportunidad en el equipo de su vida. Y es que Aranda debe vo...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Olé — &lt;a href="https://www.ole.com.ar/boca-juniors/boca-regreso-jugadores-cedidos-declaraciones-gabriel-aranda-defensor_0_5DDrlmHw5v.html" target="_blank" rel="noopener noreferrer"&gt;Leer nota completa en Olé&lt;/a&gt;&lt;/p&gt;</description>
-      <enclosure url="https://pixabay.com/get/g60936b9c21bd3f0df29977923a993d35aefdc24e3a8bd2ad482842864e29b6d2d5288d4c00405d1ef0edca7102800331891000cd8897c4b75266b302672523bb_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g60936b9c21bd3f0df29977923a993d35aefdc24e3a8bd2ad482842864e29b6d2d5288d4c00405d1ef0edca7102800331891000cd8897c4b75266b302672523bb_1280.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>Pochettino, sobre la exigencia en Manchester United: "La presión siempre va a estar ahí"</title>
-      <link>https://www.ole.com.ar/futbol-internacional/inglaterra/mauricio-pochettino-exigencia-manchester-united-dijo-presion-rol-dt-premier-league_0_GbmxMffiTU.html</link>
-      <guid isPermaLink="false">dep-6eb34a474e850ea126b5f89b1589d6e4</guid>
-      <pubDate>Fri, 11 Dec 2026 17:39:50 +0000</pubDate>
-      <category>Deportes</category>
-      <description>&lt;p&gt;El pasado 18 de noviembre, Mauricio Pochettino asumió el desafío de convertirse en DT del Manchester United . Con el club en medio de un complicado presente deportivo , el argentino no se achicó, y este viernes dejó en claro que sabe dónde está parado. "El club se construye a base de presión. No podés estar acá pensando que estar en una buena posición en la tabla significa que vas a ser feliz”, comenzó en conferencia de prensa. Y agregó: “La presión siempre va a estar ahí, estés arriba o abajo. Tenemos que entenderlo y aprender a convivir con ella”. En esa línea, Poch reveló cuál es su pilar de trabajo para sacar al United del fondo de la tab...&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; Olé — &lt;a href="https://www.ole.com.ar/futbol-internacional/inglaterra/mauricio-pochettino-exigencia-manchester-united-dijo-presion-rol-dt-premier-league_0_GbmxMffiTU.html" target="_blank" rel="noopener noreferrer"&gt;Leer nota completa en Olé&lt;/a&gt;&lt;/p&gt;</description>
-      <enclosure url="https://pixabay.com/get/g1dfdcde3f68a61b4cb1c7f9f1297345730a6200294cb603731321a563038d4034d38c8e941cc8601a2c96d09470fe64a9cb9ce62d53a789d20de05259932b73e_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g1dfdcde3f68a61b4cb1c7f9f1297345730a6200294cb603731321a563038d4034d38c8e941cc8601a2c96d09470fe64a9cb9ce62d53a789d20de05259932b73e_1280.jpg" medium="image" type="image/jpeg" />
+      <description>Son 26 los jugadores que tienen que volver a Boca en este mercado de pases.
+
+Boca ya comienza a preparar el equipo para el 2027, en la que esta dirigencia comandada por Juan Román Riquelme tendrá que analizar a los 26 jugadores que regresarán al club en este mercado de pases. Uno de ellos es Gabriel Aranda , que habló en DSports Radio sobre su sueño de poder ser parte del plantel para la próxima temporada. "Yo tengo la ilusión de jugar en Boca , me crié en el club, fue mi segunda casa. Es lo más grande que hay ”, dijo el futbolista de 25 años, dejando en claro su anhelo por tener una oportunidad en el equipo de su vida. Y es que Aranda debe volver tras un año en el que estuvo a préstamo en Racing de Córdoba . “Tengo contrato con Boca hasta diciembre de 2028 , hay muc
+
+Olé</description>
+      <dc:creator>Olé</dc:creator>
+      <enclosure url="https://pixabay.com/get/g56e5f401d9fd23d72ab667ee951f63d26133fcd2c0d0eb62e90da202f23e80c2a0bf298c8ddbd6b25b7fe7719b7b5f8e704e962bad1c91a63e0037900a7aac09_1280.jpg" type="image/jpeg" length="0" />
+      <media:content url="https://pixabay.com/get/g56e5f401d9fd23d72ab667ee951f63d26133fcd2c0d0eb62e90da202f23e80c2a0bf298c8ddbd6b25b7fe7719b7b5f8e704e962bad1c91a63e0037900a7aac09_1280.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>
