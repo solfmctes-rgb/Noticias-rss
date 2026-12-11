@@ -11,6 +11,9 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
+# ==========================================
+# CONFIGURACIÓN DE DEPORTES: UN XML POR MEDIO
+# ==========================================
 FUENTES_DEPORTES = [
     {
         "nombre": "OLE",
@@ -35,6 +38,8 @@ FUENTES_DEPORTES = [
     },
 ]
 
+CARPETA_IMAGENES = "imagenes"
+URL_BASE_IMAGENES = "https://solfmctes-rgb.github.io/Noticias-rss/imagenes"
 CATEGORIA_FIJA = "Deportes"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
@@ -129,7 +134,29 @@ def detectar_query_deporte(titulo: str, resumen: str) -> str:
     return random.choice(QUERIES_FUTBOL)
 
 
-def obtener_imagen_libre(query: str) -> str:
+def buscar_candidatas_imagen(query: str) -> list[str]:
+    candidatas = []
+
+    if UNSPLASH_ACCESS_KEY:
+        try:
+            resp = requests.get(
+                "https://api.unsplash.com/search/photos",
+                headers={"Authorization": f"Client-ID {UNSPLASH_ACCESS_KEY}"},
+                params={
+                    "query": query,
+                    "orientation": "landscape",
+                    "per_page": 10,
+                },
+                timeout=12,
+            )
+            if resp.status_code == 200:
+                for item in resp.json().get("results", [])[:5]:
+                    url_u = item.get("urls", {}).get("regular")
+                    if url_u:
+                        candidatas.append(url_u)
+        except Exception as e:
+            print(f"[Aviso Unsplash] {e}")
+
     if PIXABAY_API_KEY:
         try:
             resp = requests.get(
@@ -140,43 +167,51 @@ def obtener_imagen_libre(query: str) -> str:
                     "image_type": "photo",
                     "orientation": "horizontal",
                     "safesearch": "true",
-                    "per_page": 12,
+                    "per_page": 10,
                 },
                 timeout=12,
             )
             if resp.status_code == 200:
-                hits = resp.json().get("hits", [])
-                if hits:
-                    elegida = random.choice(hits[:6])
-                    return elegida.get("largeImageURL") or elegida.get("webformatURL")
+                for hit in resp.json().get("hits", [])[:5]:
+                    url_p = hit.get("webformatURL") or hit.get("largeImageURL")
+                    if url_p:
+                        candidatas.append(url_p)
         except Exception as e:
             print(f"[Aviso Pixabay] {e}")
 
-    if UNSPLASH_ACCESS_KEY:
+    random.shuffle(candidatas)
+    candidatas.extend(IMAGENES_RESPALDO)
+    return candidatas
+
+
+def obtener_imagen_estable(query: str, prefijo: str, huella: str) -> tuple[str, int]:
+    os.makedirs(CARPETA_IMAGENES, exist_ok=True)
+    nombre_archivo = f"{prefijo}_{huella[:16]}.jpg"
+    ruta_local = os.path.join(CARPETA_IMAGENES, nombre_archivo)
+    url_publica = f"{URL_BASE_IMAGENES}/{nombre_archivo}"
+
+    if os.path.exists(ruta_local) and os.path.getsize(ruta_local) > 5000:
+        return url_publica, os.path.getsize(ruta_local)
+
+    for url_origen in buscar_candidatas_imagen(query):
         try:
-            resp = requests.get(
-                "https://api.unsplash.com/search/photos",
-                headers={"Authorization": f"Client-ID {UNSPLASH_ACCESS_KEY}"},
-                params={
-                    "query": query,
-                    "orientation": "landscape",
-                    "per_page": 12,
-                },
-                timeout=12,
-            )
-            if resp.status_code == 200:
-                results = resp.json().get("results", [])
-                if results:
-                    elegida = random.choice(results[:6])
-                    return elegida.get("urls", {}).get("regular")
+            resp = requests.get(url_origen, headers=HEADERS_WEB, timeout=15)
+            content_type = resp.headers.get("Content-Type", "").lower()
+            if resp.status_code == 200 and "image" in content_type and len(resp.content) > 5000:
+                with open(ruta_local, "wb") as f:
+                    f.write(resp.content)
+                return url_publica, len(resp.content)
         except Exception as e:
-            print(f"[Aviso Unsplash] {e}")
+            print(f"[Aviso descargando imagen {url_origen}] {e}")
 
-    return random.choice(IMAGENES_RESPALDO)
+    return IMAGENES_RESPALDO[0], 100000
 
 
-def reescribir_con_gemini(titulo_orig: str, parrafos_nota: list[str], medio: str) -> tuple[str, str]:
+def reescribir_con_gemini(
+    titulo_orig: str, parrafos_nota: list[str], medio: str, enlace: str
+) -> tuple[str, str]:
     texto_base = " ".join(parrafos_nota)[:2400] if parrafos_nota else titulo_orig
+    pie_enlace = f"Ver nota original: {enlace}"
 
     prompt = f"""
 Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
@@ -230,7 +265,7 @@ Texto base: {texto_base}
                             limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
                         ]
                         if parrafos_limpios:
-                            return titulo_nuevo, "\n\n".join(parrafos_limpios)
+                            return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{pie_enlace}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
@@ -240,10 +275,10 @@ Texto base: {texto_base}
     if len(parrafos_nota) >= 2:
         bloque_1 = limpiar_texto(parrafos_nota[0])
         bloque_2 = limpiar_texto(" ".join(parrafos_nota[1:3])[:700])
-        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}"
+        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}\n\n{pie_enlace}"
     elif len(parrafos_nota) == 1:
-        return limpiar_texto(titulo_orig), limpiar_texto(parrafos_nota[0])
-    return limpiar_texto(titulo_orig), limpiar_texto(titulo_orig)
+        return limpiar_texto(titulo_orig), f"{limpiar_texto(parrafos_nota[0])}\n\n{pie_enlace}"
+    return limpiar_texto(titulo_orig), f"{limpiar_texto(titulo_orig)}\n\n{pie_enlace}"
 
 
 def generar_xml_de_medio(fuente: dict):
@@ -271,7 +306,7 @@ def generar_xml_de_medio(fuente: dict):
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = medio
     ET.SubElement(channel, "link").text = "https://solfm.ar"
-    ET.SubElement(channel, "description").text = f"Noticias de {medio}."
+    ET.SubElement(channel, "description").text = f"Noticias deportivas de {medio}."
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
@@ -293,10 +328,10 @@ def generar_xml_de_medio(fuente: dict):
 
         enlaces_vistos.add(enlace)
         parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
-        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio)
+        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio, enlace)
         query_img = detectar_query_deporte(titulo_orig, " ".join(parrafos_nota))
-        url_imagen = obtener_imagen_libre(query_img)
         huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
+        url_imagen, tamano_bytes = obtener_imagen_estable(query_img, prefijo, huella)
 
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = titulo_final
@@ -309,7 +344,7 @@ def generar_xml_de_medio(fuente: dict):
         ET.SubElement(
             item,
             "enclosure",
-            {"url": url_imagen, "type": "image/jpeg", "length": "0"},
+            {"url": url_imagen, "type": "image/jpeg", "length": str(tamano_bytes)},
         )
         ET.SubElement(
             item,
