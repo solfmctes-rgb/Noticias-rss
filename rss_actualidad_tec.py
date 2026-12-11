@@ -71,8 +71,8 @@ def limpiar_html(texto: str) -> str:
     return re.sub(r"\s+", " ", limpio).strip()
 
 
-def formatear_pie_fuente(medio: str, url_origen: str) -> str:
-    return f"Fuente: {medio} — Leer nota original completa en: {url_origen}"
+def formatear_enlace_origen(url_origen: str) -> str:
+    return f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">{url_origen}</a>'
 
 
 def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
@@ -181,19 +181,20 @@ def obtener_imagen_libre(query: str) -> str:
 def reescribir_con_gemini(
     titulo_orig: str, parrafos_nota: list[str], medio: str, enlace: str
 ) -> tuple[str, str]:
-    pie_fuente = formatear_pie_fuente(medio, enlace)
+    enlace_pie = formatear_enlace_origen(enlace)
     texto_base = " ".join(parrafos_nota)[:2400] if parrafos_nota else titulo_orig
 
     prompt = f"""
 Sos un redactor de noticias de una radio en Corrientes, Argentina (Sol FM 104.9).
-Redactá una nota periodística completa, descriptiva y en español rioplatense a partir de la siguiente información de {medio}, SIN copiar frases literales del texto original.
+Redactá una nota periodística clara, descriptiva y en español rioplatense a partir de esta información de {medio}, SIN copiar frases literales del texto original.
 
 Reglas estrictas:
 1. No inventes datos, nombres ni cifras que no figuren en el texto base.
 2. Estructurá el cuerpo en 2 párrafos distintos y complementarios:
    - Párrafo 1: síntesis clara del hecho principal.
-   - Párrafo 2: ampliación descriptiva con contexto, detalles o consecuencias (sin repetir lo dicho en el primer párrafo).
-3. Devolvé exactamente este formato:
+   - Párrafo 2: ampliación descriptiva con contexto, detalles o consecuencias.
+3. No incluyas líneas de "Fuente:" ni enlaces dentro del texto.
+4. Devolvé exactamente este formato:
 TITULO: <titular claro y atractivo para SEO, máximo 85 caracteres>
 CUERPO:
 <Párrafo 1>
@@ -232,25 +233,20 @@ Texto base: {texto_base}
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
                         parrafos_limpios = [p.strip() for p in cuerpo_nuevo.splitlines() if p.strip()]
-                        cuerpo_final = "\n\n".join(parrafos_limpios) + f"\n\n{pie_fuente}"
-                        return titulo_nuevo, cuerpo_final
+                        return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{enlace_pie}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
-    # Respaldo sin repetición: usa los distintos párrafos extraídos de la nota real
     if len(parrafos_nota) >= 2:
         bloque_1 = parrafos_nota[0]
         bloque_2 = " ".join(parrafos_nota[1:3])[:700]
-        cuerpo_fallback = f"{bloque_1}\n\n{bloque_2}\n\n{pie_fuente}"
+        return titulo_orig, f"{bloque_1}\n\n{bloque_2}\n\n{enlace_pie}"
     elif len(parrafos_nota) == 1:
-        cuerpo_fallback = f"{parrafos_nota[0]}\n\n{pie_fuente}"
-    else:
-        cuerpo_fallback = f"{titulo_orig}\n\n{pie_fuente}"
-
-    return titulo_orig, cuerpo_fallback
+        return titulo_orig, f"{parrafos_nota[0]}\n\n{enlace_pie}"
+    return titulo_orig, f"{titulo_orig}\n\n{enlace_pie}"
 
 
 def generar_rss_actualidad_tec():
@@ -266,7 +262,7 @@ def generar_rss_actualidad_tec():
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con desarrollo ampliado, fuente e imágenes libres."
+        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con desarrollo ampliado e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -310,12 +306,8 @@ def generar_rss_actualidad_tec():
             titulos_aceptados.append(titulo_orig)
 
             parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
-            titulo_final, cuerpo_final = reescribir_con_gemini(
-                titulo_orig, parrafos_nota, medio, enlace
-            )
-            query_img = detectar_query_imagen(
-                titulo_orig, " ".join(parrafos_nota), categoria
-            )
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio, enlace)
+            query_img = detectar_query_imagen(titulo_orig, " ".join(parrafos_nota), categoria)
             url_imagen = obtener_imagen_libre(query_img)
             huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
 
