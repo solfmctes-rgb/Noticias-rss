@@ -70,10 +70,11 @@ IMAGENES_RESPALDO = [
 ]
 
 
-def limpiar_html(texto: str) -> str:
+def limpiar_texto(texto: str) -> str:
     if not texto:
         return ""
     limpio = BeautifulSoup(texto, "html.parser").get_text(" ", strip=True)
+    limpio = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", limpio)
     return re.sub(r"\s+", " ", limpio).strip()
 
 
@@ -85,7 +86,7 @@ def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
             contenedor = soup.find("article") or soup.find("main") or soup
             parrafos = []
             for p in contenedor.find_all("p"):
-                txt = limpiar_html(p.get_text(" "))
+                txt = limpiar_texto(p.get_text(" "))
                 if (
                     len(txt) >= 55
                     and txt.lower() != resumen_feed.lower()
@@ -237,12 +238,15 @@ Texto base: {texto_base}
                     cuerpo_nuevo = ""
                     for linea in texto.splitlines():
                         if linea.upper().startswith("TITULO:"):
-                            titulo_nuevo = linea.split(":", 1)[1].strip()
+                            titulo_nuevo = limpiar_texto(linea.split(":", 1)[1])
                     if "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        parrafos_limpios = [p.strip() for p in cuerpo_nuevo.splitlines() if p.strip()]
-                        return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{medio}"
+                        parrafos_limpios = [
+                            limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
+                        ]
+                        if parrafos_limpios:
+                            return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{medio}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
@@ -250,12 +254,12 @@ Texto base: {texto_base}
             time.sleep(1.2)
 
     if len(parrafos_nota) >= 2:
-        bloque_1 = parrafos_nota[0]
-        bloque_2 = " ".join(parrafos_nota[1:3])[:700]
-        return titulo_orig, f"{bloque_1}\n\n{bloque_2}\n\n{medio}"
+        bloque_1 = limpiar_texto(parrafos_nota[0])
+        bloque_2 = limpiar_texto(" ".join(parrafos_nota[1:3])[:700])
+        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}\n\n{medio}"
     elif len(parrafos_nota) == 1:
-        return titulo_orig, f"{parrafos_nota[0]}\n\n{medio}"
-    return titulo_orig, f"{titulo_orig}\n\n{medio}"
+        return limpiar_texto(titulo_orig), f"{limpiar_texto(parrafos_nota[0])}\n\n{medio}"
+    return limpiar_texto(titulo_orig), f"{limpiar_texto(titulo_orig)}\n\n{medio}"
 
 
 def generar_rss_deportes():
@@ -264,7 +268,6 @@ def generar_rss_deportes():
         {
             "version": "2.0",
             "xmlns:media": "http://search.yahoo.com/mrss/",
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/",
         },
     )
     channel = ET.SubElement(rss, "channel")
@@ -298,9 +301,9 @@ def generar_rss_deportes():
             if tomadas_medio >= cupo or procesadas >= MAX_TOTAL_NOTICIAS:
                 break
 
-            titulo_orig = limpiar_html(getattr(entry, "title", ""))
+            titulo_orig = limpiar_texto(getattr(entry, "title", ""))
             enlace = getattr(entry, "link", "").strip()
-            resumen_orig = limpiar_html(
+            resumen_orig = limpiar_texto(
                 getattr(entry, "summary", "") or getattr(entry, "description", "")
             )
 
@@ -327,7 +330,6 @@ def generar_rss_deportes():
             ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
             ET.SubElement(item, "category").text = CATEGORIA_FIJA
             ET.SubElement(item, "description").text = cuerpo_final
-            ET.SubElement(item, "{http://purl.org/dc/elements/1.1/}creator").text = medio
 
             ET.SubElement(
                 item,
