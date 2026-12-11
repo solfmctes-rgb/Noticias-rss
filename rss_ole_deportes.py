@@ -52,7 +52,7 @@ HEADERS_WEB = {
 MODELOS_GEMINI = [
     "gemini-1.5-flash",
     "gemini-2.0-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-2.0-flash",
 ]
 
 QUERIES_FUTBOL = [
@@ -77,33 +77,38 @@ def limpiar_html(texto: str) -> str:
     return re.sub(r"\s+", " ", limpio).strip()
 
 
-def formatear_pie_fuente(medio: str, url_origen: str) -> str:
-    return (
-        f'<p><strong>Fuente:</strong> {medio} — '
-        f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">'
-        f'Leer nota completa en {medio}</a></p>'
-    )
-
-
-def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> str:
+def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
     try:
-        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=12)
+        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=14)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             contenedor = soup.find("article") or soup.find("main") or soup
             parrafos = []
             for p in contenedor.find_all("p"):
                 txt = limpiar_html(p.get_text(" "))
-                if len(txt) >= 55 and not any(
-                    b in txt.lower()
-                    for b in ["suscribite", "todos los derechos", "política de privacidad", "cookies", "iniciá sesión"]
+                if (
+                    len(txt) >= 55
+                    and txt.lower() != resumen_feed.lower()
+                    and not any(
+                        b in txt.lower()
+                        for b in [
+                            "suscribite",
+                            "todos los derechos",
+                            "política de privacidad",
+                            "cookies",
+                            "iniciá sesión",
+                            "seguí leyendo",
+                            "mirá también",
+                        ]
+                    )
                 ):
                     parrafos.append(txt)
             if len(parrafos) >= 2:
-                return " ".join(parrafos[:4])[:2200]
-    except Exception:
-        pass
-    return resumen_feed
+                return parrafos[:4]
+    except Exception as e:
+        print(f"[Aviso leyendo nota {url_nota}] {e}")
+
+    return [resumen_feed] if resumen_feed else []
 
 
 def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
@@ -185,25 +190,29 @@ def obtener_imagen_libre(query: str) -> str:
     return random.choice(IMAGENES_RESPALDO)
 
 
-def reescribir_con_gemini(titulo_orig: str, texto_ampliado: str, medio: str, enlace: str) -> tuple[str, str]:
-    pie_fuente = formatear_pie_fuente(medio, enlace)
+def reescribir_con_gemini(titulo_orig: str, parrafos_nota: list[str], medio: str) -> tuple[str, str]:
+    texto_base = " ".join(parrafos_nota)[:2400] if parrafos_nota else titulo_orig
+
     prompt = f"""
 Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
-Redactá una nota deportiva completa, descriptiva y en español rioplatense a partir de los siguientes datos de {medio}, SIN copiar frases literales del texto original.
+Redactá una nota deportiva clara, descriptiva y en español rioplatense a partir de esta información de {medio}, SIN copiar frases literales del texto original.
 
 Reglas estrictas:
 1. No inventes resultados, goles, horarios ni nombres que no estén en el texto base.
-2. Estructurá el cuerpo en 2 bloques claros: primero un párrafo de resumen y luego un segundo párrafo que amplíe los detalles y el contexto de la noticia.
-3. Devolvé exactamente este formato:
+2. Estructurá el cuerpo en 2 párrafos distintos y complementarios:
+   - Párrafo 1: síntesis clara del hecho principal.
+   - Párrafo 2: ampliación descriptiva con contexto o detalles.
+3. No agregues líneas de "Fuente:" ni enlaces dentro del texto.
+4. Devolvé exactamente este formato:
 TITULO: <titular deportivo atractivo y claro para SEO, máximo 85 caracteres>
 CUERPO:
-<Párrafo 1: síntesis principal>
+<Párrafo 1>
 
-<Párrafo 2: desarrollo descriptivo con más detalles del hecho>
+<Párrafo 2>
 
 Datos base:
 Título original: {titulo_orig}
-Información base: {texto_ampliado if texto_ampliado else titulo_orig}
+Texto base: {texto_base}
 """.strip()
 
     if GEMINI_API_KEY:
@@ -232,20 +241,21 @@ Información base: {texto_ampliado if texto_ampliado else titulo_orig}
                     if "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        parrafos_html = "".join(
-                            f"<p>{p.strip()}</p>" for p in cuerpo_nuevo.splitlines() if p.strip()
-                        )
-                        return titulo_nuevo, f"{parrafos_html}{pie_fuente}"
+                        parrafos_limpios = [p.strip() for p in cuerpo_nuevo.splitlines() if p.strip()]
+                        return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{medio}"
+                else:
+                    print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
-    texto_limpio = texto_ampliado if texto_ampliado else titulo_orig
-    cuerpo_fallback = (
-        f"<p>{texto_limpio[:650]}{'...' if len(texto_limpio) > 650 else ''}</p>"
-        f"{pie_fuente}"
-    )
-    return titulo_orig, cuerpo_fallback
+    if len(parrafos_nota) >= 2:
+        bloque_1 = parrafos_nota[0]
+        bloque_2 = " ".join(parrafos_nota[1:3])[:700]
+        return titulo_orig, f"{bloque_1}\n\n{bloque_2}\n\n{medio}"
+    elif len(parrafos_nota) == 1:
+        return titulo_orig, f"{parrafos_nota[0]}\n\n{medio}"
+    return titulo_orig, f"{titulo_orig}\n\n{medio}"
 
 
 def generar_rss_deportes():
@@ -258,10 +268,10 @@ def generar_rss_deportes():
         },
     )
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Deportes (Olé, TyC Sports y ESPN)"
+    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Deportes"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de fútbol y deportes desarrolladas con atribución, enlace a fuente e imágenes libres."
+        "Noticias de fútbol y deportes con desarrollo ampliado e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -304,9 +314,9 @@ def generar_rss_deportes():
             enlaces_vistos.add(enlace)
             titulos_aceptados.append(titulo_orig)
 
-            texto_ampliado = extraer_cuerpo_ampliado(enlace, resumen_orig)
-            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, texto_ampliado, medio, enlace)
-            query_img = detectar_query_deporte(titulo_orig, texto_ampliado)
+            parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio)
+            query_img = detectar_query_deporte(titulo_orig, " ".join(parrafos_nota))
             url_imagen = obtener_imagen_libre(query_img)
             huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
 
@@ -317,6 +327,7 @@ def generar_rss_deportes():
             ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
             ET.SubElement(item, "category").text = CATEGORIA_FIJA
             ET.SubElement(item, "description").text = cuerpo_final
+            ET.SubElement(item, "{http://purl.org/dc/elements/1.1/}creator").text = medio
 
             ET.SubElement(
                 item,
