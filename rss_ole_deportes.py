@@ -3,7 +3,6 @@ import re
 import time
 import hashlib
 import random
-from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from email.utils import format_datetime
 import xml.etree.ElementTree as ET
@@ -13,29 +12,33 @@ import requests
 from bs4 import BeautifulSoup
 
 # ==========================================
-# CONFIGURACIÓN DE FUENTES DEPORTIVAS (OLÉ + TYC + ESPN)
+# CONFIGURACIÓN DE DEPORTES: UN XML POR MEDIO
 # ==========================================
 FUENTES_DEPORTES = [
     {
         "nombre": "Olé",
         "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
-        "cupo": 4,
+        "archivo": "rss_ole.xml",
+        "prefijo_guid": "ole",
+        "cantidad": 5,
     },
     {
         "nombre": "TyC Sports",
         "url": "https://www.tycsports.com/rss/futbol.xml",
-        "cupo": 4,
+        "archivo": "rss_tyc.xml",
+        "prefijo_guid": "tyc",
+        "cantidad": 5,
     },
     {
         "nombre": "ESPN",
         "url": "https://www.espn.com.ar/espn/rss/futbol/news",
-        "cupo": 4,
+        "archivo": "rss_espn.xml",
+        "prefijo_guid": "espn",
+        "cantidad": 5,
     },
 ]
 
-ARCHIVO_SALIDA = "rss_deportes.xml"
 CATEGORIA_FIJA = "Deportes"
-MAX_TOTAL_NOTICIAS = 12
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
@@ -110,22 +113,6 @@ def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
         print(f"[Aviso leyendo nota {url_nota}] {e}")
 
     return [resumen_feed] if resumen_feed else []
-
-
-def es_titulo_duplicado(titulo_nuevo: str, titulos_aceptados: list[str], umbral: float = 0.62) -> bool:
-    t1 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", titulo_nuevo.lower()).strip()
-    palabras_1 = {p for p in t1.split() if len(p) > 3}
-
-    for previo in titulos_aceptados:
-        t2 = re.sub(r"[^a-z0-9áéíóúñ\s]", "", previo.lower()).strip()
-        if SequenceMatcher(None, t1, t2).ratio() >= umbral:
-            return True
-        palabras_2 = {p for p in t2.split() if len(p) > 3}
-        if palabras_1 and palabras_2:
-            coincidencia = len(palabras_1 & palabras_2) / min(len(palabras_1), len(palabras_2))
-            if coincidencia >= 0.65:
-                return True
-    return False
 
 
 def detectar_query_deporte(titulo: str, resumen: str) -> str:
@@ -262,7 +249,21 @@ Texto base: {texto_base}
     return limpiar_texto(titulo_orig), limpiar_texto(titulo_orig)
 
 
-def generar_rss_deportes():
+def generar_xml_de_medio(fuente: dict):
+    medio = fuente["nombre"]
+    url_feed = fuente["url"]
+    archivo_salida = fuente["archivo"]
+    prefijo = fuente["prefijo_guid"]
+    cupo = fuente["cantidad"]
+
+    print(f"Leyendo feed deportivo de {medio}: {url_feed}")
+    try:
+        resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
+        feed = feedparser.parse(resp.content)
+    except Exception as e:
+        print(f"[Error leyendo {medio}] {e}")
+        return
+
     rss = ET.Element(
         "rss",
         {
@@ -271,87 +272,67 @@ def generar_rss_deportes():
         },
     )
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Deportes"
+    ET.SubElement(channel, "title").text = medio
     ET.SubElement(channel, "link").text = "https://solfm.ar"
-    ET.SubElement(channel, "description").text = (
-        "Noticias de fútbol y deportes con desarrollo ampliado e imágenes libres."
-    )
+    ET.SubElement(channel, "description").text = f"Noticias deportivas de {medio}."
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
-    titulos_aceptados = []
     enlaces_vistos = set()
     procesadas = 0
 
-    for fuente in FUENTES_DEPORTES:
-        medio = fuente["nombre"]
-        url_feed = fuente["url"]
-        cupo = fuente["cupo"]
-        print(f"Leyendo feed deportivo de {medio}: {url_feed}")
+    for entry in feed.entries:
+        if procesadas >= cupo:
+            break
 
-        try:
-            resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
-            feed = feedparser.parse(resp.content)
-        except Exception as e:
-            print(f"[Error leyendo {medio}] {e}")
+        titulo_orig = limpiar_texto(getattr(entry, "title", ""))
+        enlace = getattr(entry, "link", "").strip()
+        resumen_orig = limpiar_texto(
+            getattr(entry, "summary", "") or getattr(entry, "description", "")
+        )
+
+        if not titulo_orig or not enlace or enlace in enlaces_vistos:
             continue
 
-        tomadas_medio = 0
-        for entry in feed.entries:
-            if tomadas_medio >= cupo or procesadas >= MAX_TOTAL_NOTICIAS:
-                break
+        enlaces_vistos.add(enlace)
+        parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
+        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio)
+        query_img = detectar_query_deporte(titulo_orig, " ".join(parrafos_nota))
+        url_imagen = obtener_imagen_libre(query_img)
+        huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
 
-            titulo_orig = limpiar_texto(getattr(entry, "title", ""))
-            enlace = getattr(entry, "link", "").strip()
-            resumen_orig = limpiar_texto(
-                getattr(entry, "summary", "") or getattr(entry, "description", "")
-            )
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = titulo_final
+        ET.SubElement(item, "link").text = enlace
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"{prefijo}-{huella}"
+        ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
+        ET.SubElement(item, "category").text = CATEGORIA_FIJA
+        ET.SubElement(item, "description").text = cuerpo_final
 
-            if not titulo_orig or not enlace or enlace in enlaces_vistos:
-                continue
+        ET.SubElement(
+            item,
+            "enclosure",
+            {"url": url_imagen, "type": "image/jpeg", "length": "0"},
+        )
+        ET.SubElement(
+            item,
+            "media:content",
+            {"url": url_imagen, "medium": "image", "type": "image/jpeg"},
+        )
 
-            if es_titulo_duplicado(titulo_orig, titulos_aceptados):
-                print(f"[Duplicada descartada] ({medio}) {titulo_orig}")
-                continue
-
-            enlaces_vistos.add(enlace)
-            titulos_aceptados.append(titulo_orig)
-
-            parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
-            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio)
-            query_img = detectar_query_deporte(titulo_orig, " ".join(parrafos_nota))
-            url_imagen = obtener_imagen_libre(query_img)
-            huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
-
-            item = ET.SubElement(channel, "item")
-            ET.SubElement(item, "title").text = titulo_final
-            ET.SubElement(item, "link").text = enlace
-            ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"dep-{huella}"
-            ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
-            ET.SubElement(item, "category").text = CATEGORIA_FIJA
-            ET.SubElement(item, "description").text = cuerpo_final
-            ET.SubElement(item, "source", {"url": enlace}).text = medio
-
-            ET.SubElement(
-                item,
-                "enclosure",
-                {"url": url_imagen, "type": "image/jpeg", "length": "0"},
-            )
-            ET.SubElement(
-                item,
-                "media:content",
-                {"url": url_imagen, "medium": "image", "type": "image/jpeg"},
-            )
-
-            tomadas_medio += 1
-            procesadas += 1
-            print(f"[{procesadas}/{MAX_TOTAL_NOTICIAS}] ({medio}) OK -> {titulo_final}")
-            time.sleep(1.0)
+        procesadas += 1
+        print(f"[{procesadas}/{cupo}] ({medio}) OK -> {titulo_final}")
+        time.sleep(1.0)
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
-    tree.write(ARCHIVO_SALIDA, encoding="utf-8", xml_declaration=True)
-    print(f"Archivo {ARCHIVO_SALIDA} generado con {procesadas} noticias deportivas.")
+    tree.write(archivo_salida, encoding="utf-8", xml_declaration=True)
+    print(f"Archivo {archivo_salida} generado con {procesadas} noticias de {medio}.")
+
+
+def generar_rss_deportes():
+    for fuente in FUENTES_DEPORTES:
+        generar_xml_de_medio(fuente)
 
 
 if __name__ == "__main__":
