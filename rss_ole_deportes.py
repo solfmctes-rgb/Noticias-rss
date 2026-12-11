@@ -11,19 +11,16 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-# ==========================================
-# CONFIGURACIÓN DE DEPORTES: UN XML POR MEDIO
-# ==========================================
 FUENTES_DEPORTES = [
     {
-        "nombre": "Olé",
+        "nombre": "OLE",
         "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
         "archivo": "rss_ole.xml",
         "prefijo_guid": "ole",
         "cantidad": 5,
     },
     {
-        "nombre": "TyC Sports",
+        "nombre": "TYC SPORTS",
         "url": "https://www.tycsports.com/rss/futbol.xml",
         "archivo": "rss_tyc.xml",
         "prefijo_guid": "tyc",
@@ -274,7 +271,7 @@ def generar_xml_de_medio(fuente: dict):
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = medio
     ET.SubElement(channel, "link").text = "https://solfm.ar"
-    ET.SubElement(channel, "description").text = f"Noticias deportivas de {medio}."
+    ET.SubElement(channel, "description").text = f"Noticias de {medio}."
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
