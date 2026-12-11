@@ -246,7 +246,7 @@ Texto base: {texto_base}
                             limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
                         ]
                         if parrafos_limpios:
-                            return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{medio}"
+                            return titulo_nuevo, "\n\n".join(parrafos_limpios)
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
@@ -256,10 +256,10 @@ Texto base: {texto_base}
     if len(parrafos_nota) >= 2:
         bloque_1 = limpiar_texto(parrafos_nota[0])
         bloque_2 = limpiar_texto(" ".join(parrafos_nota[1:3])[:700])
-        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}\n\n{medio}"
+        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}"
     elif len(parrafos_nota) == 1:
-        return limpiar_texto(titulo_orig), f"{limpiar_texto(parrafos_nota[0])}\n\n{medio}"
-    return limpiar_texto(titulo_orig), f"{limpiar_texto(titulo_orig)}\n\n{medio}"
+        return limpiar_texto(titulo_orig), limpiar_texto(parrafos_nota[0])
+    return limpiar_texto(titulo_orig), limpiar_texto(titulo_orig)
 
 
 def generar_rss_deportes():
@@ -271,7 +271,7 @@ def generar_rss_deportes():
         },
     )
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Deportes"
+    ET.SubElement(channel, "title").text = "Deportes"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
         "Noticias de fútbol y deportes con desarrollo ampliado e imágenes libres."
@@ -330,6 +330,7 @@ def generar_rss_deportes():
             ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
             ET.SubElement(item, "category").text = CATEGORIA_FIJA
             ET.SubElement(item, "description").text = cuerpo_final
+            ET.SubElement(item, "source", {"url": enlace}).text = medio
 
             ET.SubElement(
                 item,
