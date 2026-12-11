@@ -64,15 +64,12 @@ IMAGENES_RESPALDO = [
 ]
 
 
-def limpiar_html(texto: str) -> str:
+def limpiar_texto(texto: str) -> str:
     if not texto:
         return ""
     limpio = BeautifulSoup(texto, "html.parser").get_text(" ", strip=True)
+    limpio = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", limpio)
     return re.sub(r"\s+", " ", limpio).strip()
-
-
-def formatear_enlace_origen(url_origen: str) -> str:
-    return f'<a href="{url_origen}" target="_blank" rel="noopener noreferrer">{url_origen}</a>'
 
 
 def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
@@ -83,7 +80,7 @@ def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
             contenedor = soup.find("article") or soup.find("main") or soup
             parrafos = []
             for p in contenedor.find_all("p"):
-                txt = limpiar_html(p.get_text(" "))
+                txt = limpiar_texto(p.get_text(" "))
                 if (
                     len(txt) >= 60
                     and txt.lower() != resumen_feed.lower()
@@ -178,10 +175,7 @@ def obtener_imagen_libre(query: str) -> str:
     return random.choice(IMAGENES_RESPALDO)
 
 
-def reescribir_con_gemini(
-    titulo_orig: str, parrafos_nota: list[str], medio: str, enlace: str
-) -> tuple[str, str]:
-    enlace_pie = formatear_enlace_origen(enlace)
+def reescribir_con_gemini(titulo_orig: str, parrafos_nota: list[str], medio: str) -> tuple[str, str]:
     texto_base = " ".join(parrafos_nota)[:2400] if parrafos_nota else titulo_orig
 
     prompt = f"""
@@ -228,12 +222,15 @@ Texto base: {texto_base}
                     cuerpo_nuevo = ""
                     for linea in texto.splitlines():
                         if linea.upper().startswith("TITULO:"):
-                            titulo_nuevo = linea.split(":", 1)[1].strip()
+                            titulo_nuevo = limpiar_texto(linea.split(":", 1)[1])
                     if "CUERPO:" in texto:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
-                        parrafos_limpios = [p.strip() for p in cuerpo_nuevo.splitlines() if p.strip()]
-                        return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{enlace_pie}"
+                        parrafos_limpios = [
+                            limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
+                        ]
+                        if parrafos_limpios:
+                            return titulo_nuevo, "\n\n".join(parrafos_limpios)
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
@@ -241,12 +238,12 @@ Texto base: {texto_base}
             time.sleep(1.2)
 
     if len(parrafos_nota) >= 2:
-        bloque_1 = parrafos_nota[0]
-        bloque_2 = " ".join(parrafos_nota[1:3])[:700]
-        return titulo_orig, f"{bloque_1}\n\n{bloque_2}\n\n{enlace_pie}"
+        bloque_1 = limpiar_texto(parrafos_nota[0])
+        bloque_2 = limpiar_texto(" ".join(parrafos_nota[1:3])[:700])
+        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}"
     elif len(parrafos_nota) == 1:
-        return titulo_orig, f"{parrafos_nota[0]}\n\n{enlace_pie}"
-    return titulo_orig, f"{titulo_orig}\n\n{enlace_pie}"
+        return limpiar_texto(titulo_orig), limpiar_texto(parrafos_nota[0])
+    return limpiar_texto(titulo_orig), limpiar_texto(titulo_orig)
 
 
 def generar_rss_actualidad_tec():
@@ -255,14 +252,13 @@ def generar_rss_actualidad_tec():
         {
             "version": "2.0",
             "xmlns:media": "http://search.yahoo.com/mrss/",
-            "xmlns:dc": "http://purl.org/dc/elements/1.1/",
         },
     )
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología"
+    ET.SubElement(channel, "title").text = "Noticias"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
-        "Noticias de Infobae y Clarín (Espectáculos y Tecnología) con desarrollo ampliado e imágenes libres."
+        "Noticias de actualidad, espectáculos y tecnología con desarrollo ampliado e imágenes libres."
     )
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
@@ -290,9 +286,9 @@ def generar_rss_actualidad_tec():
             if tomadas >= cupo or procesadas >= MAX_TOTAL_NOTICIAS:
                 break
 
-            titulo_orig = limpiar_html(getattr(entry, "title", ""))
+            titulo_orig = limpiar_texto(getattr(entry, "title", ""))
             enlace = getattr(entry, "link", "").strip()
-            resumen_orig = limpiar_html(
+            resumen_orig = limpiar_texto(
                 getattr(entry, "summary", "") or getattr(entry, "description", "")
             )
 
@@ -306,7 +302,7 @@ def generar_rss_actualidad_tec():
             titulos_aceptados.append(titulo_orig)
 
             parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
-            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio, enlace)
+            titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio)
             query_img = detectar_query_imagen(titulo_orig, " ".join(parrafos_nota), categoria)
             url_imagen = obtener_imagen_libre(query_img)
             huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
@@ -318,6 +314,7 @@ def generar_rss_actualidad_tec():
             ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
             ET.SubElement(item, "category").text = categoria
             ET.SubElement(item, "description").text = cuerpo_final
+            ET.SubElement(item, "source", {"url": enlace}).text = medio
 
             ET.SubElement(
                 item,
