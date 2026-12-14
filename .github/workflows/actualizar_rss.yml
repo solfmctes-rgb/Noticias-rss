@@ -41,6 +41,7 @@ jobs:
           python rss_municipalidad.py
           python rss_actualidad_tec.py
           python rss_policiales.py
+          python rss_politica.py
 
       - name: Publish XMLs to GitHub Pages
         run: |
