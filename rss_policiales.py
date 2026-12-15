@@ -35,9 +35,9 @@ HEADERS_WEB = {
 }
 
 MODELOS_GEMINI = [
-    "gemini-1.5-flash",
-    "gemini-2.0-flash-lite",
     "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash",
 ]
 
 QUERIES_POLICIALES = [
@@ -53,6 +53,21 @@ IMAGENES_RESPALDO = [
     "https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1200&q=80",
 ]
 
+FRASES_BASURA = [
+    "suscribite",
+    "todos los derechos",
+    "política de privacidad",
+    "cookies",
+    "iniciá sesión",
+    "seguí leyendo",
+    "temas que aparecen",
+    "mirá también",
+    "te puede interesar",
+    "descargá la app",
+    "registrate",
+    "más noticias",
+]
+
 
 def limpiar_texto(texto: str) -> str:
     if not texto:
@@ -62,39 +77,40 @@ def limpiar_texto(texto: str) -> str:
     return re.sub(r"\s+", " ", limpio).strip()
 
 
-def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
+def extraer_parrafos_html(html_crudo: str) -> list[str]:
+    if not html_crudo:
+        return []
+    soup = BeautifulSoup(html_crudo, "html.parser")
+    parrafos = []
+    for p in soup.find_all("p"):
+        txt = limpiar_texto(p.get_text(" "))
+        if len(txt) >= 55 and not any(b in txt.lower() for b in FRASES_BASURA):
+            if txt not in parrafos:
+                parrafos.append(txt)
+    return parrafos
+
+
+def obtener_cuerpo_completo(entry, url_nota: str, resumen_feed: str) -> list[str]:
+    # 1. Revisar si el propio XML de Infobae ya trae content:encoded completo
+    if hasattr(entry, "content") and entry.content:
+        html_feed = entry.content[0].get("value", "")
+        parrafos_feed = extraer_parrafos_html(html_feed)
+        if len(parrafos_feed) >= 2:
+            return parrafos_feed[:10]
+
+    # 2. Descargar la nota web y extraer todos los párrafos válidos del documento
     try:
-        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=14)
+        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=18)
         if resp.status_code == 200:
-            soup = BeautifulSoup(resp.text, "html.parser")
-            contenedor = soup.find("article") or soup.find("main") or soup
-            parrafos = []
-            for p in contenedor.find_all("p"):
-                txt = limpiar_texto(p.get_text(" "))
-                if (
-                    len(txt) >= 55
-                    and txt.lower() != resumen_feed.lower()
-                    and not any(
-                        b in txt.lower()
-                        for b in [
-                            "suscribite",
-                            "todos los derechos",
-                            "política de privacidad",
-                            "cookies",
-                            "iniciá sesión",
-                            "seguí leyendo",
-                            "temas que aparecen",
-                            "mirá también",
-                        ]
-                    )
-                ):
-                    parrafos.append(txt)
-            if len(parrafos) >= 2:
-                return parrafos[:8]
+            parrafos_web = extraer_parrafos_html(resp.text)
+            if len(parrafos_web) >= 2:
+                return parrafos_web[:10]
     except Exception as e:
         print(f"[Aviso leyendo nota {url_nota}] {e}")
 
-    return [resumen_feed] if resumen_feed else []
+    # 3. Respaldo si solo existe el resumen del feed
+    resumen_limpio = re.sub(r"\.\.\.$", "", resumen_feed).strip()
+    return [resumen_limpio] if resumen_limpio else []
 
 
 def detectar_query_policial(titulo: str, resumen: str) -> str:
@@ -184,20 +200,20 @@ def obtener_imagen_estable(query: str, huella: str) -> tuple[str, int]:
 def reescribir_con_gemini(
     titulo_orig: str, parrafos_nota: list[str], enlace: str
 ) -> tuple[str, str]:
-    texto_base = " ".join(parrafos_nota)[:4500] if parrafos_nota else titulo_orig
+    texto_base = "\n".join(parrafos_nota)[:5500] if parrafos_nota else titulo_orig
     pie_enlace = f"Ver nota original: {enlace}"
 
     prompt = f"""
 Sos un periodista redactor de una radio en Corrientes, Argentina (Sol FM 104.9).
-Elaborá una crónica policial o judicial ampliada (entre 220 y 300 palabras) en español rioplatense a partir de esta información de {MEDIO}, redactando todo con tus propias palabras y SIN copiar frases literales del texto original.
+Redactá una noticia policial o judicial completa y detallada (entre 250 y 350 palabras) en español rioplatense a partir de esta información de {MEDIO}, usando tus propias palabras y SIN copiar frases literales.
 
 Reglas estrictas:
 1. Usá únicamente los hechos, nombres, imputaciones, lugares y cifras presentes en el texto base; nunca inventes datos.
-2. Estructurá el texto en 3 o 4 párrafos claros y bien conectados:
+2. Estructurá el texto en 3 o 4 párrafos largos y bien desarrollados:
    - Párrafo 1: lead informativo con qué pasó, quiénes intervienen, dónde y cuándo.
-   - Párrafo 2: desarrollo de los hechos y detalles principales del caso.
+   - Párrafo 2: desarrollo detallado de los hechos y la investigación.
    - Párrafo 3: contexto, antecedentes, repercusiones o intervención policial y judicial.
-   - Párrafo 4 (opcional si hay datos suficientes): cierre con próximos pasos o estado actual de la causa.
+   - Párrafo 4: cierre con próximos pasos o estado actual de la causa.
 3. No agregues líneas de "Fuente:" ni enlaces dentro del cuerpo.
 4. Devolvé exactamente este formato:
 TITULO: <titular policial informativo y claro para SEO, máximo 85 caracteres>
@@ -208,9 +224,12 @@ CUERPO:
 
 <Párrafo 3>
 
+<Párrafo 4>
+
 Datos base:
 Título original: {titulo_orig}
-Texto base: {texto_base}
+Texto base:
+{texto_base}
 """.strip()
 
     if GEMINI_API_KEY:
@@ -218,10 +237,10 @@ Texto base: {texto_base}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.45, "maxOutputTokens": 1000},
+                "generationConfig": {"temperature": 0.45, "maxOutputTokens": 1200},
             }
             try:
-                resp = requests.post(url, json=payload, timeout=22)
+                resp = requests.post(url, json=payload, timeout=25)
                 if resp.status_code == 200:
                     data = resp.json()
                     texto = (
@@ -242,7 +261,7 @@ Texto base: {texto_base}
                         parrafos_limpios = [
                             limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
                         ]
-                        if parrafos_limpios:
+                        if len(parrafos_limpios) >= 2:
                             return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{pie_enlace}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
@@ -250,11 +269,8 @@ Texto base: {texto_base}
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
-    if len(parrafos_nota) >= 3:
-        bloques = [limpiar_texto(p) for p in parrafos_nota[:4] if limpiar_texto(p)]
-        return limpiar_texto(titulo_orig), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
-    elif len(parrafos_nota) >= 1:
-        bloques = [limpiar_texto(p) for p in parrafos_nota if limpiar_texto(p)]
+    bloques = [limpiar_texto(p) for p in parrafos_nota[:5] if limpiar_texto(p)]
+    if bloques:
         return limpiar_texto(titulo_orig), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
     return limpiar_texto(titulo_orig), f"{limpiar_texto(titulo_orig)}\n\n{pie_enlace}"
 
@@ -273,6 +289,7 @@ def generar_rss_policiales():
         {
             "version": "2.0",
             "xmlns:media": "http://search.yahoo.com/mrss/",
+            "xmlns:content": "http://purl.org/rss/1.0/modules/content/",
         },
     )
     channel = ET.SubElement(rss, "channel")
@@ -299,7 +316,8 @@ def generar_rss_policiales():
             continue
 
         enlaces_vistos.add(enlace)
-        parrafos_nota = extraer_cuerpo_ampliado(enlace, resumen_orig)
+        parrafos_nota = obtener_cuerpo_completo(entry, enlace, resumen_orig)
+        print(f"  -> Párrafos extraídos de origen: {len(parrafos_nota)}")
         titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, enlace)
         query_img = detectar_query_policial(titulo_orig, " ".join(parrafos_nota))
         huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
@@ -312,6 +330,11 @@ def generar_rss_policiales():
         ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
         ET.SubElement(item, "category").text = CATEGORIA_FIJA
         ET.SubElement(item, "description").text = cuerpo_final
+
+        parrafos_html = "".join(
+            f"<p>{p}</p>" for p in cuerpo_final.split("\n\n") if p.strip()
+        )
+        ET.SubElement(item, "content:encoded").text = parrafos_html
 
         ET.SubElement(
             item,
