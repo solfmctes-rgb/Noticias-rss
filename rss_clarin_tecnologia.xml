@@ -1,58 +1,94 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>CLARIN</title>
     <link>https://solfm.ar</link>
-    <description>Noticias de CLARIN (Tecnología).</description>
+    <description>Noticias de Tecnología de CLARIN.</description>
     <language>es-AR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 02:01:04 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 02:20:06 +0000</lastBuildDate>
     <item>
       <title>Pasajes, reservas y hasta llaves de hotel: las funciones poco conocidas de las billeteras digitales para las vacaciones</title>
       <link>https://www.clarin.com/tecnologia/pasajes-reservas-llaves-hotel-funciones-conocidas-billeteras-digitales-vacaciones_0_dE1X6k6c1I.html</link>
       <guid isPermaLink="false">clarin-tec-d72f884d6e26814a351865ef755983b4</guid>
-      <pubDate>Tue, 15 Dec 2026 02:01:08 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 02:20:10 +0000</pubDate>
       <category>Tecnología</category>
-      <description>Pagar el transporte público, presentar una tarjeta de embarque en el aeropuerto o abrir la puerta de una habitación de hotel. Las billeteras digitales evolucionaron hasta convertirse en herramientas capaces de resolver buena parte de las necesidades de un viajero sin sacar más que el celular del bolsillo.
+      <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
-De cara a las vacaciones de verano 2027 , Google Wallet, Apple Wallet y Samsung Wallet ofrecen un abanico de prestaciones que exceden los pagos sin contacto: desde almacenar pasajes y entradas a espectáculos hasta gestionar llaves digitales de vehículos y alojamientos compatibles. El transporte público es uno de los ámbitos en los que estas herramientas resultan más prácticas. SUBE Digital permite pagar el boleto desde un celular Android compatible, mientras que el sistema de pagos abiertos incorporó tarjetas Visa y Mastercard y dispositivos con tecnología NFC .</description>
-      <enclosure url="https://pixabay.com/get/gc3d4af6ee72adaa584054c2163cc2a97acf80d7eff09ce69ee8feca80232995fe8db59ef9b822424850d691525cb1e87e8769e0b451e87463444924d09772c07_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gc3d4af6ee72adaa584054c2163cc2a97acf80d7eff09ce69ee8feca80232995fe8db59ef9b822424850d691525cb1e87e8769e0b451e87463444924d09772c07_1280.jpg" medium="image" type="image/jpeg" />
+Pagar el transporte público, presentar una tarjeta de embarque en el aeropuerto o abrir la puerta de una habitación de hotel. Las billeteras digitales evolucionaron hasta convertirse en herramientas capaces de resolver buena parte de las necesidades de un viajero sin sacar más que el celular del bolsillo.
+
+De cara a las vacaciones de verano 2027 , Google Wallet, Apple Wallet y Samsung Wallet ofrecen un abanico de prestaciones que exceden los pagos sin contacto: desde almacenar pasajes y entradas a espectáculos hasta gestionar llaves digitales de vehículos y alojamientos compatibles.
+
+El transporte público es uno de los ámbitos en los que estas herramientas resultan más prácticas. SUBE Digital permite pagar el boleto desde un celular Android compatible, mientras que el sistema de pagos abiertos incorporó tarjetas Visa y Mastercard y dispositivos con tecnología NFC .
+
+Según un estudio sobre el uso de billeteras digitales en general publicado por Mastercard en julio de 2026, el 70% de los argentinos encuestados las había utilizado durante los seis meses anteriores al relevamiento, por encima del efectivo (52%) y las tarjetas de débito (51%). Entre los países relevados, Argentina quedó segunda en nivel de adopción, detrás de Perú (72%).
+
+Ver nota original: https://www.clarin.com/tecnologia/pasajes-reservas-llaves-hotel-funciones-conocidas-billeteras-digitales-vacaciones_0_dE1X6k6c1I.html</description>
+      <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;Pagar el transporte público, presentar una tarjeta de embarque en el aeropuerto o abrir la puerta de una habitación de hotel. Las billeteras digitales evolucionaron hasta convertirse en herramientas capaces de resolver buena parte de las necesidades de un viajero sin sacar más que el celular del bolsillo.&lt;/p&gt;&lt;p&gt;De cara a las vacaciones de verano 2027 , Google Wallet, Apple Wallet y Samsung Wallet ofrecen un abanico de prestaciones que exceden los pagos sin contacto: desde almacenar pasajes y entradas a espectáculos hasta gestionar llaves digitales de vehículos y alojamientos compatibles.&lt;/p&gt;&lt;p&gt;El transporte público es uno de los ámbitos en los que estas herramientas resultan más prácticas. SUBE Digital permite pagar el boleto desde un celular Android compatible, mientras que el sistema de pagos abiertos incorporó tarjetas Visa y Mastercard y dispositivos con tecnología NFC .&lt;/p&gt;&lt;p&gt;Según un estudio sobre el uso de billeteras digitales en general publicado por Mastercard en julio de 2026, el 70% de los argentinos encuestados las había utilizado durante los seis meses anteriores al relevamiento, por encima del efectivo (52%) y las tarjetas de débito (51%). Entre los países relevados, Argentina quedó segunda en nivel de adopción, detrás de Perú (72%).&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/pasajes-reservas-llaves-hotel-funciones-conocidas-billeteras-digitales-vacaciones_0_dE1X6k6c1I.html&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_d72f884d6e26814a.jpg" type="image/jpeg" length="193702" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_d72f884d6e26814a.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Iván Arce, pionero de la ciberseguridad, sobre la IA: “Recién ahora se avivan de que el software está todo roto”</title>
       <link>https://www.clarin.com/tecnologia/ivan-arce-pionero-ciberseguridad-ia-recien-ahora-avivan-software-roto_0_tzBAElVvbD.html</link>
       <guid isPermaLink="false">clarin-tec-154dae8afb81a516125ee6ace25194b4</guid>
-      <pubDate>Tue, 15 Dec 2026 02:01:13 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 02:20:15 +0000</pubDate>
       <category>Tecnología</category>
-      <description>Las empresas que venden inteligencia artificial generativa prometen hacernos la vida más simple, desde sacarnos de encima tareas repetitivas hasta ayudarnos a resolver problemas complejos. Sin embargo, en los últimos meses, la discusión sobre la IA apareció atravesada por noticias de fallas en PHP , un lenguaje que usan millones de páginas web, caídas de servicios bancarios y temores de que se rompa el cifrado de internet . ¿Qué capacidad tiene hoy la IA para hackear sistemas y cuánto de lo que llega a los medios es marketing de OpenAI y Anthropic ?
+      <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
-“La gente que no conoce la cocina se deja llevar por el hype , por la exageración : parece que apretás un botón, sale el exploit y atacás todo Internet. Se aceleran procesos, sí, pero siguen siendo complejos”, explica a Clarín Iván Arce. Pionero argentino de la ciberseguridad, hace tres años abrió Ekoparty con una advertencia sobre “los riesgos de la iglesia de la IA” . Mucho antes de que Silicon Valley jugara la “carta Skynet”, David Bowie ya había recurrido a la ciencia ficción para hablar de internet. En 1999, cuando en una entrevista con la BBC le plantearon que la red era apenas una herramienta, Bowie la definió como una “forma de vida alienígena” . Para entonces, Arce y sus socios llev</description>
-      <enclosure url="https://pixabay.com/get/g8fadedf66692179f89a25e2b03126b3ad9cbc13b8bdecfa418cb4e275d0f66edfe42d89e71bd57e889d27e761458f1d830d963c6ac760e4ffd1934f25bf0bc3f_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g8fadedf66692179f89a25e2b03126b3ad9cbc13b8bdecfa418cb4e275d0f66edfe42d89e71bd57e889d27e761458f1d830d963c6ac760e4ffd1934f25bf0bc3f_1280.jpg" medium="image" type="image/jpeg" />
+Las empresas que venden inteligencia artificial generativa prometen hacernos la vida más simple, desde sacarnos de encima tareas repetitivas hasta ayudarnos a resolver problemas complejos. Sin embargo, en los últimos meses, la discusión sobre la IA apareció atravesada por noticias de fallas en PHP , un lenguaje que usan millones de páginas web, caídas de servicios bancarios y temores de que se rompa el cifrado de internet . ¿Qué capacidad tiene hoy la IA para hackear sistemas y cuánto de lo que llega a los medios es marketing de OpenAI y Anthropic ?
+
+“La gente que no conoce la cocina se deja llevar por el hype , por la exageración : parece que apretás un botón, sale el exploit y atacás todo Internet. Se aceleran procesos, sí, pero siguen siendo complejos”, explica a Clarín Iván Arce. Pionero argentino de la ciberseguridad, hace tres años abrió Ekoparty con una advertencia sobre “los riesgos de la iglesia de la IA” .
+
+Mucho antes de que Silicon Valley jugara la “carta Skynet”, David Bowie ya había recurrido a la ciencia ficción para hablar de internet. En 1999, cuando en una entrevista con la BBC le plantearon que la red era apenas una herramienta, Bowie la definió como una “forma de vida alienígena” . Para entonces, Arce y sus socios llevaban tres años ganándose la vida con algo que todavía sonaba raro en la Argentina: que una empresa les pagara por intentar entrar y hasta hackear sus sistemas.
+
+Formado en la universidad pública, cursó Ingeniería Electrónica en la Universidad de Buenos Aires y aprendió a programar en Pascal, C y Clipper mientras trabajaba en telefonía y redes de datos. En sus ratos libres se juntaba a hackear con su primo Emiliano Kargieman y otros amigos, entre ellos Gerardo Richarte . “Un día dijimos: ‘¿Por qué no armamos una empresa para hacer esto todos los días?’”, recuerda, momento en el que dejó la carrera en el cuarto año para dedicarse a ese proyecto.
+
+Ver nota original: https://www.clarin.com/tecnologia/ivan-arce-pionero-ciberseguridad-ia-recien-ahora-avivan-software-roto_0_tzBAElVvbD.html</description>
+      <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;Las empresas que venden inteligencia artificial generativa prometen hacernos la vida más simple, desde sacarnos de encima tareas repetitivas hasta ayudarnos a resolver problemas complejos. Sin embargo, en los últimos meses, la discusión sobre la IA apareció atravesada por noticias de fallas en PHP , un lenguaje que usan millones de páginas web, caídas de servicios bancarios y temores de que se rompa el cifrado de internet . ¿Qué capacidad tiene hoy la IA para hackear sistemas y cuánto de lo que llega a los medios es marketing de OpenAI y Anthropic ?&lt;/p&gt;&lt;p&gt;“La gente que no conoce la cocina se deja llevar por el hype , por la exageración : parece que apretás un botón, sale el exploit y atacás todo Internet. Se aceleran procesos, sí, pero siguen siendo complejos”, explica a Clarín Iván Arce. Pionero argentino de la ciberseguridad, hace tres años abrió Ekoparty con una advertencia sobre “los riesgos de la iglesia de la IA” .&lt;/p&gt;&lt;p&gt;Mucho antes de que Silicon Valley jugara la “carta Skynet”, David Bowie ya había recurrido a la ciencia ficción para hablar de internet. En 1999, cuando en una entrevista con la BBC le plantearon que la red era apenas una herramienta, Bowie la definió como una “forma de vida alienígena” . Para entonces, Arce y sus socios llevaban tres años ganándose la vida con algo que todavía sonaba raro en la Argentina: que una empresa les pagara por intentar entrar y hasta hackear sus sistemas.&lt;/p&gt;&lt;p&gt;Formado en la universidad pública, cursó Ingeniería Electrónica en la Universidad de Buenos Aires y aprendió a programar en Pascal, C y Clipper mientras trabajaba en telefonía y redes de datos. En sus ratos libres se juntaba a hackear con su primo Emiliano Kargieman y otros amigos, entre ellos Gerardo Richarte . “Un día dijimos: ‘¿Por qué no armamos una empresa para hacer esto todos los días?’”, recuerda, momento en el que dejó la carrera en el cuarto año para dedicarse a ese proyecto.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/ivan-arce-pionero-ciberseguridad-ia-recien-ahora-avivan-software-roto_0_tzBAElVvbD.html&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_154dae8afb81a516.jpg" type="image/jpeg" length="143523" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_154dae8afb81a516.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>De electricistas a plomeros y técnicos de aire acondicionado: cómo encontrar especialistas para reparaciones del hogar por WhatsApp</title>
       <link>https://www.clarin.com/tecnologia/electricistas-plomeros-tecnicos-aire-acondicionado-encontrar-especialistas-reparaciones-hogar-whatsapp_0_B4266Ztibe.html</link>
       <guid isPermaLink="false">clarin-tec-aebd39d802b02fde196d5bb8a46c205c</guid>
-      <pubDate>Tue, 15 Dec 2026 02:01:18 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 02:20:19 +0000</pubDate>
       <category>Tecnología</category>
-      <description>Volvés a prender el aire acondicionado después de meses y el equipo gotea, hace ruido o apenas enfría. A semanas del verano, la Universidad Tecnológica Nacional (UTN) prepara un servicio en la Ciudad de Buenos Aires para encontrar por WhatsApp a un técnico que pueda revisarlo, repararlo o instalar un equipo nuevo.
+      <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
-La propuesta comienza con los aires acondicionados, aunque existen otras plataformas que permiten encontrar plomeros, electricistas y especialistas en distintas reparaciones del hogar. El servicio de la UTN se llama “De confianza” y, según la universidad, arranca con una prueba dedicada a la instalación, el mantenimiento y la reparación de aires acondicionados. Todo se coordina en el chat, sin descargar otra aplicación ni abrir una cuenta. Antes de confirmar la visita, el vecino puede saber quién va a ir a su casa.</description>
-      <enclosure url="https://pixabay.com/get/gc3d4af6ee72adaa584054c2163cc2a97acf80d7eff09ce69ee8feca80232995fe8db59ef9b822424850d691525cb1e87e8769e0b451e87463444924d09772c07_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gc3d4af6ee72adaa584054c2163cc2a97acf80d7eff09ce69ee8feca80232995fe8db59ef9b822424850d691525cb1e87e8769e0b451e87463444924d09772c07_1280.jpg" medium="image" type="image/jpeg" />
+Volvés a prender el aire acondicionado después de meses y el equipo gotea, hace ruido o apenas enfría. A semanas del verano, la Universidad Tecnológica Nacional (UTN) prepara un servicio en la Ciudad de Buenos Aires para encontrar por WhatsApp a un técnico que pueda revisarlo, repararlo o instalar un equipo nuevo.
+
+La propuesta comienza con los aires acondicionados, aunque existen otras plataformas que permiten encontrar plomeros, electricistas y especialistas en distintas reparaciones del hogar.
+
+El servicio de la UTN se llama “De confianza” y, según la universidad, arranca con una prueba dedicada a la instalación, el mantenimiento y la reparación de aires acondicionados. Todo se coordina en el chat, sin descargar otra aplicación ni abrir una cuenta. Antes de confirmar la visita, el vecino puede saber quién va a ir a su casa.
+
+El proyecto nació en UTN.LABS, el laboratorio de innovación y emprendimientos de la Facultad Regional Buenos Aires, que la UTN presenta como la primera aceleradora de una universidad pública argentina. Lo desarrollaron estudiantes y graduados bajo la dirección de Axel Gualda, con el impulso de la Secretaría de Cultura y Extensión Universitaria, a cargo de Juan Manuel Balestro.
+
+Ver nota original: https://www.clarin.com/tecnologia/electricistas-plomeros-tecnicos-aire-acondicionado-encontrar-especialistas-reparaciones-hogar-whatsapp_0_B4266Ztibe.html</description>
+      <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;Volvés a prender el aire acondicionado después de meses y el equipo gotea, hace ruido o apenas enfría. A semanas del verano, la Universidad Tecnológica Nacional (UTN) prepara un servicio en la Ciudad de Buenos Aires para encontrar por WhatsApp a un técnico que pueda revisarlo, repararlo o instalar un equipo nuevo.&lt;/p&gt;&lt;p&gt;La propuesta comienza con los aires acondicionados, aunque existen otras plataformas que permiten encontrar plomeros, electricistas y especialistas en distintas reparaciones del hogar.&lt;/p&gt;&lt;p&gt;El servicio de la UTN se llama “De confianza” y, según la universidad, arranca con una prueba dedicada a la instalación, el mantenimiento y la reparación de aires acondicionados. Todo se coordina en el chat, sin descargar otra aplicación ni abrir una cuenta. Antes de confirmar la visita, el vecino puede saber quién va a ir a su casa.&lt;/p&gt;&lt;p&gt;El proyecto nació en UTN.LABS, el laboratorio de innovación y emprendimientos de la Facultad Regional Buenos Aires, que la UTN presenta como la primera aceleradora de una universidad pública argentina. Lo desarrollaron estudiantes y graduados bajo la dirección de Axel Gualda, con el impulso de la Secretaría de Cultura y Extensión Universitaria, a cargo de Juan Manuel Balestro.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/electricistas-plomeros-tecnicos-aire-acondicionado-encontrar-especialistas-reparaciones-hogar-whatsapp_0_B4266Ztibe.html&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_aebd39d802b02fde.jpg" type="image/jpeg" length="108731" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_aebd39d802b02fde.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
       <title>Huawei Pura X Max: cómo es el nuevo celular con formato pasaporte que desafía al iPhone Duo en Argentina</title>
       <link>https://www.clarin.com/tecnologia/huawei-pura-x-max-nuevo-celular-formato-pasaporte-desafia-iphone-duo-argentina_0_zIvfqszQQv.html</link>
       <guid isPermaLink="false">clarin-tec-bcd1fb46a79e19a1af7bf447add0acf0</guid>
-      <pubDate>Tue, 15 Dec 2026 02:01:23 +0000</pubDate>
+      <pubDate>Tue, 15 Dec 2026 02:20:24 +0000</pubDate>
       <category>Tecnología</category>
-      <description>La batalla por conquistar el mercado de los celulares plegables entró en una nueva etapa. Los principales fabricantes de smartphones comenzaron a apostar por dispositivos más cortos y anchos que los teléfonos convencionales, capaces de transformarse en pequeñas tablets de bolsillo.
+      <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
-Huawei anunció este jueves en Estambul, Turquía, el lanzamiento internacional de su Pura X Max , un modelo que hasta ahora se comercializaba exclusivamente en China y que apunta a competir directamente contra Apple y Samsung. El desembarco del iPhone Duo , en septiembre, terminó de consolidar una tendencia que comenzó a ganar fuerza entre los fabricantes asiáticos: los celulares plegables con "formato pasaporte".</description>
-      <enclosure url="https://pixabay.com/get/gbaa1df4ccf74d48b7bb6ffddd48e043b9b24a58375f7bcade6d77222410ae06c7379f43c6007092fdfd7cb1a07661bcc18158c34b034200a89ff124cca336521_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gbaa1df4ccf74d48b7bb6ffddd48e043b9b24a58375f7bcade6d77222410ae06c7379f43c6007092fdfd7cb1a07661bcc18158c34b034200a89ff124cca336521_1280.jpg" medium="image" type="image/jpeg" />
+La batalla por conquistar el mercado de los celulares plegables entró en una nueva etapa. Los principales fabricantes de smartphones comenzaron a apostar por dispositivos más cortos y anchos que los teléfonos convencionales, capaces de transformarse en pequeñas tablets de bolsillo.
+
+Huawei anunció este jueves en Estambul, Turquía, el lanzamiento internacional de su Pura X Max , un modelo que hasta ahora se comercializaba exclusivamente en China y que apunta a competir directamente contra Apple y Samsung.
+
+El desembarco del iPhone Duo , en septiembre, terminó de consolidar una tendencia que comenzó a ganar fuerza entre los fabricantes asiáticos: los celulares plegables con "formato pasaporte".
+
+Esta competencia también podría tener un impacto directo en la Argentina , donde se espera que durante 2027 desembarquen nuevos modelos con estas características, de la mano de fabricantes con una fuerte presencia comercial en el país.
+
+Ver nota original: https://www.clarin.com/tecnologia/huawei-pura-x-max-nuevo-celular-formato-pasaporte-desafia-iphone-duo-argentina_0_zIvfqszQQv.html</description>
+      <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;La batalla por conquistar el mercado de los celulares plegables entró en una nueva etapa. Los principales fabricantes de smartphones comenzaron a apostar por dispositivos más cortos y anchos que los teléfonos convencionales, capaces de transformarse en pequeñas tablets de bolsillo.&lt;/p&gt;&lt;p&gt;Huawei anunció este jueves en Estambul, Turquía, el lanzamiento internacional de su Pura X Max , un modelo que hasta ahora se comercializaba exclusivamente en China y que apunta a competir directamente contra Apple y Samsung.&lt;/p&gt;&lt;p&gt;El desembarco del iPhone Duo , en septiembre, terminó de consolidar una tendencia que comenzó a ganar fuerza entre los fabricantes asiáticos: los celulares plegables con "formato pasaporte".&lt;/p&gt;&lt;p&gt;Esta competencia también podría tener un impacto directo en la Argentina , donde se espera que durante 2027 desembarquen nuevos modelos con estas características, de la mano de fabricantes con una fuerte presencia comercial en el país.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/huawei-pura-x-max-nuevo-celular-formato-pasaporte-desafia-iphone-duo-argentina_0_zIvfqszQQv.html&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_bcd1fb46a79e19a1.jpg" type="image/jpeg" length="193702" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_bcd1fb46a79e19a1.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>

@@ -1,58 +1,115 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>INFOBAE</title>
     <link>https://solfm.ar</link>
-    <description>Noticias de INFOBAE (Generales).</description>
+    <description>Noticias de Actualidad de INFOBAE.</description>
     <language>es-AR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 02:00:22 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 02:19:21 +0000</lastBuildDate>
     <item>
-      <title>Antes de investigar los disturbios por el agua en Jalisco, el secretario de la CNDH enfrentó un escándalo por una firma falsa en el Senado</title>
-      <link>https://www.infobae.com/mexico/2026/12/15/antes-de-investigar-los-disturbios-por-el-agua-en-jalisco-el-secretario-de-la-cndh-enfrento-un-escandalo-por-una-firma-falsa-en-el-senado/</link>
-      <guid isPermaLink="false">infobae-8e03733dd67251d6f39326d739ac2522</guid>
-      <pubDate>Tue, 15 Dec 2026 02:00:26 +0000</pubDate>
-      <category>Generales</category>
-      <description>Francisco Javier Emiliano Estrada Correa , secretario ejecutivo de la Comisión Nacional de los Derechos Humanos (CNDH) , encabeza la investigación del organismo en Jalisco por las marchas en defensa del agua .
+      <title>Movilidad en Bogotá del lunes 14 de diciembre: siniestros viales y fallas semafóricas causaron congestión en vias claves y retrasos en TransMilenio</title>
+      <link>https://www.infobae.com/colombia/2026/12/14/movilidad-en-bogota-en-vivo-hoy-14-de-diciembre-la-jornada-inicia-con-tranquilidad-en-las-calles-de-la-ciudad/</link>
+      <guid isPermaLink="false">infobae-b5e9d70953d01349ce9a4d716ec9e334</guid>
+      <pubDate>Tue, 15 Dec 2026 02:19:25 +0000</pubDate>
+      <category>Actualidad</category>
+      <description>El tráfico de Bogotá registró variaciones durante el lunes 14 de diciembre de 2026 por siniestros viales, manifestaciones y otras situaciones que afectaron la movilidad en distintos puntos de la capital.
 
-Se trata del mismo funcionario que, años antes de asumir esa investigación, estuvo en el centro de una polémica por la presentación de una carta con firma apócrifa ante el Senado de la República , utilizada en 2024 para respaldar la reelección de Rosario Piedra Ibarra al frente de la CNDH. El caso expuso el manejo interno de los respaldos documentales que acompañaron el proceso de ratificación de Piedra Ibarra y dejó al funcionario en el centro de los cuestionamientos, pese a que intentó deslindar a la titular del organismo de lo ocurrido con el documento.</description>
-      <enclosure url="https://pixabay.com/get/g0e6fd972f9c9acf452c4b3293662ff654a60a7649ae8be8fb7ee9ac73d009c28baa70e08a2a03a6a52619a1b88cb3edfe6ea0541ffdf894e8562d8eb3e36f0b5_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g0e6fd972f9c9acf452c4b3293662ff654a60a7649ae8be8fb7ee9ac73d009c28baa70e08a2a03a6a52619a1b88cb3edfe6ea0541ffdf894e8562d8eb3e36f0b5_1280.jpg" medium="image" type="image/jpeg" />
+Las dificultades de circulación obligaron a numerosos viajeros a modificar sus trayectos y buscar rutas alternativas para llegar a sus destinos.
+
+Los usuarios pudieron conocer las novedades de cada sector y adaptar sus recorridos según las condiciones que se presentaron durante la jornada.
+
+Fue restablecido el funcionamiento de los semáforos en la intersección de la avenida Ciudad de Cali y la avenida Ferrocarril, en Fontibón.
+
+La vía se encuentra habilitada. Unidades del Grupo Guía y agentes civiles permanecen en el lugar para monitorear las condiciones de tráfico y movilidad en el sector.
+
+Ver nota original: https://www.infobae.com/colombia/2026/12/14/movilidad-en-bogota-en-vivo-hoy-14-de-diciembre-la-jornada-inicia-con-tranquilidad-en-las-calles-de-la-ciudad/</description>
+      <content:encoded>&lt;p&gt;El tráfico de Bogotá registró variaciones durante el lunes 14 de diciembre de 2026 por siniestros viales, manifestaciones y otras situaciones que afectaron la movilidad en distintos puntos de la capital.&lt;/p&gt;&lt;p&gt;Las dificultades de circulación obligaron a numerosos viajeros a modificar sus trayectos y buscar rutas alternativas para llegar a sus destinos.&lt;/p&gt;&lt;p&gt;Los usuarios pudieron conocer las novedades de cada sector y adaptar sus recorridos según las condiciones que se presentaron durante la jornada.&lt;/p&gt;&lt;p&gt;Fue restablecido el funcionamiento de los semáforos en la intersección de la avenida Ciudad de Cali y la avenida Ferrocarril, en Fontibón.&lt;/p&gt;&lt;p&gt;La vía se encuentra habilitada. Unidades del Grupo Guía y agentes civiles permanecen en el lugar para monitorear las condiciones de tráfico y movilidad en el sector.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/colombia/2026/12/14/movilidad-en-bogota-en-vivo-hoy-14-de-diciembre-la-jornada-inicia-con-tranquilidad-en-las-calles-de-la-ciudad/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_b5e9d70953d01349.jpg" type="image/jpeg" length="143523" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_b5e9d70953d01349.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>América vs Pumas Femenil EN VIVO semifinal del Apertura 2026: Ana Mendoza sale por lesión</title>
+      <title>América vs Pumas Femenil EN VIVO semifinal del Apertura 2026: concluye la primera parte sin goles</title>
       <link>https://www.infobae.com/mexico/deportes/2026/12/15/america-vs-pumas-femenil-en-vivo-sigue-la-semifinal-del-apertura-2026/</link>
       <guid isPermaLink="false">infobae-f08388fb7edab536e4814452fb44fde2</guid>
-      <pubDate>Tue, 15 Dec 2026 02:00:31 +0000</pubDate>
-      <category>Generales</category>
+      <pubDate>Tue, 15 Dec 2026 02:19:30 +0000</pubDate>
+      <category>Actualidad</category>
       <description>América y Pumas disputarán el último boleto para la gran final del Apertura 2026 de la Liga MX Femenil . El segundo capítulo del clásico capitalino tendrá como escenario el Estadio Azteca, casa de las Águilas . Será la noche de este lunes 14 de diciembre cuando se conozca a la rival de Rayadas de Monterrey, el juego está programado en punto de las 19:00 horas.
 
-América avanzaría con un empate por su posición en la tabla general, las dirigidas por Ángel Villacampa busca llegar a su cuarta final consecutiva para disputar el bicampeonato . Pumas necesita ganar como visitante para clasificarse por primera vez a una final. Los primeros 45 minutos de la eliminatoria concluyeron, hubo grandes oportunidades para ambos equipos. Tanto América como Pumas han tenido chances de abrir el marcador, los intentos han sido más constantes por parte de las locales, pero las auriazules no se han quedado atrás.</description>
-      <enclosure url="https://pixabay.com/get/g8fadedf66692179f89a25e2b03126b3ad9cbc13b8bdecfa418cb4e275d0f66edfe42d89e71bd57e889d27e761458f1d830d963c6ac760e4ffd1934f25bf0bc3f_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g8fadedf66692179f89a25e2b03126b3ad9cbc13b8bdecfa418cb4e275d0f66edfe42d89e71bd57e889d27e761458f1d830d963c6ac760e4ffd1934f25bf0bc3f_1280.jpg" medium="image" type="image/jpeg" />
+América avanzaría con un empate por su posición en la tabla general, las dirigidas por Ángel Villacampa busca llegar a su cuarta final consecutiva para disputar el bicampeonato . Pumas necesita ganar como visitante para clasificarse por primera vez a una final.
+
+Silbatazo inicial, se juega la segunda parte del partido. El marcador se mantiene sin goles
+
+Global América 2 - 2 Pumas (con este resultado avanza América)
+
+Los primeros 45 minutos de la eliminatoria concluyeron, hubo grandes oportunidades para ambos equipos. Tanto América como Pumas han tenido chances de abrir el marcador, los intentos han sido más constantes por parte de las locales, pero las auriazules no se han quedado atrás.
+
+Ver nota original: https://www.infobae.com/mexico/deportes/2026/12/15/america-vs-pumas-femenil-en-vivo-sigue-la-semifinal-del-apertura-2026/</description>
+      <content:encoded>&lt;p&gt;América y Pumas disputarán el último boleto para la gran final del Apertura 2026 de la Liga MX Femenil . El segundo capítulo del clásico capitalino tendrá como escenario el Estadio Azteca, casa de las Águilas . Será la noche de este lunes 14 de diciembre cuando se conozca a la rival de Rayadas de Monterrey, el juego está programado en punto de las 19:00 horas.&lt;/p&gt;&lt;p&gt;América avanzaría con un empate por su posición en la tabla general, las dirigidas por Ángel Villacampa busca llegar a su cuarta final consecutiva para disputar el bicampeonato . Pumas necesita ganar como visitante para clasificarse por primera vez a una final.&lt;/p&gt;&lt;p&gt;Silbatazo inicial, se juega la segunda parte del partido. El marcador se mantiene sin goles&lt;/p&gt;&lt;p&gt;Global América 2 - 2 Pumas (con este resultado avanza América)&lt;/p&gt;&lt;p&gt;Los primeros 45 minutos de la eliminatoria concluyeron, hubo grandes oportunidades para ambos equipos. Tanto América como Pumas han tenido chances de abrir el marcador, los intentos han sido más constantes por parte de las locales, pero las auriazules no se han quedado atrás.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/mexico/deportes/2026/12/15/america-vs-pumas-femenil-en-vivo-sigue-la-semifinal-del-apertura-2026/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_f08388fb7edab536.jpg" type="image/jpeg" length="108731" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_f08388fb7edab536.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>Causa Securitas: confirmaron el avance de la investigación por supuestas coimas en AySA</title>
-      <link>https://www.infobae.com/judiciales/2026/12/14/causa-securitas-confirmaron-el-avance-de-la-investigacion-por-supuestas-coimas-en-aysa/</link>
-      <guid isPermaLink="false">infobae-4eda4da3ac30fc38e61945e72133de15</guid>
-      <pubDate>Tue, 15 Dec 2026 02:00:37 +0000</pubDate>
-      <category>Generales</category>
-      <description>La Cámara Federal de San Martín mantuvo en pie el tramo “Aysa” de la causa Securitas, en el que se investiga el supuesto cobro de coimas de parte de agentes de la empresa encargada de brindar los servicios públicos de agua potable. Cuatro imputados intentaron sin éxito ser sobreseídos por prescripción.
+      <title>Estos son 18 equipos de Liga 2 que buscarán el tan ansiado ascenso a la máxima categoría del fútbol peruano en 2027</title>
+      <link>https://www.infobae.com/peru/deportes/2026/12/15/estos-son-18-equipos-de-liga-2-que-buscaran-el-tan-ansiado-ascenso-a-la-maxima-categoria-del-futbol-peruano-en-2027/</link>
+      <guid isPermaLink="false">infobae-a93a85d7eaf2facea3eec58f895b831f</guid>
+      <pubDate>Tue, 15 Dec 2026 02:19:35 +0000</pubDate>
+      <category>Actualidad</category>
+      <description>El fútbol peruano ya tiene definidos a los 18 equipos que disputarán la Liga 2 2027 . La confirmación del último participante llegó el lunes 14 de diciembre, cuando Alianza Lima B se coronó campeón de la Liga 3 2026 y obtuvo su boleto a la segunda división.
 
-En un fallo firmado este lunes por la Sala I del tribunal de apelaciones, los jueces Marcelo Darío Fernández, Juan Pablo Salas y Marcos Morán determinaron que la investigación continúa vigente porque una de las personas involucradas mantiene un cargo con funciones públicas dentro de la compañía estatal. A la vez, los magistrados instaron a la jueza federal Sandra Arroyo Salgado a que avance con rapidez para definir la situación procesal de los imputados, ya que transcurrieron más de tres años desde que el fiscal señaló sus presuntas responsabilidades en el hecho, pero aún no fueron convocados a declaración indagatoria.</description>
-      <enclosure url="https://pixabay.com/get/gbaa1df4ccf74d48b7bb6ffddd48e043b9b24a58375f7bcade6d77222410ae06c7379f43c6007092fdfd7cb1a07661bcc18158c34b034200a89ff124cca336521_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/gbaa1df4ccf74d48b7bb6ffddd48e043b9b24a58375f7bcade6d77222410ae06c7379f43c6007092fdfd7cb1a07661bcc18158c34b034200a89ff124cca336521_1280.jpg" medium="image" type="image/jpeg" />
+Con ese resultado, el mapa de clubes para la próxima temporada quedó cerrado y distribuido en 13 regiones del país. Cajamarca encabeza la tabla de representantes con cuatro instituciones , una cifra que ninguna otra región alcanza. La temporada promete una competencia amplia, con clubes de tradición y equipos que buscan dar el salto a la máxima categoría.
+
+La provincia norteña aportará cuatro equipos a la segunda división, una concentración de clubes que no tiene precedentes recientes en el certamen. FC Cajamarca y UTC llegan tras perder la categoría en la Liga 1 2026 , mientras que ADA de Cajabamba desembarca luego de alzarse con el título de la Copa Perú 2026. El cuarto representante es ADA de Jaén , que ya venía compitiendo en esta división tras quedarse a un paso del ascenso a primera en la temporada anterior.
+
+La presencia simultánea de estos cuatro clubes convierte a Cajamarca en un foco de atención para la próxima temporada. El descenso de FC Cajamarca y UTC desde la Liga 1 les otorga un peso específico dentro del grupo: ambos llegan con estructura de primer nivel y con el objetivo explícito de regresar a la élite del fútbol nacional en el menor tiempo posible.
+
+El último clasificado fue también el que más expectativa generó. Alianza Lima B , el equipo de reserva del club victoriano dirigido por Víctor Reyes, selló su clasificación con una remontada de alto voltaje ante Ecosem Pasco. Tras perder 2-0 en el partido de ida, el conjunto blanquiazul dio vuelta la serie con un triunfo por 4-1 en el estadio Alejandro Villanueva y avanzó con un global de 4-3. De esta forma, la institución de La Victoria tendrá a su primer equipo en la Liga 1 y a su filial en la Liga 2, con el propósito de brindar minutos competitivos a sus futbolistas más jóvenes en una categoría exigente.
+
+Ver nota original: https://www.infobae.com/peru/deportes/2026/12/15/estos-son-18-equipos-de-liga-2-que-buscaran-el-tan-ansiado-ascenso-a-la-maxima-categoria-del-futbol-peruano-en-2027/</description>
+      <content:encoded>&lt;p&gt;El fútbol peruano ya tiene definidos a los 18 equipos que disputarán la Liga 2 2027 . La confirmación del último participante llegó el lunes 14 de diciembre, cuando Alianza Lima B se coronó campeón de la Liga 3 2026 y obtuvo su boleto a la segunda división.&lt;/p&gt;&lt;p&gt;Con ese resultado, el mapa de clubes para la próxima temporada quedó cerrado y distribuido en 13 regiones del país. Cajamarca encabeza la tabla de representantes con cuatro instituciones , una cifra que ninguna otra región alcanza. La temporada promete una competencia amplia, con clubes de tradición y equipos que buscan dar el salto a la máxima categoría.&lt;/p&gt;&lt;p&gt;La provincia norteña aportará cuatro equipos a la segunda división, una concentración de clubes que no tiene precedentes recientes en el certamen. FC Cajamarca y UTC llegan tras perder la categoría en la Liga 1 2026 , mientras que ADA de Cajabamba desembarca luego de alzarse con el título de la Copa Perú 2026. El cuarto representante es ADA de Jaén , que ya venía compitiendo en esta división tras quedarse a un paso del ascenso a primera en la temporada anterior.&lt;/p&gt;&lt;p&gt;La presencia simultánea de estos cuatro clubes convierte a Cajamarca en un foco de atención para la próxima temporada. El descenso de FC Cajamarca y UTC desde la Liga 1 les otorga un peso específico dentro del grupo: ambos llegan con estructura de primer nivel y con el objetivo explícito de regresar a la élite del fútbol nacional en el menor tiempo posible.&lt;/p&gt;&lt;p&gt;El último clasificado fue también el que más expectativa generó. Alianza Lima B , el equipo de reserva del club victoriano dirigido por Víctor Reyes, selló su clasificación con una remontada de alto voltaje ante Ecosem Pasco. Tras perder 2-0 en el partido de ida, el conjunto blanquiazul dio vuelta la serie con un triunfo por 4-1 en el estadio Alejandro Villanueva y avanzó con un global de 4-3. De esta forma, la institución de La Victoria tendrá a su primer equipo en la Liga 1 y a su filial en la Liga 2, con el propósito de brindar minutos competitivos a sus futbolistas más jóvenes en una categoría exigente.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/peru/deportes/2026/12/15/estos-son-18-equipos-de-liga-2-que-buscaran-el-tan-ansiado-ascenso-a-la-maxima-categoria-del-futbol-peruano-en-2027/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_a93a85d7eaf2face.jpg" type="image/jpeg" length="143523" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_a93a85d7eaf2face.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>Daniel Ortega permanece internado con pronóstico reservado en un hospital militar de Managua</title>
-      <link>https://www.infobae.com/nicaragua/2026/12/15/daniel-ortega-permanece-internado-con-pronostico-reservado-en-un-hospital-militar-de-managua/</link>
-      <guid isPermaLink="false">infobae-1f2e13b0bd4087aee90900604dd493ab</guid>
-      <pubDate>Tue, 15 Dec 2026 02:00:42 +0000</pubDate>
-      <category>Generales</category>
-      <description>El dictador de Nicaragua, Daniel Ortega , permanece internado en una unidad médica del Hospital Militar Alejandro Dávila Bolaños , en Managua, tras una nueva recaída de salud. Fuentes del partido oficialista y medios nicaragüenses citados por la agencia AFP señalaron que el estado del dirigente sandinista es reservado, aunque no existe información oficial sobre el diagnóstico ni sobre la evolución clínica.
+      <title>Pautips respondió a las críticas por su reacción al ver a su esposo en ‘MasterChef Celebrity Colombia’: “Lo que vieron es lo que hay”</title>
+      <link>https://www.infobae.com/colombia/2026/12/14/pautips-respondio-a-las-criticas-por-su-reaccion-al-ver-a-su-esposo-en-masterchef-celebrity-colombia-casi-se-priva-de-la-emocion/</link>
+      <guid isPermaLink="false">infobae-78d2274dfc25ed1694d7aacc6d92b63b</guid>
+      <pubDate>Tue, 15 Dec 2026 02:19:40 +0000</pubDate>
+      <category>Actualidad</category>
+      <description>La aparición de Ronald Moscoso en la cocina de MasterChef Celebrity Colombia causó una curiosa reacción de su esposa Paula Galindo, conocida en redes sociales como Pautips, lo que después desató todo un debate entre los fanáticos del programa.
 
-Ortega, de 81 años, no participa de un acto público desde el 9 de noviembre. En esa aparición estuvo junto a su esposa y “copresidenta”, Rosario Murillo , y se lo vio con dificultades para caminar y con escasa intervención verbal. La dictadura de Nicaragua no ha difundido partes médicos ni precisiones sobre las enfermedades que afectan al dictador. El hermetismo oficial volvió a alimentar versiones sobre su condición y sobre el funcionamiento de la cúpula de poder en Managua .</description>
-      <enclosure url="https://pixabay.com/get/g2d51f8f2f45d8bc3049d94d6d2687324d61491da5c813f2c995c0fa37bbf75bb48b97dcba3e9c06398ff021d47de6f679bf4a7c1b73071e22d32c8af266d7be4_1280.jpg" type="image/jpeg" length="0" />
-      <media:content url="https://pixabay.com/get/g2d51f8f2f45d8bc3049d94d6d2687324d61491da5c813f2c995c0fa37bbf75bb48b97dcba3e9c06398ff021d47de6f679bf4a7c1b73071e22d32c8af266d7be4_1280.jpg" medium="image" type="image/jpeg" />
+Después de convertirse en tendencia en las diferentes plataformas digitales, la creadora de contenido respondió a los internautas que cuestionaron su expresión al reencontrarse con su esposo durante el episodio emitido el domingo 13 de diciembre de 2026.
+
+La emisión mostró que el reto fue en Puerto Colombia, donde los participantes recibieron la tarea de preparar cuatro porciones idénticas de un plato. Tres serían evaluadas por los chefs y la cuarta quedaría destinada a un comensal invitado.
+
+El anuncio no ocasionó sospechas hasta que los concursantes descubrieron que ese plato sería compartido con un familiar cercano que la producción llevó de sorpresa .
+
+La visita cambió el tono de la competencia y produjo reacciones distintas entre los participantes. Algunos recibieron a sus seres queridos con abrazos y lágrimas, mientras que otros quedaron paralizados por la sorpresa .
+
+Ver nota original: https://www.infobae.com/colombia/2026/12/14/pautips-respondio-a-las-criticas-por-su-reaccion-al-ver-a-su-esposo-en-masterchef-celebrity-colombia-casi-se-priva-de-la-emocion/</description>
+      <content:encoded>&lt;p&gt;La aparición de Ronald Moscoso en la cocina de MasterChef Celebrity Colombia causó una curiosa reacción de su esposa Paula Galindo, conocida en redes sociales como Pautips, lo que después desató todo un debate entre los fanáticos del programa.&lt;/p&gt;&lt;p&gt;Después de convertirse en tendencia en las diferentes plataformas digitales, la creadora de contenido respondió a los internautas que cuestionaron su expresión al reencontrarse con su esposo durante el episodio emitido el domingo 13 de diciembre de 2026.&lt;/p&gt;&lt;p&gt;La emisión mostró que el reto fue en Puerto Colombia, donde los participantes recibieron la tarea de preparar cuatro porciones idénticas de un plato. Tres serían evaluadas por los chefs y la cuarta quedaría destinada a un comensal invitado.&lt;/p&gt;&lt;p&gt;El anuncio no ocasionó sospechas hasta que los concursantes descubrieron que ese plato sería compartido con un familiar cercano que la producción llevó de sorpresa .&lt;/p&gt;&lt;p&gt;La visita cambió el tono de la competencia y produjo reacciones distintas entre los participantes. Algunos recibieron a sus seres queridos con abrazos y lágrimas, mientras que otros quedaron paralizados por la sorpresa .&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/colombia/2026/12/14/pautips-respondio-a-las-criticas-por-su-reaccion-al-ver-a-su-esposo-en-masterchef-celebrity-colombia-casi-se-priva-de-la-emocion/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_78d2274dfc25ed16.jpg" type="image/jpeg" length="143523" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_78d2274dfc25ed16.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Guatemala concede el Premio Nacional de Literatura Miguel Ángel Asturias 2026 al sacerdote jesuita Ricardo Falla</title>
+      <link>https://www.infobae.com/guatemala/2026/12/15/guatemala-concede-el-premio-nacional-de-literatura-miguel-angel-asturias-2026-al-sacerdote-jesuita-ricardo-falla/</link>
+      <guid isPermaLink="false">infobae-caa31577d619f044a953a431c9421731</guid>
+      <pubDate>Tue, 15 Dec 2026 02:19:45 +0000</pubDate>
+      <category>Actualidad</category>
+      <description>Ricardo Falla, sacerdote jesuita, antropólogo y escritor guatemalteco, recibió el Premio Nacional de Literatura “Miguel Ángel Asturias” 2026 , la máxima distinción que concede el Estado de Guatemala por el conjunto de una obra literaria.
+
+El Ministerio de Cultura y Deportes (MCD) oficializó el reconocimiento a través del Acuerdo Ministerial 1105-2026, publicado este 14 de diciembre en el diario oficial.
+
+El galardón reconoce la trayectoria de Ricardo Salvador Falla Sánchez, conocido en el ámbito literario como Ricardo Falla , cuya producción reúne testimonio, investigación histórica y reflexión sobre la memoria de Guatemala .
+
+El jurado, integrado por miembros del Consejo Asesor para las Letras del MCD, resolvió por consenso otorgarle el premio.
+
+En su valoración, señaló que la obra del autor articula narrativa testimonial, documentos, historia y reflexión filosófica, con una atención sostenida sobre las comunidades afectadas por la violencia y los procesos sociales del país.
+
+Ver nota original: https://www.infobae.com/guatemala/2026/12/15/guatemala-concede-el-premio-nacional-de-literatura-miguel-angel-asturias-2026-al-sacerdote-jesuita-ricardo-falla/</description>
+      <content:encoded>&lt;p&gt;Ricardo Falla, sacerdote jesuita, antropólogo y escritor guatemalteco, recibió el Premio Nacional de Literatura “Miguel Ángel Asturias” 2026 , la máxima distinción que concede el Estado de Guatemala por el conjunto de una obra literaria.&lt;/p&gt;&lt;p&gt;El Ministerio de Cultura y Deportes (MCD) oficializó el reconocimiento a través del Acuerdo Ministerial 1105-2026, publicado este 14 de diciembre en el diario oficial.&lt;/p&gt;&lt;p&gt;El galardón reconoce la trayectoria de Ricardo Salvador Falla Sánchez, conocido en el ámbito literario como Ricardo Falla , cuya producción reúne testimonio, investigación histórica y reflexión sobre la memoria de Guatemala .&lt;/p&gt;&lt;p&gt;El jurado, integrado por miembros del Consejo Asesor para las Letras del MCD, resolvió por consenso otorgarle el premio.&lt;/p&gt;&lt;p&gt;En su valoración, señaló que la obra del autor articula narrativa testimonial, documentos, historia y reflexión filosófica, con una atención sostenida sobre las comunidades afectadas por la violencia y los procesos sociales del país.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/guatemala/2026/12/15/guatemala-concede-el-premio-nacional-de-literatura-miguel-angel-asturias-2026-al-sacerdote-jesuita-ricardo-falla/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_caa31577d619f044.jpg" type="image/jpeg" length="94644" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/infobae_caa31577d619f044.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>
