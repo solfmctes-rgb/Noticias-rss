@@ -90,7 +90,7 @@ def extraer_cuerpo_ampliado(url_nota: str, resumen_feed: str) -> list[str]:
                 ):
                     parrafos.append(txt)
             if len(parrafos) >= 2:
-                return parrafos[:4]
+                return parrafos[:8]
     except Exception as e:
         print(f"[Aviso leyendo nota {url_nota}] {e}")
 
@@ -184,25 +184,29 @@ def obtener_imagen_estable(query: str, huella: str) -> tuple[str, int]:
 def reescribir_con_gemini(
     titulo_orig: str, parrafos_nota: list[str], enlace: str
 ) -> tuple[str, str]:
-    texto_base = " ".join(parrafos_nota)[:2400] if parrafos_nota else titulo_orig
+    texto_base = " ".join(parrafos_nota)[:4500] if parrafos_nota else titulo_orig
     pie_enlace = f"Ver nota original: {enlace}"
 
     prompt = f"""
 Sos un periodista redactor de una radio en Corrientes, Argentina (Sol FM 104.9).
-Redactá una noticia policial o judicial clara, objetiva y en español rioplatense a partir de esta información de {MEDIO}, SIN copiar frases literales del texto original.
+Elaborá una crónica policial o judicial ampliada (entre 220 y 300 palabras) en español rioplatense a partir de esta información de {MEDIO}, redactando todo con tus propias palabras y SIN copiar frases literales del texto original.
 
 Reglas estrictas:
-1. No inventes nombres, imputaciones, lugares ni datos que no estén en el texto base.
-2. Estructurá el cuerpo en 2 párrafos distintos y complementarios:
-   - Párrafo 1: síntesis clara del hecho principal.
-   - Párrafo 2: ampliación descriptiva con contexto, detalles de la investigación o intervención judicial.
-3. No agregues líneas de "Fuente:" ni enlaces dentro del texto.
+1. Usá únicamente los hechos, nombres, imputaciones, lugares y cifras presentes en el texto base; nunca inventes datos.
+2. Estructurá el texto en 3 o 4 párrafos claros y bien conectados:
+   - Párrafo 1: lead informativo con qué pasó, quiénes intervienen, dónde y cuándo.
+   - Párrafo 2: desarrollo de los hechos y detalles principales del caso.
+   - Párrafo 3: contexto, antecedentes, repercusiones o intervención policial y judicial.
+   - Párrafo 4 (opcional si hay datos suficientes): cierre con próximos pasos o estado actual de la causa.
+3. No agregues líneas de "Fuente:" ni enlaces dentro del cuerpo.
 4. Devolvé exactamente este formato:
 TITULO: <titular policial informativo y claro para SEO, máximo 85 caracteres>
 CUERPO:
 <Párrafo 1>
 
 <Párrafo 2>
+
+<Párrafo 3>
 
 Datos base:
 Título original: {titulo_orig}
@@ -214,10 +218,10 @@ Texto base: {texto_base}
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.45, "maxOutputTokens": 600},
+                "generationConfig": {"temperature": 0.45, "maxOutputTokens": 1000},
             }
             try:
-                resp = requests.post(url, json=payload, timeout=20)
+                resp = requests.post(url, json=payload, timeout=22)
                 if resp.status_code == 200:
                     data = resp.json()
                     texto = (
@@ -246,12 +250,12 @@ Texto base: {texto_base}
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
-    if len(parrafos_nota) >= 2:
-        bloque_1 = limpiar_texto(parrafos_nota[0])
-        bloque_2 = limpiar_texto(" ".join(parrafos_nota[1:3])[:700])
-        return limpiar_texto(titulo_orig), f"{bloque_1}\n\n{bloque_2}\n\n{pie_enlace}"
-    elif len(parrafos_nota) == 1:
-        return limpiar_texto(titulo_orig), f"{limpiar_texto(parrafos_nota[0])}\n\n{pie_enlace}"
+    if len(parrafos_nota) >= 3:
+        bloques = [limpiar_texto(p) for p in parrafos_nota[:4] if limpiar_texto(p)]
+        return limpiar_texto(titulo_orig), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
+    elif len(parrafos_nota) >= 1:
+        bloques = [limpiar_texto(p) for p in parrafos_nota if limpiar_texto(p)]
+        return limpiar_texto(titulo_orig), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
     return limpiar_texto(titulo_orig), f"{limpiar_texto(titulo_orig)}\n\n{pie_enlace}"
 
 
