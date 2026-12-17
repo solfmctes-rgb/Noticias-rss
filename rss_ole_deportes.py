@@ -69,7 +69,10 @@ MODELOS_GEMINI_CANDIDATOS = [
     "gemini-2.5-flash",
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
+    "gemini-flash-latest",
 ]
+
+EXCLUIR_PALABRAS_MODELO = ("tts", "image", "audio", "embedding", "imagen", "veo")
 
 _MODELOS_GEMINI_RESUELTOS = None
 
@@ -251,6 +254,11 @@ def obtener_imagen_estable(consulta: str, prefijo: str, huella: str) -> tuple[st
     return IMAGENES_RESPALDO[0], 100000
 
 
+def _es_modelo_texto_valido(nombre: str) -> bool:
+    baja = nombre.lower()
+    return not any(p in baja for p in EXCLUIR_PALABRAS_MODELO)
+
+
 def obtener_modelos_gemini_disponibles() -> list[str]:
     global _MODELOS_GEMINI_RESUELTOS
     if _MODELOS_GEMINI_RESUELTOS is not None:
@@ -267,7 +275,7 @@ def obtener_modelos_gemini_disponibles() -> list[str]:
             for m in resp.json().get("models", []):
                 nombre = m.get("name", "").replace("models/", "")
                 metodos = m.get("supportedGenerationMethods", [])
-                if nombre and "generateContent" in metodos:
+                if nombre and "generateContent" in metodos and _es_modelo_texto_valido(nombre):
                     modelos_api.append(nombre)
 
             for preferido in MODELOS_GEMINI_CANDIDATOS:
@@ -277,7 +285,7 @@ def obtener_modelos_gemini_disponibles() -> list[str]:
             for nombre in modelos_api:
                 if "flash" in nombre and nombre not in disponibles:
                     disponibles.append(nombre)
-                if len(disponibles) >= 4:
+                if len(disponibles) >= 3:
                     break
         else:
             print(f"[Aviso listando modelos Gemini] HTTP {resp.status_code}")
@@ -285,7 +293,7 @@ def obtener_modelos_gemini_disponibles() -> list[str]:
         print(f"[Aviso consultando modelos Gemini] {e}")
 
     if not disponibles:
-        disponibles = list(MODELOS_GEMINI_CANDIDATOS)
+        disponibles = [m for m in MODELOS_GEMINI_CANDIDATOS if _es_modelo_texto_valido(m)]
 
     _MODELOS_GEMINI_RESUELTOS = disponibles
     return _MODELOS_GEMINI_RESUELTOS
@@ -337,7 +345,7 @@ CUERPO:
                 "generationConfig": {"temperature": 0.5, "maxOutputTokens": 600},
             }
             try:
-                resp = requests.post(url, json=payload, timeout=25)
+                resp = requests.post(url, json=payload, timeout=45)
                 if resp.status_code == 200:
                     datos = resp.json()
                     texto = (
@@ -364,7 +372,7 @@ CUERPO:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
                 print(f"[Error Gemini {modelo}] {e}")
-            time.sleep(1.2)
+            time.sleep(1.5)
 
     primer_bloque = limpiar_texto(parrafos_nota[0]) if parrafos_nota else ""
     if primer_bloque:
