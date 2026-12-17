@@ -65,11 +65,13 @@ HEADERS_WEB = {
     "Accept-Language": "es-AR,es;q=0.9",
 }
 
-MODELOS_GEMINI = [
+MODELOS_GEMINI_CANDIDATOS = [
     "gemini-2.5-flash",
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
 ]
+
+_MODELOS_GEMINI_RESUELTOS = None
 
 CONSULTAS_FUTBOL = [
     "football stadium night match",
@@ -121,6 +123,23 @@ def extraer_parrafos_html(html_crudo: str) -> list[str]:
     return parrafos
 
 
+def resolver_url_final(url_nota: str) -> str:
+    if "news.google.com" not in url_nota:
+        return url_nota
+    try:
+        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=15, allow_redirects=True)
+        if resp.url and "news.google.com" not in resp.url:
+            return resp.url
+        sopa = BeautifulSoup(resp.text, "html.parser")
+        for a in sopa.find_all("a", href=True):
+            href = a["href"]
+            if href.startswith("http") and "google.com" not in href:
+                return href
+    except Exception:
+        pass
+    return url_nota
+
+
 def obtener_cuerpo_completo(entrada, url_nota: str, resumen_feed: str) -> list[str]:
     if hasattr(entrada, "content") and entrada.content:
         html_feed = entrada.content[0].get("value", "")
@@ -128,14 +147,15 @@ def obtener_cuerpo_completo(entrada, url_nota: str, resumen_feed: str) -> list[s
         if len(parrafos_feed) >= 2:
             return parrafos_feed[:10]
 
+    url_objetivo = resolver_url_final(url_nota)
     try:
-        resp = requests.get(url_nota, headers=HEADERS_WEB, timeout=18)
+        resp = requests.get(url_objetivo, headers=HEADERS_WEB, timeout=18)
         if resp.status_code == 200:
             parrafos_web = extraer_parrafos_html(resp.text)
             if len(parrafos_web) >= 2:
                 return parrafos_web[:10]
     except Exception as e:
-        print(f"[Aviso leyendo nota {url_nota}] {e}")
+        print(f"[Aviso leyendo nota {url_objetivo}] {e}")
 
     resumen_limpio = re.sub(r"\.\.\.$", "", resumen_feed).strip()
     return [resumen_limpio] if resumen_limpio else []
@@ -231,6 +251,46 @@ def obtener_imagen_estable(consulta: str, prefijo: str, huella: str) -> tuple[st
     return IMAGENES_RESPALDO[0], 100000
 
 
+def obtener_modelos_gemini_disponibles() -> list[str]:
+    global _MODELOS_GEMINI_RESUELTOS
+    if _MODELOS_GEMINI_RESUELTOS is not None:
+        return _MODELOS_GEMINI_RESUELTOS
+
+    disponibles = []
+    try:
+        resp = requests.get(
+            f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}",
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            modelos_api = []
+            for m in resp.json().get("models", []):
+                nombre = m.get("name", "").replace("models/", "")
+                metodos = m.get("supportedGenerationMethods", [])
+                if nombre and "generateContent" in metodos:
+                    modelos_api.append(nombre)
+
+            for preferido in MODELOS_GEMINI_CANDIDATOS:
+                if preferido in modelos_api and preferido not in disponibles:
+                    disponibles.append(preferido)
+
+            for nombre in modelos_api:
+                if "flash" in nombre and nombre not in disponibles:
+                    disponibles.append(nombre)
+                if len(disponibles) >= 4:
+                    break
+        else:
+            print(f"[Aviso listando modelos Gemini] HTTP {resp.status_code}")
+    except Exception as e:
+        print(f"[Aviso consultando modelos Gemini] {e}")
+
+    if not disponibles:
+        disponibles = list(MODELOS_GEMINI_CANDIDATOS)
+
+    _MODELOS_GEMINI_RESUELTOS = disponibles
+    return _MODELOS_GEMINI_RESUELTOS
+
+
 def reescribir_con_gemini(
     titulo_original: str, parrafos_nota: list[str], medio: str, enlace: str
 ) -> tuple[str, str]:
@@ -258,10 +318,22 @@ CUERPO:
 """.strip()
 
     if GEMINI_API_KEY:
-        for modelo in MODELOS_GEMINI:
+        for modelo in obtener_modelos_gemini_disponibles():
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
-                "contents": [{"parts": [{"text": f"{prompt}\n\nDatos base:\nTítulo original: {titulo_original}\nTexto base:\n{texto_base}"}]}],
+                "contents": [
+                    {
+                        "parts": [
+                            {
+                                "text": (
+                                    f"{prompt}\n\nDatos base:\n"
+                                    f"Título original: {titulo_original}\n"
+                                    f"Texto base:\n{texto_base}"
+                                )
+                            }
+                        ]
+                    }
+                ],
                 "generationConfig": {"temperature": 0.5, "maxOutputTokens": 600},
             }
             try:
@@ -294,7 +366,6 @@ CUERPO:
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
-    # Fallback seguro: si Gemini no responde, solo usa un extracto breve + fuente
     primer_bloque = limpiar_texto(parrafos_nota[0]) if parrafos_nota else ""
     if primer_bloque:
         return limpiar_texto(titulo_original), f"{primer_bloque}\n\n{pie_enlace}"
