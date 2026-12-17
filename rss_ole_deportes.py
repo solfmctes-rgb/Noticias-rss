@@ -11,9 +11,9 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-# ==========================================
+# =====================================
 # CONFIGURACIÓN DE DEPORTES: UN XML POR MEDIO
-# ==========================================
+# =====================================
 FUENTES_DEPORTES = [
     {
         "nombre": "OLE",
@@ -60,11 +60,11 @@ MODELOS_GEMINI = [
     "gemini-1.5-flash",
 ]
 
-QUERIES_FUTBOL = [
-    "soccer stadium night match",
-    "football ball green pitch",
-    "soccer players stadium grass",
-    "football goal net stadium",
+CONSULTAS_FUTBOL = [
+    "football stadium night match",
+    "soccer ball green pitch",
+    "football players stadium grass",
+    "stadium with soccer goal",
 ]
 
 IMAGENES_RESPALDO = [
@@ -75,16 +75,16 @@ IMAGENES_RESPALDO = [
 ]
 
 FRASES_BASURA = [
-    "suscribite",
+    "suscribirse",
     "todos los derechos",
     "política de privacidad",
     "cookies",
-    "iniciá sesión",
+    "inicia sesión",
     "seguí leyendo",
-    "mirá también",
+    "mira también",
     "te puede interesar",
-    "descargá la app",
-    "registrate",
+    "descarga la app",
+    "registrar",
     "más noticias",
 ]
 
@@ -100,9 +100,9 @@ def limpiar_texto(texto: str) -> str:
 def extraer_parrafos_html(html_crudo: str) -> list[str]:
     if not html_crudo:
         return []
-    soup = BeautifulSoup(html_crudo, "html.parser")
+    sopa = BeautifulSoup(html_crudo, "html.parser")
     parrafos = []
-    for p in soup.find_all("p"):
+    for p in sopa.find_all("p"):
         txt = limpiar_texto(p.get_text(" "))
         if len(txt) >= 55 and not any(b in txt.lower() for b in FRASES_BASURA):
             if txt not in parrafos:
@@ -110,9 +110,9 @@ def extraer_parrafos_html(html_crudo: str) -> list[str]:
     return parrafos
 
 
-def obtener_cuerpo_completo(entry, url_nota: str, resumen_feed: str) -> list[str]:
-    if hasattr(entry, "content") and entry.content:
-        html_feed = entry.content[0].get("value", "")
+def obtener_cuerpo_completo(entrada, url_nota: str, resumen_feed: str) -> list[str]:
+    if hasattr(entrada, "content") and entrada.content:
+        html_feed = entrada.content[0].get("value", "")
         parrafos_feed = extraer_parrafos_html(html_feed)
         if len(parrafos_feed) >= 2:
             return parrafos_feed[:10]
@@ -134,20 +134,20 @@ def detectar_query_deporte(titulo: str, resumen: str) -> str:
     contenido = f"{titulo} {resumen}".lower()
     if any(p in contenido for p in ["tenis", "atp", "wta", "roland garros", "wimbledon", "us open", "australian open"]):
         return "tennis court racket ball"
-    if any(p in contenido for p in ["básquet", "nba", "basquet", "liga nacional"]):
-        return "basketball court hoop"
+    if any(p in contenido for p in ["básquet", "nba", "basket", "liga nacional"]):
+        return "basketball court"
     if any(p in contenido for p in ["fórmula 1", "f1", "colapinto", "tc", "turismo carretera", "automovilismo", "motogp"]):
-        return "formula 1 race car track"
+        return "Formula 1 race track"
     if any(p in contenido for p in ["rugby", "pumas", "los pumas"]):
         return "rugby stadium ball"
     if any(p in contenido for p in ["boxeo", "pelea", "ufc"]):
-        return "boxing ring gloves"
+        return "boxing gloves"
     if any(p in contenido for p in ["hockey", "leonas", "leones"]):
         return "field hockey match"
-    return random.choice(QUERIES_FUTBOL)
+    return random.choice(CONSULTAS_FUTBOL)
 
 
-def buscar_candidatas_imagen(query: str) -> list[str]:
+def buscar_candidatas_imagen(consulta: str) -> list[str]:
     candidatas = []
 
     if UNSPLASH_ACCESS_KEY:
@@ -156,7 +156,7 @@ def buscar_candidatas_imagen(query: str) -> list[str]:
                 "https://api.unsplash.com/search/photos",
                 headers={"Authorization": f"Client-ID {UNSPLASH_ACCESS_KEY}"},
                 params={
-                    "query": query,
+                    "query": consulta,
                     "orientation": "landscape",
                     "per_page": 10,
                 },
@@ -176,7 +176,7 @@ def buscar_candidatas_imagen(query: str) -> list[str]:
                 "https://pixabay.com/api/",
                 params={
                     "key": PIXABAY_API_KEY,
-                    "q": query,
+                    "q": consulta,
                     "image_type": "photo",
                     "orientation": "horizontal",
                     "safesearch": "true",
@@ -197,7 +197,7 @@ def buscar_candidatas_imagen(query: str) -> list[str]:
     return candidatas
 
 
-def obtener_imagen_estable(query: str, prefijo: str, huella: str) -> tuple[str, int]:
+def obtener_imagen_estable(consulta: str, prefijo: str, huella: str) -> tuple[str, int]:
     os.makedirs(CARPETA_IMAGENES, exist_ok=True)
     nombre_archivo = f"{prefijo}_{huella[:16]}.jpg"
     ruta_local = os.path.join(CARPETA_IMAGENES, nombre_archivo)
@@ -206,11 +206,11 @@ def obtener_imagen_estable(query: str, prefijo: str, huella: str) -> tuple[str, 
     if os.path.exists(ruta_local) and os.path.getsize(ruta_local) > 5000:
         return url_publica, os.path.getsize(ruta_local)
 
-    for url_origen in buscar_candidatas_imagen(query):
+    for url_origen in buscar_candidatas_imagen(consulta):
         try:
             resp = requests.get(url_origen, headers=HEADERS_WEB, timeout=15)
-            content_type = resp.headers.get("Content-Type", "").lower()
-            if resp.status_code == 200 and "image" in content_type and len(resp.content) > 5000:
+            tipo_contenido = resp.headers.get("Content-Type", "").lower()
+            if resp.status_code == 200 and "image" in tipo_contenido and len(resp.content) > 5000:
                 with open(ruta_local, "wb") as f:
                     f.write(resp.content)
                 return url_publica, len(resp.content)
@@ -221,14 +221,14 @@ def obtener_imagen_estable(query: str, prefijo: str, huella: str) -> tuple[str, 
 
 
 def reescribir_con_gemini(
-    titulo_orig: str, parrafos_nota: list[str], medio: str, enlace: str
+    titulo_original: str, parrafos_nota: list[str], medio: str, enlace: str
 ) -> tuple[str, str]:
-    texto_base = "\n".join(parrafos_nota)[:5500] if parrafos_nota else titulo_orig
+    texto_base = "\n".join(parrafos_nota)[:5500] if parrafos_nota else titulo_original
     pie_enlace = f"Ver nota original: {enlace}"
 
     prompt = f"""
 Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
-Redactá una crónica deportiva completa y detallada (entre 250 y 350 palabras) en español rioplatense a partir de esta información de {medio}, usando tus propias palabras y SIN copiar frases literales.
+Redactá una crónica deportiva completa y detallada (entre 250 y 350 palabras) en español rioplatense a partir de esta información.
 
 Reglas estrictas:
 1. Usá únicamente los hechos, resultados, nombres, equipos, horarios y cifras presentes en el texto base; nunca inventes datos.
@@ -250,7 +250,7 @@ CUERPO:
 <Párrafo 4>
 
 Datos base:
-Título original: {titulo_orig}
+Título original: {titulo_original}
 Texto base:
 {texto_base}
 """.strip()
@@ -265,9 +265,9 @@ Texto base:
             try:
                 resp = requests.post(url, json=payload, timeout=25)
                 if resp.status_code == 200:
-                    data = resp.json()
+                    datos = resp.json()
                     texto = (
-                        data.get("candidates", [{}])[0]
+                        datos.get("candidates", [{}])[0]
                         .get("content", {})
                         .get("parts", [{}])[0]
                         .get("text", "")
@@ -294,8 +294,8 @@ Texto base:
 
     bloques = [limpiar_texto(p) for p in parrafos_nota[:5] if limpiar_texto(p)]
     if bloques:
-        return limpiar_texto(titulo_orig), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
-    return limpiar_texto(titulo_orig), f"{limpiar_texto(titulo_orig)}\n\n{pie_enlace}"
+        return limpiar_texto(titulo_original), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
+    return limpiar_texto(titulo_original), f"{limpiar_texto(titulo_original)}\n\n{pie_enlace}"
 
 
 def generar_xml_de_medio(fuente: dict):
@@ -308,9 +308,15 @@ def generar_xml_de_medio(fuente: dict):
     print(f"Leyendo feed deportivo de {medio}: {url_feed}")
     try:
         resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
+        resp.raise_for_status()
         feed = feedparser.parse(resp.content)
+        print(f"Entradas encontradas en {medio}: {len(feed.entries)} (HTTP {resp.status_code})")
     except Exception as e:
         print(f"[Error leyendo {medio}] {e}")
+        return
+
+    if not feed.entries:
+        print(f"[Aviso] {medio} devolvió 0 entradas. No se sobrescribe {archivo_salida}.")
         return
 
     rss = ET.Element(
@@ -331,24 +337,24 @@ def generar_xml_de_medio(fuente: dict):
     enlaces_vistos = set()
     procesadas = 0
 
-    for entry in feed.entries:
+    for entrada in feed.entries:
         if procesadas >= cupo:
             break
 
-        titulo_orig = limpiar_texto(getattr(entry, "title", ""))
-        enlace = getattr(entry, "link", "").strip()
+        titulo_original = limpiar_texto(getattr(entrada, "title", ""))
+        enlace = getattr(entrada, "link", "").strip()
         resumen_orig = limpiar_texto(
-            getattr(entry, "summary", "") or getattr(entry, "description", "")
+            getattr(entrada, "summary", "") or getattr(entrada, "description", "")
         )
 
-        if not titulo_orig or not enlace or enlace in enlaces_vistos:
+        if not titulo_original or not enlace or enlace in enlaces_vistos:
             continue
 
         enlaces_vistos.add(enlace)
-        parrafos_nota = obtener_cuerpo_completo(entry, enlace, resumen_orig)
-        print(f"  -> Párrafos extraídos de origen ({medio}): {len(parrafos_nota)}")
-        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_orig, parrafos_nota, medio, enlace)
-        query_img = detectar_query_deporte(titulo_orig, " ".join(parrafos_nota))
+        parrafos_nota = obtener_cuerpo_completo(entrada, enlace, resumen_orig)
+        print(f" -> Párrafos extraídos de origen ({medio}): {len(parrafos_nota)}")
+        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_original, parrafos_nota, medio, enlace)
+        query_img = detectar_query_deporte(titulo_original, " ".join(parrafos_nota))
         huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
         url_imagen, tamano_bytes = obtener_imagen_estable(query_img, prefijo, huella)
 
@@ -379,6 +385,10 @@ def generar_xml_de_medio(fuente: dict):
         procesadas += 1
         print(f"[{procesadas}/{cupo}] ({medio}) OK -> {titulo_final}")
         time.sleep(1.0)
+
+    if procesadas == 0:
+        print(f"[Aviso] No se procesaron noticias para {medio}. No se sobrescribe {archivo_salida}.")
+        return
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
