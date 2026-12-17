@@ -27,7 +27,7 @@ jobs:
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
           fi
-          pip install feedparser requests beautifulsoup4 googlenewsdecoder
+          pip install feedparser requests beautifulsoup4
 
       - name: Run RSS scripts
         env:
@@ -42,6 +42,7 @@ jobs:
           python rss_actualidad_tec.py
           python rss_policiales.py
           python rss_politica.py
+          python unificar_rss.py
 
       - name: Publish XMLs to GitHub Pages
         run: |
