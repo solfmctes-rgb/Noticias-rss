@@ -5,6 +5,10 @@ on:
     - cron: "0 */3 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: actualizar-rss-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -51,6 +55,7 @@ jobs:
           git add -A
           if ! git diff --staged --quiet; then
             git commit -m "Actualizar feeds RSS automáticamente"
+            git pull --rebase origin main
             git push
           else
             echo "Sin cambios en los archivos RSS."
