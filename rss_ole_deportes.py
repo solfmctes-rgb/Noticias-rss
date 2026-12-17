@@ -17,21 +17,32 @@ from bs4 import BeautifulSoup
 FUENTES_DEPORTES = [
     {
         "nombre": "OLE",
-        "url": "https://www.ole.com.ar/rss/ultimas-noticias/",
+        "urls": [
+            "https://www.ole.com.ar/rss/ultimas-noticias/",
+            "https://news.google.com/rss/search?q=site:ole.com.ar&hl=es-419&gl=AR&ceid=AR:es-419",
+        ],
         "archivo": "rss_ole.xml",
         "prefijo_guid": "ole",
         "cantidad": 5,
     },
     {
         "nombre": "TYC SPORTS",
-        "url": "https://www.tycsports.com/rss/futbol.xml",
+        "urls": [
+            "https://www.tycsports.com/rss/futbol.xml",
+            "https://www.tycsports.com/rss/ultimas-noticias.xml",
+            "https://news.google.com/rss/search?q=site:tycsports.com+futbol&hl=es-419&gl=AR&ceid=AR:es-419",
+        ],
         "archivo": "rss_tyc.xml",
         "prefijo_guid": "tyc",
         "cantidad": 5,
     },
     {
         "nombre": "ESPN",
-        "url": "https://www.espn.com.ar/espn/rss/futbol/news",
+        "urls": [
+            "https://www.espn.com.ar/espn/rss/futbol/news",
+            "https://www.espn.com.ar/espn/rss/news",
+            "https://news.google.com/rss/search?q=site:espn.com.ar+futbol&hl=es-419&gl=AR&ceid=AR:es-419",
+        ],
         "archivo": "rss_espn.xml",
         "prefijo_guid": "espn",
         "cantidad": 5,
@@ -55,9 +66,9 @@ HEADERS_WEB = {
 }
 
 MODELOS_GEMINI = [
+    "gemini-2.5-flash",
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
-    "gemini-1.5-flash",
 ]
 
 CONSULTAS_FUTBOL = [
@@ -224,43 +235,34 @@ def reescribir_con_gemini(
     titulo_original: str, parrafos_nota: list[str], medio: str, enlace: str
 ) -> tuple[str, str]:
     texto_base = "\n".join(parrafos_nota)[:5500] if parrafos_nota else titulo_original
-    pie_enlace = f"Ver nota original: {enlace}"
+    pie_enlace = f"Fuente: {medio} - Ver nota original: {enlace}"
 
     prompt = f"""
 Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
-Redactá una crónica deportiva completa y detallada (entre 250 y 350 palabras) en español rioplatense a partir de esta información.
+Redactá un resumen informativo claro y redactado con tus propias palabras (entre 150 y 180 palabras) en español rioplatense a partir de esta información.
 
 Reglas estrictas:
 1. Usá únicamente los hechos, resultados, nombres, equipos, horarios y cifras presentes en el texto base; nunca inventes datos.
-2. Estructurá el texto en 3 o 4 párrafos largos y bien desarrollados:
-   - Párrafo 1: lead informativo con la novedad deportiva principal, protagonistas y competencia.
-   - Párrafo 2: desarrollo detallado de lo ocurrido, declaraciones o jugadas/datos clave.
-   - Párrafo 3: contexto de torneo, tabla, antecedentes o situación del plantel/equipo.
-   - Párrafo 4: cierre con lo que viene, próximos compromisos o repercusiones.
-3. No agregues líneas de "Fuente:" ni enlaces dentro del cuerpo.
-4. Devolvé exactamente este formato:
+2. No copies frases ni oraciones literales del texto original; sintetizá lo esencial con redacción propia.
+3. Estructurá el resumen en 2 o 3 párrafos breves y directos:
+   - Párrafo 1: dato principal, protagonistas y competencia.
+   - Párrafo 2: contexto o detalles clave de lo ocurrido.
+   - Párrafo 3 (opcional): cierre breve con lo que viene o repercusiones.
+4. No agregues líneas de "Fuente:" ni enlaces dentro del cuerpo.
+5. Devolvé exactamente este formato:
 TITULO: <titular deportivo claro y atractivo para SEO, máximo 85 caracteres>
 CUERPO:
 <Párrafo 1>
 
 <Párrafo 2>
-
-<Párrafo 3>
-
-<Párrafo 4>
-
-Datos base:
-Título original: {titulo_original}
-Texto base:
-{texto_base}
 """.strip()
 
     if GEMINI_API_KEY:
         for modelo in MODELOS_GEMINI:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={GEMINI_API_KEY}"
             payload = {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 1200},
+                "contents": [{"parts": [{"text": f"{prompt}\n\nDatos base:\nTítulo original: {titulo_original}\nTexto base:\n{texto_base}"}]}],
+                "generationConfig": {"temperature": 0.5, "maxOutputTokens": 600},
             }
             try:
                 resp = requests.post(url, json=payload, timeout=25)
@@ -284,7 +286,7 @@ Texto base:
                         parrafos_limpios = [
                             limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
                         ]
-                        if len(parrafos_limpios) >= 2:
+                        if parrafos_limpios:
                             return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{pie_enlace}"
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
@@ -292,31 +294,38 @@ Texto base:
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.2)
 
-    bloques = [limpiar_texto(p) for p in parrafos_nota[:5] if limpiar_texto(p)]
-    if bloques:
-        return limpiar_texto(titulo_original), "\n\n".join(bloques) + f"\n\n{pie_enlace}"
+    # Fallback seguro: si Gemini no responde, solo usa un extracto breve + fuente
+    primer_bloque = limpiar_texto(parrafos_nota[0]) if parrafos_nota else ""
+    if primer_bloque:
+        return limpiar_texto(titulo_original), f"{primer_bloque}\n\n{pie_enlace}"
     return limpiar_texto(titulo_original), f"{limpiar_texto(titulo_original)}\n\n{pie_enlace}"
+
+
+def obtener_feed_valido(medio: str, urls: list[str]):
+    for url_feed in urls:
+        print(f"Leyendo feed deportivo de {medio}: {url_feed}")
+        try:
+            resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+            print(f"Entradas encontradas en {medio}: {len(feed.entries)} (HTTP {resp.status_code})")
+            if feed.entries:
+                return feed
+        except Exception as e:
+            print(f"[Error leyendo {medio} en {url_feed}] {e}")
+    return None
 
 
 def generar_xml_de_medio(fuente: dict):
     medio = fuente["nombre"]
-    url_feed = fuente["url"]
+    urls = fuente["urls"]
     archivo_salida = fuente["archivo"]
     prefijo = fuente["prefijo_guid"]
     cupo = fuente["cantidad"]
 
-    print(f"Leyendo feed deportivo de {medio}: {url_feed}")
-    try:
-        resp = requests.get(url_feed, headers=HEADERS_WEB, timeout=20)
-        resp.raise_for_status()
-        feed = feedparser.parse(resp.content)
-        print(f"Entradas encontradas en {medio}: {len(feed.entries)} (HTTP {resp.status_code})")
-    except Exception as e:
-        print(f"[Error leyendo {medio}] {e}")
-        return
-
-    if not feed.entries:
-        print(f"[Aviso] {medio} devolvió 0 entradas. No se sobrescribe {archivo_salida}.")
+    feed = obtener_feed_valido(medio, urls)
+    if not feed or not feed.entries:
+        print(f"[Aviso] Ninguna URL de {medio} devolvió entradas. No se sobrescribe {archivo_salida}.")
         return
 
     rss = ET.Element(
