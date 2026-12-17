@@ -1,3 +1,4 @@
+import base64
 import html
 import hashlib
 import os
@@ -11,7 +12,6 @@ import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
 import feedparser
-from googlenewsdecoder import new_decoderv1
 import requests
 
 # =====================================
@@ -155,6 +155,39 @@ def _es_url_externa_valida(url: str) -> bool:
     return not any(d in baja for d in dominios_excluidos)
 
 
+def _decodificar_base64_url_google_news(url_nota: str) -> str:
+    parsed = urllib.parse.urlparse(url_nota)
+    qs = urllib.parse.parse_qs(parsed.query)
+
+    for clave in ("url", "q", "u"):
+        if clave in qs and qs[clave]:
+            candidata = urllib.parse.unquote(qs[clave][0]).strip()
+            if _es_url_externa_valida(candidata):
+                return candidata
+
+    match = re.search(r"/(?:rss/)?articles/([A-Za-z0-9\-_]+)", parsed.path)
+    if not match:
+        return ""
+
+    token = match.group(1)
+    b64 = token.replace("-", "+").replace("_", "/")
+    b64 += "=" * ((4 - len(b64) % 4) % 4)
+
+    try:
+        crudo = base64.b64decode(b64, validate=False)
+        coincidencias = re.findall(
+            rb"https?://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+", crudo
+        )
+        for m in coincidencias:
+            candidata = m.decode("utf-8", errors="ignore").rstrip(").,;\"'")
+            if _es_url_externa_valida(candidata):
+                return candidata
+    except Exception:
+        pass
+
+    return ""
+
+
 def resolver_url_final(url_nota: str) -> str:
     url_nota = (url_nota or "").strip()
     if not url_nota:
@@ -163,24 +196,9 @@ def resolver_url_final(url_nota: str) -> str:
     if "news.google.com" not in url_nota:
         return url_nota
 
-    # Decodificador para enlaces actuales de Google News (/rss/articles/CBMi...)
-    try:
-        resultado = new_decoderv1(url_nota)
-        if isinstance(resultado, dict) and resultado.get("status"):
-            candidata = (resultado.get("decoded_url") or "").strip()
-            if _es_url_externa_valida(candidata):
-                return candidata
-    except Exception:
-        pass
-
-    # Respaldo por parámetros o redirección directa
-    parsed = urllib.parse.urlparse(url_nota)
-    qs = urllib.parse.parse_qs(parsed.query)
-    for clave in ("url", "q", "u"):
-        if clave in qs and qs[clave]:
-            candidata = urllib.parse.unquote(qs[clave][0]).strip()
-            if _es_url_externa_valida(candidata):
-                return candidata
+    decodificada = _decodificar_base64_url_google_news(url_nota)
+    if _es_url_externa_valida(decodificada):
+        return decodificada
 
     try:
         resp = requests.get(
@@ -188,6 +206,35 @@ def resolver_url_final(url_nota: str) -> str:
         )
         if _es_url_externa_valida(resp.url):
             return resp.url
+
+        if resp.text:
+            sopa = BeautifulSoup(resp.text, "html.parser")
+            meta_ref = sopa.find(
+                "meta", attrs={"http-equiv": re.compile(r"^refresh$", re.I)}
+            )
+            if meta_ref and meta_ref.get("content"):
+                m_url = re.search(r"url=(.+)$", meta_ref["content"], re.I)
+                if m_url:
+                    candidata = m_url.group(1).strip().strip("'\"")
+                    if _es_url_externa_valida(candidata):
+                        return candidata
+
+            for nodo in sopa.find_all(attrs={"data-n-au": True}):
+                candidata = str(nodo.get("data-n-au", "")).strip()
+                if _es_url_externa_valida(candidata):
+                    return candidata
+
+            for a in sopa.find_all("a", href=True):
+                href = a["href"].strip()
+                if href.startswith("./articles/") or href.startswith("/articles/"):
+                    candidata_rel = urllib.parse.urljoin(
+                        "https://news.google.com", href
+                    )
+                    dec_rel = _decodificar_base64_url_google_news(candidata_rel)
+                    if _es_url_externa_valida(dec_rel):
+                        return dec_rel
+                elif _es_url_externa_valida(href):
+                    return href
     except Exception:
         pass
 
