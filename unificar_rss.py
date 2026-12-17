@@ -9,7 +9,7 @@ import feedparser
 import requests
 
 ARCHIVO_SALIDA = "rss_general.xml"
-MAX_NOTICIAS_TOTAL = 15
+MAX_NOTICIAS_TOTAL = 25
 
 # XML locales generados por tus otros scripts (en orden de prioridad si hay duplicados)
 FEEDS_LOCALES = [
