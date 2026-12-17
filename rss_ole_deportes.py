@@ -1,5 +1,6 @@
 import os
 import re
+import html
 import time
 import hashlib
 import random
@@ -113,6 +114,15 @@ def limpiar_texto(texto: str) -> str:
     return re.sub(r"\s+", " ", limpio).strip()
 
 
+def limpiar_titulo(titulo: str, medio: str) -> str:
+    titulo = limpiar_texto(titulo)
+    if medio:
+        medio_esc = re.escape(medio.strip())
+        titulo = re.sub(rf"\s*[-–|]\s*{medio_esc}$", "", titulo, flags=re.IGNORECASE)
+        titulo = re.sub(rf"\s+{medio_esc}$", "", titulo, flags=re.IGNORECASE)
+    return titulo.strip()
+
+
 def extraer_parrafos_html(html_crudo: str) -> list[str]:
     if not html_crudo:
         return []
@@ -143,14 +153,13 @@ def resolver_url_final(url_nota: str) -> str:
     return url_nota
 
 
-def obtener_cuerpo_completo(entrada, url_nota: str, resumen_feed: str) -> list[str]:
+def obtener_cuerpo_completo(entrada, url_objetivo: str, resumen_feed: str) -> list[str]:
     if hasattr(entrada, "content") and entrada.content:
         html_feed = entrada.content[0].get("value", "")
         parrafos_feed = extraer_parrafos_html(html_feed)
         if len(parrafos_feed) >= 2:
             return parrafos_feed[:10]
 
-    url_objetivo = resolver_url_final(url_nota)
     try:
         resp = requests.get(url_objetivo, headers=HEADERS_WEB, timeout=18)
         if resp.status_code == 200:
@@ -161,7 +170,9 @@ def obtener_cuerpo_completo(entrada, url_nota: str, resumen_feed: str) -> list[s
         print(f"[Aviso leyendo nota {url_objetivo}] {e}")
 
     resumen_limpio = re.sub(r"\.\.\.$", "", resumen_feed).strip()
-    return [resumen_limpio] if resumen_limpio else []
+    if resumen_limpio and "news.google.com" not in resumen_limpio.lower():
+        return [resumen_limpio]
+    return []
 
 
 def detectar_query_deporte(titulo: str, resumen: str) -> str:
@@ -300,10 +311,10 @@ def obtener_modelos_gemini_disponibles() -> list[str]:
 
 
 def reescribir_con_gemini(
-    titulo_original: str, parrafos_nota: list[str], medio: str, enlace: str
-) -> tuple[str, str]:
-    texto_base = "\n".join(parrafos_nota)[:5500] if parrafos_nota else titulo_original
-    pie_enlace = f"Fuente: {medio} - Ver nota original: {enlace}"
+    titulo_original: str, parrafos_nota: list[str], medio: str
+) -> tuple[str, list[str]]:
+    titulo_limpio = limpiar_titulo(titulo_original, medio)
+    texto_base = "\n".join(parrafos_nota)[:5500] if parrafos_nota else titulo_limpio
 
     prompt = f"""
 Sos un periodista deportivo de una radio en Corrientes, Argentina (Sol FM 104.9).
@@ -335,7 +346,7 @@ CUERPO:
                             {
                                 "text": (
                                     f"{prompt}\n\nDatos base:\n"
-                                    f"Título original: {titulo_original}\n"
+                                    f"Título original: {titulo_limpio}\n"
                                     f"Texto base:\n{texto_base}"
                                 )
                             }
@@ -364,20 +375,24 @@ CUERPO:
                         cuerpo_nuevo = texto.split("CUERPO:", 1)[1].strip()
                     if titulo_nuevo and cuerpo_nuevo:
                         parrafos_limpios = [
-                            limpiar_texto(p) for p in cuerpo_nuevo.splitlines() if limpiar_texto(p)
+                            limpiar_texto(p)
+                            for p in cuerpo_nuevo.splitlines()
+                            if limpiar_texto(p) and "http://" not in p and "https://" not in p
                         ]
                         if parrafos_limpios:
-                            return titulo_nuevo, "\n\n".join(parrafos_limpios) + f"\n\n{pie_enlace}"
+                            return titulo_nuevo, parrafos_limpios
                 else:
                     print(f"[Gemini {modelo}] HTTP {resp.status_code}")
             except Exception as e:
                 print(f"[Error Gemini {modelo}] {e}")
             time.sleep(1.5)
 
-    primer_bloque = limpiar_texto(parrafos_nota[0]) if parrafos_nota else ""
-    if primer_bloque:
-        return limpiar_texto(titulo_original), f"{primer_bloque}\n\n{pie_enlace}"
-    return limpiar_texto(titulo_original), f"{limpiar_texto(titulo_original)}\n\n{pie_enlace}"
+    # Respaldo limpio: evita repetir el título ni pegar URLs crudas
+    if parrafos_nota:
+        primer_bloque = limpiar_texto(parrafos_nota[0])
+        if primer_bloque and primer_bloque.lower() != titulo_limpio.lower():
+            return titulo_limpio, [primer_bloque]
+    return titulo_limpio, []
 
 
 def obtener_feed_valido(medio: str, urls: list[str]):
@@ -430,34 +445,53 @@ def generar_xml_de_medio(fuente: dict):
             break
 
         titulo_original = limpiar_texto(getattr(entrada, "title", ""))
-        enlace = getattr(entrada, "link", "").strip()
+        enlace_rss = getattr(entrada, "link", "").strip()
         resumen_orig = limpiar_texto(
             getattr(entrada, "summary", "") or getattr(entrada, "description", "")
         )
 
-        if not titulo_original or not enlace or enlace in enlaces_vistos:
+        if not titulo_original or not enlace_rss:
             continue
 
-        enlaces_vistos.add(enlace)
-        parrafos_nota = obtener_cuerpo_completo(entrada, enlace, resumen_orig)
+        enlace_final = resolver_url_final(enlace_rss)
+        if enlace_final in enlaces_vistos:
+            continue
+        enlaces_vistos.add(enlace_final)
+
+        parrafos_nota = obtener_cuerpo_completo(entrada, enlace_final, resumen_orig)
         print(f" -> Párrafos extraídos de origen ({medio}): {len(parrafos_nota)}")
-        titulo_final, cuerpo_final = reescribir_con_gemini(titulo_original, parrafos_nota, medio, enlace)
+
+        titulo_final, parrafos_finales = reescribir_con_gemini(titulo_original, parrafos_nota, medio)
+
+        # Descripción en texto plano (sin URL gigante cruda)
+        if parrafos_finales:
+            descripcion_plana = "\n\n".join(parrafos_finales) + f"\n\nFuente: {medio}"
+        else:
+            descripcion_plana = f"Fuente: {medio}"
+
+        # HTML limpio con enlace clicable en lugar de URL cruda
+        partes_html = [f"<p>{html.escape(p)}</p>" for p in parrafos_finales]
+        enlace_seguro = html.escape(enlace_final, quote=True)
+        medio_seguro = html.escape(medio)
+        partes_html.append(
+            f'<p><strong>Fuente:</strong> {medio_seguro} — '
+            f'<a href="{enlace_seguro}" target="_blank" rel="noopener noreferrer">'
+            f"Ver nota original</a></p>"
+        )
+        contenido_html = "".join(partes_html)
+
         query_img = detectar_query_deporte(titulo_original, " ".join(parrafos_nota))
-        huella = hashlib.md5(enlace.encode("utf-8")).hexdigest()
+        huella = hashlib.md5(enlace_final.encode("utf-8")).hexdigest()
         url_imagen, tamano_bytes = obtener_imagen_estable(query_img, prefijo, huella)
 
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = titulo_final
-        ET.SubElement(item, "link").text = enlace
+        ET.SubElement(item, "link").text = enlace_final
         ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = f"{prefijo}-{huella}"
         ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
         ET.SubElement(item, "category").text = CATEGORIA_FIJA
-        ET.SubElement(item, "description").text = cuerpo_final
-
-        parrafos_html = "".join(
-            f"<p>{p}</p>" for p in cuerpo_final.split("\n\n") if p.strip()
-        )
-        ET.SubElement(item, "content:encoded").text = parrafos_html
+        ET.SubElement(item, "description").text = descripcion_plana
+        ET.SubElement(item, "content:encoded").text = contenido_html
 
         ET.SubElement(
             item,
