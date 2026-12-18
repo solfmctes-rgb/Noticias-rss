@@ -12,6 +12,7 @@ ARCHIVO_SALIDA = "rss_general.xml"
 MAX_NOTICIAS_TOTAL = 20
 TIMEOUT_SEG = 25
 
+# ÚNICAMENTE tus 10 fuentes (sin Sudamericana, Radio Dos, LT7, Municipalidad ni Gobierno)
 FUENTES_RSS = [
     ("La Nación", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"),
     ("Policiales", "https://solfmctes-rgb.github.io/Noticias-rss/rss_policiales.xml"),
@@ -64,6 +65,13 @@ def normalizar_xml(raw: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
+def limpiar_xmlns_en_nodo(nodo: ET.Element) -> None:
+    for elem in nodo.iter():
+        for key in list(elem.attrib.keys()):
+            if key == "xmlns" or key.startswith("xmlns:"):
+                del elem.attrib[key]
+
+
 def quitar_xmlns_duplicados(xml_bytes: bytes) -> bytes:
     texto = xml_bytes.decode("utf-8", errors="replace")
 
@@ -84,16 +92,9 @@ def quitar_xmlns_duplicados(xml_bytes: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
-def limpiar_atributos_xmlns_en_nodo(nodo: ET.Element) -> None:
-    for elem in nodo.iter():
-        for key in list(elem.attrib.keys()):
-            if key == "xmlns" or key.startswith("xmlns:"):
-                del elem.attrib[key]
-
-
 def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
     item = copy.deepcopy(item_orig)
-    limpiar_atributos_xmlns_en_nodo(item)
+    limpiar_xmlns_en_nodo(item)
     link = (item.findtext("link") or "").strip()
 
     guid_el = item.find("guid")
@@ -122,12 +123,14 @@ def obtener_items(nombre: str, url: str) -> list[ET.Element]:
         resp.raise_for_status()
         root = ET.fromstring(normalizar_xml(resp.content))
         items_raw = root.findall("./channel/item") or root.findall(".//item")
-        return [
+        items = [
             preparar_item(item, nombre)
             for item in items_raw
             if (item.findtext("title") or "").strip()
             and es_url_valida((item.findtext("link") or "").strip())
         ]
+        print(f"[OK] {nombre}: {len(items)} ítems")
+        return items
     except Exception as e:
         print(f"[Aviso] {nombre}: {e}")
         return []
@@ -159,19 +162,18 @@ def intercalar_alternado(colas: list[list[ET.Element]], limite: int) -> list[ET.
 
 
 def construir_rss_unificado() -> None:
-    colas = [obtener_items(nombre, url) for nombre, url in FUENTES_RSS]
-    colas_validas = [c for c in colas if c]
-    if not colas_validas:
-        print("[Aviso] Sin ítems para generar rss_general.xml.")
+    colas = [c for c in (obtener_items(n, u) for n, u in FUENTES_RSS) if c]
+    if not colas:
+        print("[Abortado] Ninguna de las 10 fuentes devolvió ítems.")
         return
 
-    items_finales = intercalar_alternado(colas_validas, MAX_NOTICIAS_TOTAL)
+    items_finales = intercalar_alternado(colas, MAX_NOTICIAS_TOTAL)
 
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Noticias Unificadas"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
-    ET.SubElement(channel, "description").text = "Feed unificado alternado de Sol FM 104.9."
+    ET.SubElement(channel, "description").text = "Feed unificado alternado de Sol FM 104.9 (20 noticias)."
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
@@ -181,10 +183,9 @@ def construir_rss_unificado() -> None:
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
 
-    xml_bytes = ET.tostring(rss, encoding="utf-8", xml_declaration=True)
-    xml_bytes = quitar_xmlns_duplicados(xml_bytes)
-
-    # Validación XML antes de escribir
+    xml_bytes = quitar_xmlns_duplicados(
+        ET.tostring(rss, encoding="utf-8", xml_declaration=True)
+    )
     ET.fromstring(xml_bytes)
 
     with open(ARCHIVO_SALIDA, "wb") as f:
