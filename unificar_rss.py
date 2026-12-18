@@ -12,7 +12,6 @@ ARCHIVO_SALIDA = "rss_general.xml"
 MAX_NOTICIAS_TOTAL = 20
 TIMEOUT_SEG = 25
 
-# ÚNICAMENTE tus 10 fuentes (sin Sudamericana, Radio Dos, LT7, Municipalidad ni Gobierno)
 FUENTES_RSS = [
     ("La Nación", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"),
     ("Policiales", "https://solfmctes-rgb.github.io/Noticias-rss/rss_policiales.xml"),
