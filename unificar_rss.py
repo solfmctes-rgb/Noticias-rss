@@ -49,7 +49,11 @@ def es_url_valida(url: str) -> bool:
         return False
     try:
         p = urlparse(url.strip())
-        return p.scheme in ("http", "https") and bool(p.netloc)
+        if p.scheme not in ("http", "https") or not p.netloc:
+            return False
+        if p.netloc.lower() in ("www.google.com", "google.com") and p.path in ("", "/"):
+            return False
+        return True
     except Exception:
         return False
 
@@ -118,6 +122,33 @@ def quitar_xmlns_duplicados(xml_bytes: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
+def asegurar_fuente_y_enlace(item: ET.Element, nombre_fuente: str, link: str) -> None:
+    source_el = item.find("source")
+    if source_el is None:
+        source_el = ET.SubElement(item, "source")
+    source_el.text = nombre_fuente
+    if link:
+        source_el.attrib["url"] = link
+
+    firma_texto = f"Fuente: {nombre_fuente}"
+    firma_html = f'<p><strong>Fuente:</strong> {nombre_fuente} — <a href="{link}" target="_blank" rel="noopener noreferrer">Ver nota original</a></p>'
+
+    desc_el = item.find("description")
+    if desc_el is None:
+        desc_el = ET.SubElement(item, "description")
+    desc_actual = (desc_el.text or "").strip()
+    if firma_texto.lower() not in desc_actual.lower():
+        sep = " — " if desc_actual else ""
+        cierre_link = f" ({link})" if link and link.lower() not in desc_actual.lower() else ""
+        desc_el.text = f"{desc_actual}{sep}{firma_texto}{cierre_link}".strip()
+
+    content_el = item.find(f"{{{NS_CONTENT}}}encoded")
+    if content_el is not None:
+        content_actual = (content_el.text or "").strip()
+        if firma_texto.lower() not in content_actual.lower():
+            content_el.text = f"{content_actual}\n{firma_html}".strip()
+
+
 def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
     item = copy.deepcopy(item_orig)
     limpiar_xmlns_en_nodo(item)
@@ -135,14 +166,9 @@ def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
 
     desc_el = item.find("description")
     if desc_el is not None and desc_el.text:
-        desc_txt = limpiar_html_pesado(desc_el.text)
-        tiene_fuente_en_content = bool(
-            content_el is not None and content_el.text and "fuente" in content_el.text.lower()
-        )
-        if desc_txt and not tiene_fuente_en_content:
-            if "fuente:" not in desc_txt.lower() and nombre_fuente.lower() not in desc_txt.lower():
-                desc_txt = f"{desc_txt} — Fuente: {nombre_fuente}"
-        desc_el.text = desc_txt
+        desc_el.text = limpiar_html_pesado(desc_el.text)
+
+    asegurar_fuente_y_enlace(item, nombre_fuente, link)
 
     for enc in item.findall("enclosure"):
         length_val = (enc.attrib.get("length") or "").strip()
