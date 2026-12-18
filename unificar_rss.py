@@ -1,4 +1,3 @@
-
 import copy
 import hashlib
 import html
@@ -11,25 +10,25 @@ import feedparser
 import requests
 
 ARCHIVO_SALIDA = "rss_general.xml"
-MAX_NOTICIAS_TOTAL = 40
+MAX_NOTICIAS_TOTAL = 36
 ARCHIVO_BASE = "rss_policiales.xml"
 
 # (archivo_xml, categoria_normalizada, cupo_maximo_por_fuente)
 FUENTES_LOCALES = [
-    ("rss_infobae.xml", "Actualidad", 10),
-    ("rss_politica.xml", "Política", 8),
-    ("rss_policiales.xml", "Policía", 8),
-    ("rss_ole.xml", "Deportes", 6),
-    ("rss_tyc.xml", "Deportes", 6),
-    ("rss_espn.xml", "Deportes", 6),
-    ("rss_clarin_espectaculos.xml", "Espectáculos", 6),
-    ("rss_clarin_tecnologia.xml", "Tecnología", 6),
-    ("rss_actualidad_tec.xml", "Actualidad", 6),
+    ("rss_infobae.xml", "Actualidad", 8),
+    ("rss_politica.xml", "Política", 6),
+    ("rss_policiales.xml", "Policía", 6),
+    ("rss_actualidad_tec.xml", "Tecnología", 5),
+    ("rss_ole.xml", "Deportes", 5),
+    ("rss_tyc.xml", "Deportes", 5),
+    ("rss_espn.xml", "Deportes", 5),
+    ("rss_clarin_espectaculos.xml", "Espectáculos", 5),
+    ("rss_clarin_tecnologia.xml", "Tecnología", 5),
 ]
 
 FEED_LA_NACION = "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"
 INCLUIR_LA_NACION = True
-LIMITE_LA_NACION = 8
+LIMITE_LA_NACION = 6
 
 HEADERS_WEB = {
     "User-Agent": (
@@ -64,16 +63,16 @@ def parsear_fecha(fecha_str: str) -> datetime:
     return datetime.now(timezone.utc)
 
 
-def normalizar_item_xml(nodo_item: ET.Element, categoria: str, fuente_tag: str) -> tuple[datetime, str, ET.Element] | None:
+def normalizar_item_xml(
+    nodo_item: ET.Element, categoria: str, fuente_tag: str
+) -> tuple[datetime, str, ET.Element] | None:
     titulo = limpiar_texto(nodo_item.findtext("title") or "")
     enlace = (nodo_item.findtext("link") or "").strip()
     if not titulo or not enlace.startswith(("http://", "https://")):
         return None
 
     dt_pub = parsear_fecha((nodo_item.findtext("pubDate") or "").strip())
-    desc = limpiar_texto(nodo_item.findtext("description") or "")
-    if not desc:
-        desc = titulo
+    desc = limpiar_texto(nodo_item.findtext("description") or "") or titulo
 
     ns = {
         "content": "http://purl.org/rss/1.0/modules/content/",
@@ -81,9 +80,9 @@ def normalizar_item_xml(nodo_item: ET.Element, categoria: str, fuente_tag: str) 
     }
     content_enc = (nodo_item.findtext("content:encoded", namespaces=ns) or "").strip()
 
-    enclosure = nodo_item.find("enclosure")
     img_url = ""
     img_len = "100000"
+    enclosure = nodo_item.find("enclosure")
     if enclosure is not None:
         posible_url = (enclosure.attrib.get("url") or "").strip()
         if posible_url.startswith(("http://", "https://")):
@@ -109,7 +108,9 @@ def normalizar_item_xml(nodo_item: ET.Element, categoria: str, fuente_tag: str) 
     ET.SubElement(nuevo, "description").text = desc[:1200]
 
     if content_enc:
-        ET.SubElement(nuevo, "{http://purl.org/rss/1.0/modules/content/}encoded").text = content_enc
+        ET.SubElement(
+            nuevo, "{http://purl.org/rss/1.0/modules/content/}encoded"
+        ).text = content_enc
 
     if img_url:
         ET.SubElement(
@@ -168,8 +169,11 @@ def recolectar_la_nacion() -> list[tuple[datetime, str, ET.Element]]:
             if not titulo or not enlace.startswith(("http://", "https://")):
                 continue
 
-            resumen = limpiar_texto(
-                getattr(entrada, "summary", "") or getattr(entrada, "description", "")
+            resumen = (
+                limpiar_texto(
+                    getattr(entrada, "summary", "") or getattr(entrada, "description", "")
+                )
+                or titulo
             )
             dt_pub = parsear_fecha(getattr(entrada, "published", ""))
 
@@ -187,10 +191,10 @@ def recolectar_la_nacion() -> list[tuple[datetime, str, ET.Element]]:
             guid_el.text = f"solfm-{huella}"
             ET.SubElement(item_el, "pubDate").text = format_datetime(dt_pub)
             ET.SubElement(item_el, "category").text = "Actualidad"
-            ET.SubElement(item_el, "description").text = (resumen or titulo)[:1200]
+            ET.SubElement(item_el, "description").text = resumen[:1200]
 
             enlace_seg = html.escape(enlace, quote=True)
-            resumen_seg = html.escape(resumen or titulo)
+            resumen_seg = html.escape(resumen)
             ET.SubElement(
                 item_el, "{http://purl.org/rss/1.0/modules/content/}encoded"
             ).text = (
@@ -237,16 +241,13 @@ def construir_rss_unificado():
         print("[Aviso] No hay ítems para generar rss_general.xml.")
         return
 
-    # Garantizar presencia balanceada: primero 1 por fuente/categoría y luego por fecha
     vistos_link = set()
     vistos_titulo = set()
     seleccionados = []
-
     todos_ordenados = sorted(todos, key=lambda x: x[0], reverse=True)
 
-    # Primera pasada: priorizar diversidad por categoría
     categorias_vistas = set()
-    for dt_pub, clave_link, nodo in todos_ordenados:
+    for _, clave_link, nodo in todos_ordenados:
         cat = (nodo.findtext("category") or "").strip()
         titulo_clave = (nodo.findtext("title") or "").strip().lower()
         if clave_link in vistos_link or titulo_clave in vistos_titulo:
@@ -259,9 +260,8 @@ def construir_rss_unificado():
             if len(seleccionados) >= MAX_NOTICIAS_TOTAL:
                 break
 
-    # Segunda pasada: completar hasta MAX_NOTICIAS_TOTAL
     if len(seleccionados) < MAX_NOTICIAS_TOTAL:
-        for dt_pub, clave_link, nodo in todos_ordenados:
+        for _, clave_link, nodo in todos_ordenados:
             titulo_clave = (nodo.findtext("title") or "").strip().lower()
             if clave_link in vistos_link or titulo_clave in vistos_titulo:
                 continue
