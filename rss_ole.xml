@@ -1,87 +1,60 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0">
   <channel>
-    <title>OLE</title>
+    <title>Sol FM 104.9 - Olé</title>
     <link>https://solfm.ar</link>
-    <description>Noticias deportivas de OLE.</description>
+    <description>Noticias deportivas de Olé para Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:16:25 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:38:13 +0000</lastBuildDate>
     <item>
-      <title>Duro golpe en Palmeiras: suspensión por doping para Jefté antes de la Recopa</title>
-      <link>https://www.ole.com.ar/futbol-internacional/palmeiras-jefte-doping-furosemida-wada-boca_0_FSr5sci7kX.html</link>
-      <guid isPermaLink="false">ole-2cfe07610c0f09a449cb7c2e11582086</guid>
-      <pubDate>Fri, 18 Dec 2026 22:16:30 +0000</pubDate>
-      <category>Deportes</category>
-      <description>¡Hola, amigos oyentes de Sol FM 104.9! Arrancamos este bloque deportivo con una noticia pesada que sacude al continente: Jefté, el lateral izquierdo del Palmeiras, recibió una dura sanción de dos años fuera de las canchas tras dar positivo en un control antidopaje.
-
-El marcador de punta, que llegó al Verdao a mediados de 2025 proveniente del fútbol escocés, arrojó presencia de furosemida en una prueba realizada fuera de competencia en agosto de 2026. Como este castigo rige a nivel internacional, el joven defensor se perderá indefectiblemente los cruces de la Recopa Sudamericana frente a Boca Juniors, programados para el 18 y el 25 de febrero de 2027.
-
-Aunque el futbolista de 22 años ya cumplía una suspensión provisional desde el pasado 8 de octubre, todavía le queda la alternativa de llevar su reclamo ante el TAS para intentar revertir el fallo del tribunal deportivo. ¡Seguimos con más música y toda la pasión del deporte acá, en Corrientes!
-
-Fuente: OLE</description>
-      <content:encoded>&lt;p&gt;¡Hola, amigos oyentes de Sol FM 104.9! Arrancamos este bloque deportivo con una noticia pesada que sacude al continente: Jefté, el lateral izquierdo del Palmeiras, recibió una dura sanción de dos años fuera de las canchas tras dar positivo en un control antidopaje.&lt;/p&gt;&lt;p&gt;El marcador de punta, que llegó al Verdao a mediados de 2025 proveniente del fútbol escocés, arrojó presencia de furosemida en una prueba realizada fuera de competencia en agosto de 2026. Como este castigo rige a nivel internacional, el joven defensor se perderá indefectiblemente los cruces de la Recopa Sudamericana frente a Boca Juniors, programados para el 18 y el 25 de febrero de 2027.&lt;/p&gt;&lt;p&gt;Aunque el futbolista de 22 años ya cumplía una suspensión provisional desde el pasado 8 de octubre, todavía le queda la alternativa de llevar su reclamo ante el TAS para intentar revertir el fallo del tribunal deportivo. ¡Seguimos con más música y toda la pasión del deporte acá, en Corrientes!&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; OLE — &lt;a href="https://www.ole.com.ar/futbol-internacional/palmeiras-jefte-doping-furosemida-wada-boca_0_FSr5sci7kX.html" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_2cfe07610c0f09a4.jpg" type="image/jpeg" length="91749" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_2cfe07610c0f09a4.jpg" medium="image" type="image/jpeg" />
+      <title>De debutar a los 15 años en Almirante a ser la bandera de Colón: la historia de Nacho Lago</title>
+      <link>https://www.ole.com.ar/futbol-ascenso/nacholago-colon-primeranacional-almirantebrown-talleres-madryn-final-ascenso_0_Mm52PLCHhl.html</link>
+      <guid isPermaLink="false">solfm-ole-65e190cf45b7</guid>
+      <pubDate>Fri, 18 Dec 2026 22:38:13 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-ascenso/nacholago-colon-primeranacional-almirantebrown-talleres-madryn-final-ascenso_0_Mm52PLCHhl.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_65e190cf45b7.jpg" type="image/jpeg" length="100000" />
+      <description>Es bien sabido que en el fútbol no se puede ganar con individualidades. Es necesario conformar un equipo alrededor de esa figurita que la acompañe durante el año para poder conseguir resultados. En Colón lo entendieron a la perfección y por eso hoy el Sabalero está donde está: a 90 minutos de volver a Primera . Táctica infalible: mimar a la estrella y rodearla de jugadores que la potencien. Porque, si hoy el Negro tiene motivos para soñar, en gran parte se lo debe a Nacho Lago . Porque sí, los Lértora, los Rasmussen, los Conejo Giménez, los Sarmiento o hasta los Bonansea tuvieron rendimientos más que positivos a lo largo de la Primera Nacional , pero lo del 10 fue superlativo . Con los números alcanzaría para entender lo que significa el pibe para este equipo, pero es que ni así se grafica porque sus estadísticas no le hacen justicia a lo que fue su nivel: 17 goles y 8 asistencias en 39 partidos , y se quedó corto... — Fuente: Olé</description>
+      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_65e190cf45b7.jpg" alt="De debutar a los 15 años en Almirante a ser la bandera de Colón: la historia de Nacho Lago" /&gt;&lt;/p&gt;&lt;p&gt;Es bien sabido que en el fútbol no se puede ganar con individualidades. Es necesario conformar un equipo alrededor de esa figurita que la acompañe durante el año para poder conseguir resultados. En Colón lo entendieron a la perfección y por eso hoy el Sabalero está donde está: a 90 minutos de volver a Primera . Táctica infalible: mimar a la estrella y rodearla de jugadores que la potencien. Porque, si hoy el Negro tiene motivos para soñar, en gran parte se lo debe a Nacho Lago . Porque sí, los Lértora, los Rasmussen, los Conejo Giménez, los Sarmiento o hasta los Bonansea tuvieron rendimientos más que positivos a lo largo de la Primera Nacional , pero lo del 10 fue superlativo . Con los números alcanzaría para entender lo que significa el pibe para este equipo, pero es que ni así se grafica porque sus estadísticas no le hacen justicia a lo que fue su nivel: 17 goles y 8 asistencias en 39 partidos , y se quedó corto...&lt;/p&gt;</content>
     </item>
     <item>
-      <title>Fin de año a puro fútbol: definiciones locales y adiós a Tevez</title>
-      <link>https://www.ole.com.ar/futbol-primera/agenda-river-belgrano-tevez-messi-despedida-nacional-b_0_II5zHtwKMP.html</link>
-      <guid isPermaLink="false">ole-df69dc9199b35945496bf152209447f4</guid>
-      <pubDate>Fri, 18 Dec 2026 22:16:39 +0000</pubDate>
-      <category>Deportes</category>
-      <description>¡Buenas, buenas, oyentes de Sol FM 104.9! Arranca un cierre de año a puro fútbol en este 2026 con definiciones imperdibles en el ámbito local. Por un lado, Belgrano y River se cruzan en el estadio Mario Kempes de Córdoba para disputar el Trofeo de Campeones de la Liga Profesional. A su vez, Colón y Deportivo Madryn se juegan el segundo ascenso a la máxima categoría, al tiempo que Racing y Boca animan la final del Trofeo de Campeonas, y Arsenal con Camioneros van por un boleto a la Primera Nacional.
-
-El plato fuerte de la agenda dominical se vive en la Bombonera a partir de las 19, con las puertas abiertas cuatro horas antes, para presenciar la emotiva despedida de Carlos Tevez que contará con la estelar presencia de Lionel Messi. En paralelo, las principales ligas europeas transitan su última fecha del año antes del receso por las Fiestas, con actividad destacada en España, Italia y Alemania, mientras que la Premier League inglesa continúa su marcha sin pausas.
-
-Fuente: OLE</description>
-      <content:encoded>&lt;p&gt;¡Buenas, buenas, oyentes de Sol FM 104.9! Arranca un cierre de año a puro fútbol en este 2026 con definiciones imperdibles en el ámbito local. Por un lado, Belgrano y River se cruzan en el estadio Mario Kempes de Córdoba para disputar el Trofeo de Campeones de la Liga Profesional. A su vez, Colón y Deportivo Madryn se juegan el segundo ascenso a la máxima categoría, al tiempo que Racing y Boca animan la final del Trofeo de Campeonas, y Arsenal con Camioneros van por un boleto a la Primera Nacional.&lt;/p&gt;&lt;p&gt;El plato fuerte de la agenda dominical se vive en la Bombonera a partir de las 19, con las puertas abiertas cuatro horas antes, para presenciar la emotiva despedida de Carlos Tevez que contará con la estelar presencia de Lionel Messi. En paralelo, las principales ligas europeas transitan su última fecha del año antes del receso por las Fiestas, con actividad destacada en España, Italia y Alemania, mientras que la Premier League inglesa continúa su marcha sin pausas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; OLE — &lt;a href="https://www.ole.com.ar/futbol-primera/agenda-river-belgrano-tevez-messi-despedida-nacional-b_0_II5zHtwKMP.html" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_df69dc9199b35945.jpg" type="image/jpeg" length="98073" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_df69dc9199b35945.jpg" medium="image" type="image/jpeg" />
+      <title>Quién es Benjamín Rodríguez, el pibe que Ponzio lleva la final contra Belgrano</title>
+      <link>https://www.ole.com.ar/river-plate/river-benjamin-rodriguez-pibe-convocado-ponzio_0_YiV13nhP7G.html</link>
+      <guid isPermaLink="false">solfm-ole-f6cac915c784</guid>
+      <pubDate>Fri, 18 Dec 2026 22:38:13 +0000</pubDate>
+      <source url="https://www.ole.com.ar/river-plate/river-benjamin-rodriguez-pibe-convocado-ponzio_0_YiV13nhP7G.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_f6cac915c784.jpg" type="image/jpeg" length="100000" />
+      <description>Benjamín Rodríguez es uno de los juveniles que empieza a asomar en el radar de la Primera de River . El lateral derecho de 19 años volverá a integrar la lista de convocados de Leonardo Ponzio , esta vez para el partido de este sábado frente a Belgrano, por el Trofeo de Campeones. Será su segunda citación con el plantel profesional -la primera había sido en los octavos del Clausura vs Lanús- y una nueva oportunidad para seguir sumando experiencia. Nacido el 25 de mayo de 2007 en Del Viso, provincia de Buenos Aires, Rodríguez llegó a River en 2018, cuando tenía apenas 11 años, y realizó todo su recorrido formativo en el club. Actualmente es titular en la Reserva que dirige Diego Barrado y se caracteriza por su despliegue físico, intensidad y capacidad para proyectarse en ataque. Es un lateral de ida y vuelta, con vocación ofensiva y recorrido por toda la banda. — Fuente: Olé</description>
+      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_f6cac915c784.jpg" alt="Quién es Benjamín Rodríguez, el pibe que Ponzio lleva la final contra Belgrano" /&gt;&lt;/p&gt;&lt;p&gt;Benjamín Rodríguez es uno de los juveniles que empieza a asomar en el radar de la Primera de River . El lateral derecho de 19 años volverá a integrar la lista de convocados de Leonardo Ponzio , esta vez para el partido de este sábado frente a Belgrano, por el Trofeo de Campeones. Será su segunda citación con el plantel profesional -la primera había sido en los octavos del Clausura vs Lanús- y una nueva oportunidad para seguir sumando experiencia. Nacido el 25 de mayo de 2007 en Del Viso, provincia de Buenos Aires, Rodríguez llegó a River en 2018, cuando tenía apenas 11 años, y realizó todo su recorrido formativo en el club. Actualmente es titular en la Reserva que dirige Diego Barrado y se caracteriza por su despliegue físico, intensidad y capacidad para proyectarse en ataque. Es un lateral de ida y vuelta, con vocación ofensiva y recorrido por toda la banda.&lt;/p&gt;</content>
     </item>
     <item>
-      <title>La medida que sacude al fútbol de Brasil: por qué los clubes del Brasileirao podrán perder puntos</title>
-      <link>https://www.ole.com.ar/futbol-internacional/america/medida-sacude-futbol-brasil-clubes-brasileirao-podrian-perder-puntos_0_BBFynjmG7N.html</link>
-      <guid isPermaLink="false">ole-9f86aed87fff48e81c4123e2398f1326</guid>
-      <pubDate>Fri, 18 Dec 2026 22:16:46 +0000</pubDate>
-      <category>Deportes</category>
-      <description>El fútbol brasileño continúa avanzando en la implementación de medidas para regular la situación económica de sus clubes . Este viernes, durante una reunión del Consejo Técnico de la Serie A en la sede de la CBF , se dio a conocer una nueva disposición que tendrá consecuencias directas en la tabla de posiciones: los equipos que entren en recuperación judicial a partir de 2028 podrán sufrir la quita de hasta nueve puntos .
-
-Fuente: OLE</description>
-      <content:encoded>&lt;p&gt;El fútbol brasileño continúa avanzando en la implementación de medidas para regular la situación económica de sus clubes . Este viernes, durante una reunión del Consejo Técnico de la Serie A en la sede de la CBF , se dio a conocer una nueva disposición que tendrá consecuencias directas en la tabla de posiciones: los equipos que entren en recuperación judicial a partir de 2028 podrán sufrir la quita de hasta nueve puntos .&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; OLE — &lt;a href="https://www.ole.com.ar/futbol-internacional/america/medida-sacude-futbol-brasil-clubes-brasileirao-podrian-perder-puntos_0_BBFynjmG7N.html" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_9f86aed87fff48e8.jpg" type="image/jpeg" length="28671" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_9f86aed87fff48e8.jpg" medium="image" type="image/jpeg" />
+      <title>Cambio de rumbo en Unión: los motivos por los que rechazaría jugar en la Serie Río de la Plata en Uruguay</title>
+      <link>https://www.ole.com.ar/futbol-primera/union-serieriodelaplata-diegodabove-pretemporada-luisspahn-leonardomadelon_0_zW2taKPY9t.html</link>
+      <guid isPermaLink="false">solfm-ole-429f83f6e2d9</guid>
+      <pubDate>Fri, 18 Dec 2026 22:38:13 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-primera/union-serieriodelaplata-diegodabove-pretemporada-luisspahn-leonardomadelon_0_zW2taKPY9t.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_429f83f6e2d9.jpg" type="image/jpeg" length="100000" />
+      <description>Vista panorámica del estadio 15 de Abril (Foto: Prensa Unión) A la espera de la llegada de Diego Dabove , la dirigencia de Unión habría tomado una decisión que rompe con una costumbre de los últimos años: rechazar la invitación para disputar la Serie Río de la Plata , el tradicional certamen amistoso de verano que se desarrolla en Uruguay. Después de cuatro participaciones consecutivas, el Tatengue priorizaría realizar toda la pretemporada en Santa Fe . — Fuente: Olé</description>
+      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_429f83f6e2d9.jpg" alt="Cambio de rumbo en Unión: los motivos por los que rechazaría jugar en la Serie Río de la Plata en Uruguay" /&gt;&lt;/p&gt;&lt;p&gt;Vista panorámica del estadio 15 de Abril (Foto: Prensa Unión) A la espera de la llegada de Diego Dabove , la dirigencia de Unión habría tomado una decisión que rompe con una costumbre de los últimos años: rechazar la invitación para disputar la Serie Río de la Plata , el tradicional certamen amistoso de verano que se desarrolla en Uruguay. Después de cuatro participaciones consecutivas, el Tatengue priorizaría realizar toda la pretemporada en Santa Fe .&lt;/p&gt;</content>
     </item>
     <item>
-      <title>Gimnasia de Mendoza define su plantel 2027 y cuida a su goleador</title>
-      <link>https://www.ole.com.ar/gimnasia-de-mendoza/gimnasiademendoza-agustinmodica-joaquinsastre-primeradivision-lucamarcogiuseppe-cesarrigamonti-mirkobonfigli-francosaccone-santiagoroggero-estebanfernandez-lucianoparedes_0_ULMt8nKfXN.html</link>
-      <guid isPermaLink="false">ole-69bb61c9d3607d3aa0f6ba3fca3a9cae</guid>
-      <pubDate>Fri, 18 Dec 2026 22:16:54 +0000</pubDate>
-      <category>Deportes</category>
-      <description>¡Hola, oyentes de Sol FM! Arrancamos el repaso deportivo hablando de Gimnasia de Mendoza, que ya palpita el 2027 en Primera División bajo las órdenes de Luca Marcogiuseppe tras un gran año. Joaquín Sastre, el mánager del Lobo, confirmó que el goleador Agustín Módica, autor de 14 tantos, despertó el firme interés de instituciones de Brasil, México, Italia y España, aunque aclaró que no lo van a regalar y exigirán una oferta formal que convenza a todas las partes.
-
-Pensando en la conformación del equipo que volverá a los trabajos el 26 de diciembre para luego hacer escala en Buenos Aires con amistosos ante Tigre y Riestra, la dirigencia aseguró la continuidad de sus primeros dos refuerzos, Mirko Bonfigli y Franco Saccone, quienes firmaron por tres años tras llegar desde Deportivo Maipú. Además, el club hizo uso de las opciones de compra por las fichas de Santiago Roggero, Esteban Fernández y Luciano Paredes.
-
-Fuente: OLE</description>
-      <content:encoded>&lt;p&gt;¡Hola, oyentes de Sol FM! Arrancamos el repaso deportivo hablando de Gimnasia de Mendoza, que ya palpita el 2027 en Primera División bajo las órdenes de Luca Marcogiuseppe tras un gran año. Joaquín Sastre, el mánager del Lobo, confirmó que el goleador Agustín Módica, autor de 14 tantos, despertó el firme interés de instituciones de Brasil, México, Italia y España, aunque aclaró que no lo van a regalar y exigirán una oferta formal que convenza a todas las partes.&lt;/p&gt;&lt;p&gt;Pensando en la conformación del equipo que volverá a los trabajos el 26 de diciembre para luego hacer escala en Buenos Aires con amistosos ante Tigre y Riestra, la dirigencia aseguró la continuidad de sus primeros dos refuerzos, Mirko Bonfigli y Franco Saccone, quienes firmaron por tres años tras llegar desde Deportivo Maipú. Además, el club hizo uso de las opciones de compra por las fichas de Santiago Roggero, Esteban Fernández y Luciano Paredes.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; OLE — &lt;a href="https://www.ole.com.ar/gimnasia-de-mendoza/gimnasiademendoza-agustinmodica-joaquinsastre-primeradivision-lucamarcogiuseppe-cesarrigamonti-mirkobonfigli-francosaccone-santiagoroggero-estebanfernandez-lucianoparedes_0_ULMt8nKfXN.html" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_69bb61c9d3607d3a.jpg" type="image/jpeg" length="29743" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_69bb61c9d3607d3a.jpg" medium="image" type="image/jpeg" />
+      <title>La nueva vida del Negro Ibarra lejos de la Bombonera</title>
+      <link>https://www.ole.com.ar/boca-juniors/nueva-vida-negro-ibarra-lejos-bombonera_0_OOsISwwqnj.html</link>
+      <guid isPermaLink="false">solfm-ole-e05f0c531b99</guid>
+      <pubDate>Fri, 18 Dec 2026 22:38:13 +0000</pubDate>
+      <source url="https://www.ole.com.ar/boca-juniors/nueva-vida-negro-ibarra-lejos-bombonera_0_OOsISwwqnj.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_e05f0c531b99.jpg" type="image/jpeg" length="100000" />
+      <description>Las imágenes de Hugo Ibarra jugando al fútbol en Misiones sorprendieron a los hinchas de Boca . A los 52 años, el Negro volvió a mostrarse dentro de una cancha y llamó la atención por su estado físico . Pero su paso por la provincia también dejó otras postales: mates, asados, charlas y encuentros con gente de la zona. Alejado de la dirección técnica desde su salida de Boca, en marzo de 2023, Ibarra mantiene su vínculo con el fútbol a través de actividades de formación . Durante su reciente paso por Misiones, participó de un campus de tecnificación y alto rendimiento que se realizó en diciembre en Oberá, donde compartió sus conocimientos y experiencias con jóvenes futbolistas. — Fuente: Olé</description>
+      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_e05f0c531b99.jpg" alt="La nueva vida del Negro Ibarra lejos de la Bombonera" /&gt;&lt;/p&gt;&lt;p&gt;Las imágenes de Hugo Ibarra jugando al fútbol en Misiones sorprendieron a los hinchas de Boca . A los 52 años, el Negro volvió a mostrarse dentro de una cancha y llamó la atención por su estado físico . Pero su paso por la provincia también dejó otras postales: mates, asados, charlas y encuentros con gente de la zona. Alejado de la dirección técnica desde su salida de Boca, en marzo de 2023, Ibarra mantiene su vínculo con el fútbol a través de actividades de formación . Durante su reciente paso por Misiones, participó de un campus de tecnificación y alto rendimiento que se realizó en diciembre en Oberá, donde compartió sus conocimientos y experiencias con jóvenes futbolistas.&lt;/p&gt;</content>
     </item>
     <item>
-      <title>Los estadios de fútbol más locos y raros del mundo entero</title>
-      <link>https://www.ole.com.ar/fuera-de-juego/estadios-insolitos-futbol-cancha-trenes-arboles-hemisferios_0_gnZ1eOpFnJ.html</link>
-      <guid isPermaLink="false">ole-528b146ca939537b7843bd6fc40ca45c</guid>
-      <pubDate>Fri, 18 Dec 2026 22:17:01 +0000</pubDate>
-      <category>Deportes</category>
-      <description>¡Buenas, buenas, querida audiencia de Sol FM! Arrancamos este bloque deportivo repasando los escenarios futboleros más insólitos del planeta, esos rincones donde la pasión redonda desafía la lógica y nos regala postales únicas de este deporte que tanto nos atrapa.
-
-Por ejemplo, en Eslovaquia, el modesto reducto del TJ Tatran comparte escena con las vías de un tren que pasa justo entre el campo y la gente. Por su parte, en Paraguay, el Resistencia Sport Club destaca porque un árbol de lapacho gigante cruza las mismísimas gradas, al punto de haber sido nombrado socio vitalicio.
-
-Aquí cerquita, en nuestro país, Victoriano Arenas padece con su cancha Saturnino Moure bordeada por el Riachuelo, donde cada pelotazo largo termina en el agua. Y cruzando el charco, Rampla Juniors utiliza el Olímpico de Montevideo contra el Río de la Plata, mientras que en Brasil el Zerao cruza la línea del Ecuador.
-
-Fuente: OLE</description>
-      <content:encoded>&lt;p&gt;¡Buenas, buenas, querida audiencia de Sol FM! Arrancamos este bloque deportivo repasando los escenarios futboleros más insólitos del planeta, esos rincones donde la pasión redonda desafía la lógica y nos regala postales únicas de este deporte que tanto nos atrapa.&lt;/p&gt;&lt;p&gt;Por ejemplo, en Eslovaquia, el modesto reducto del TJ Tatran comparte escena con las vías de un tren que pasa justo entre el campo y la gente. Por su parte, en Paraguay, el Resistencia Sport Club destaca porque un árbol de lapacho gigante cruza las mismísimas gradas, al punto de haber sido nombrado socio vitalicio.&lt;/p&gt;&lt;p&gt;Aquí cerquita, en nuestro país, Victoriano Arenas padece con su cancha Saturnino Moure bordeada por el Riachuelo, donde cada pelotazo largo termina en el agua. Y cruzando el charco, Rampla Juniors utiliza el Olímpico de Montevideo contra el Río de la Plata, mientras que en Brasil el Zerao cruza la línea del Ecuador.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; OLE — &lt;a href="https://www.ole.com.ar/fuera-de-juego/estadios-insolitos-futbol-cancha-trenes-arboles-hemisferios_0_gnZ1eOpFnJ.html" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_528b146ca939537b.jpg" type="image/jpeg" length="104301" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_528b146ca939537b.jpg" medium="image" type="image/jpeg" />
+      <title>Video: el súper bizarro gol en contra del arquero del Nantes</title>
+      <link>https://www.ole.com.ar/futbol-internacional/francia/maximedupe-nantes-blooper-versailles-copafrancia_0_LeqArqmu95.html</link>
+      <guid isPermaLink="false">solfm-ole-62fa75fc6f3c</guid>
+      <pubDate>Fri, 18 Dec 2026 22:38:13 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-internacional/francia/maximedupe-nantes-blooper-versailles-copafrancia_0_LeqArqmu95.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_62fa75fc6f3c.jpg" type="image/jpeg" length="100000" />
+      <description>Maxime Dupé quiso rechazar y la metió adentro: el 3 a 0 del Versailles, por la Copa Francia. Maxime Dupé es un arquero de 33 años, actualmente del Nantes , que juega en el Ligue 2 . Este viernes cometió un blooper súper bizarro, tanto que inmediatamente se viralizó en todo el Planeta Fútbol. Su equipo perdía 2 a 0 ante el Versailles, por los 16avos de final de la Copa Francia , recibió un pase atrás de un compañero, acomodó la pelota y al querer salir con un pase largo la metió adentro... — Fuente: Olé</description>
+      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_62fa75fc6f3c.jpg" alt="Video: el súper bizarro gol en contra del arquero del Nantes" /&gt;&lt;/p&gt;&lt;p&gt;Maxime Dupé quiso rechazar y la metió adentro: el 3 a 0 del Versailles, por la Copa Francia. Maxime Dupé es un arquero de 33 años, actualmente del Nantes , que juega en el Ligue 2 . Este viernes cometió un blooper súper bizarro, tanto que inmediatamente se viralizó en todo el Planeta Fútbol. Su equipo perdía 2 a 0 ante el Versailles, por los 16avos de final de la Copa Francia , recibió un pase atrás de un compañero, acomodó la pelota y al querer salir con un pase largo la metió adentro...&lt;/p&gt;</content>
     </item>
   </channel>
 </rss>

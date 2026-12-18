@@ -1,25 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0">
   <channel>
-    <title>ESPN</title>
+    <title>Sol FM 104.9 - ESPN</title>
     <link>https://solfm.ar</link>
-    <description>Noticias deportivas de ESPN.</description>
+    <description>Noticias deportivas de ESPN para Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:35:46 +0000</lastBuildDate>
-    <item>
-      <title>El conjunto de Fernando Muslera consiguió el ascenso en Uruguay</title>
-      <link>https://www.google.com</link>
-      <guid isPermaLink="false">espn-8ffdefbdec956b595d257f0aaeefd623</guid>
-      <pubDate>Fri, 18 Dec 2026 12:36:02 +0000</pubDate>
-      <category>Deportes</category>
-      <description>¡Buenas, buenas, querida audiencia de Sol FM 104.9! Arrancamos este bloque deportivo con una noticia excluyente que llega desde el vecino país oriental, donde el conjunto liderado en cancha por Fernando Muslera abrochó de manera oficial su salto de categoría dentro del competitivo mapa del fútbol uruguayo.
-
-La escuadra comandada por el experimentado arquero coronó de esta forma una campaña inolvidable que venía persiguiendo con mucha intensidad, metiéndose de lleno en la conversación grande de la disciplina a nivel charrúa y desatando la locura total de sus hinchas.
-
-Fuente: ESPN</description>
-      <content:encoded>&lt;p&gt;¡Buenas, buenas, querida audiencia de Sol FM 104.9! Arrancamos este bloque deportivo con una noticia excluyente que llega desde el vecino país oriental, donde el conjunto liderado en cancha por Fernando Muslera abrochó de manera oficial su salto de categoría dentro del competitivo mapa del fútbol uruguayo.&lt;/p&gt;&lt;p&gt;La escuadra comandada por el experimentado arquero coronó de esta forma una campaña inolvidable que venía persiguiendo con mucha intensidad, metiéndose de lleno en la conversación grande de la disciplina a nivel charrúa y desatando la locura total de sus hinchas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; ESPN — &lt;a href="https://www.google.com" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_8ffdefbdec956b59.jpg" type="image/jpeg" length="104301" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_8ffdefbdec956b59.jpg" medium="image" type="image/jpeg" />
-    </item>
+    <lastBuildDate>Fri, 18 Dec 2026 22:39:19 +0000</lastBuildDate>
   </channel>
 </rss>

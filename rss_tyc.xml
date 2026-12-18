@@ -1,23 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0">
   <channel>
-    <title>TYC SPORTS</title>
+    <title>Sol FM 104.9 - TyC Sports</title>
     <link>https://solfm.ar</link>
-    <description>Noticias deportivas de TYC SPORTS.</description>
+    <description>Noticias deportivas de TyC Sports para Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 20:16:42 +0000</lastBuildDate>
-    <item>
-      <title>Deportivo Madryn vs. Colón, por el Reducido de la Primera Nacional: dónde ver en vivo, formaciones y horario</title>
-      <link>https://www.google.com</link>
-      <guid isPermaLink="false">tyc-8ffdefbdec956b595d257f0aaeefd623</guid>
-      <pubDate>Fri, 18 Dec 2026 20:17:03 +0000</pubDate>
-      <category>Deportes</category>
-      <description>Deportivo Madryn vs. Colón, por el Reducido de la Primera Nacional: dónde ver en vivo, formaciones y horario TyC Sports
-
-Fuente: TYC SPORTS</description>
-      <content:encoded>&lt;p&gt;Deportivo Madryn vs. Colón, por el Reducido de la Primera Nacional: dónde ver en vivo, formaciones y horario TyC Sports&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Fuente:&lt;/strong&gt; TYC SPORTS — &lt;a href="https://www.google.com" target="_blank" rel="noopener noreferrer"&gt;Ver nota original&lt;/a&gt;&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_8ffdefbdec956b59.jpg" type="image/jpeg" length="110331" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_8ffdefbdec956b59.jpg" medium="image" type="image/jpeg" />
-    </item>
+    <lastBuildDate>Fri, 18 Dec 2026 22:38:47 +0000</lastBuildDate>
   </channel>
 </rss>
