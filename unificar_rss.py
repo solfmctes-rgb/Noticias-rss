@@ -49,9 +49,10 @@ def es_url_valida(url: str) -> bool:
         return False
     try:
         p = urlparse(url.strip())
-        if p.scheme not in ("http", "https") or not p.netloc:
+        host = (p.netloc or "").lower()
+        if p.scheme not in ("http", "https") or not host:
             return False
-        if p.netloc.lower() in ("www.google.com", "google.com") and p.path in ("", "/"):
+        if host == "news.google.com" or (host in ("www.google.com", "google.com") and p.path in ("", "/")):
             return False
         return True
     except Exception:
@@ -127,11 +128,13 @@ def asegurar_fuente_y_enlace(item: ET.Element, nombre_fuente: str, link: str) ->
     if source_el is None:
         source_el = ET.SubElement(item, "source")
     source_el.text = nombre_fuente
-    if link:
-        source_el.attrib["url"] = link
+    source_el.attrib["url"] = link
 
     firma_texto = f"Fuente: {nombre_fuente}"
-    firma_html = f'<p><strong>Fuente:</strong> {nombre_fuente} — <a href="{link}" target="_blank" rel="noopener noreferrer">Ver nota original</a></p>'
+    firma_html = (
+        f'<p><strong>Fuente:</strong> {nombre_fuente} — '
+        f'<a href="{link}" target="_blank" rel="noopener noreferrer">Ver nota original</a></p>'
+    )
 
     desc_el = item.find("description")
     if desc_el is None:
@@ -139,14 +142,15 @@ def asegurar_fuente_y_enlace(item: ET.Element, nombre_fuente: str, link: str) ->
     desc_actual = (desc_el.text or "").strip()
     if firma_texto.lower() not in desc_actual.lower():
         sep = " — " if desc_actual else ""
-        cierre_link = f" ({link})" if link and link.lower() not in desc_actual.lower() else ""
+        cierre_link = f" ({link})" if link.lower() not in desc_actual.lower() else ""
         desc_el.text = f"{desc_actual}{sep}{firma_texto}{cierre_link}".strip()
 
     content_el = item.find(f"{{{NS_CONTENT}}}encoded")
-    if content_el is not None:
-        content_actual = (content_el.text or "").strip()
-        if firma_texto.lower() not in content_actual.lower():
-            content_el.text = f"{content_actual}\n{firma_html}".strip()
+    if content_el is None:
+        content_el = ET.SubElement(item, f"{{{NS_CONTENT}}}encoded")
+    content_actual = (content_el.text or "").strip() or f"<p>{desc_el.text}</p>"
+    if firma_texto.lower() not in content_actual.lower():
+        content_el.text = f"{content_actual}\n{firma_html}".strip()
 
 
 def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
