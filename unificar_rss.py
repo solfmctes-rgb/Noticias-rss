@@ -10,25 +10,25 @@ import feedparser
 import requests
 
 ARCHIVO_SALIDA = "rss_general.xml"
-MAX_NOTICIAS_TOTAL = 36
+MAX_NOTICIAS_TOTAL = 24
 ARCHIVO_BASE = "rss_policiales.xml"
 
-# (archivo_xml, categoria_normalizada, cupo_maximo_por_fuente)
+# Fuentes locales (sin Municipalidad ni Gobierno)
 FUENTES_LOCALES = [
-    ("rss_infobae.xml", "Actualidad", 8),
-    ("rss_politica.xml", "Política", 6),
-    ("rss_policiales.xml", "Policía", 6),
-    ("rss_actualidad_tec.xml", "Tecnología", 5),
-    ("rss_ole.xml", "Deportes", 5),
-    ("rss_tyc.xml", "Deportes", 5),
-    ("rss_espn.xml", "Deportes", 5),
-    ("rss_clarin_espectaculos.xml", "Espectáculos", 5),
-    ("rss_clarin_tecnologia.xml", "Tecnología", 5),
+    ("rss_infobae.xml", "Actualidad", 6),
+    ("rss_politica.xml", "Política", 5),
+    ("rss_policiales.xml", "Policía", 5),
+    ("rss_actualidad_tec.xml", "Tecnología", 4),
+    ("rss_ole.xml", "Deportes", 4),
+    ("rss_tyc.xml", "Deportes", 4),
+    ("rss_espn.xml", "Deportes", 4),
+    ("rss_clarin_espectaculos.xml", "Espectáculos", 4),
+    ("rss_clarin_tecnologia.xml", "Tecnología", 4),
 ]
 
 FEED_LA_NACION = "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"
 INCLUIR_LA_NACION = True
-LIMITE_LA_NACION = 6
+LIMITE_LA_NACION = 5
 
 HEADERS_WEB = {
     "User-Agent": (
@@ -74,12 +74,6 @@ def normalizar_item_xml(
     dt_pub = parsear_fecha((nodo_item.findtext("pubDate") or "").strip())
     desc = limpiar_texto(nodo_item.findtext("description") or "") or titulo
 
-    ns = {
-        "content": "http://purl.org/rss/1.0/modules/content/",
-        "media": "http://search.yahoo.com/mrss/",
-    }
-    content_enc = (nodo_item.findtext("content:encoded", namespaces=ns) or "").strip()
-
     img_url = ""
     img_len = "100000"
     enclosure = nodo_item.find("enclosure")
@@ -89,6 +83,7 @@ def normalizar_item_xml(
             img_url = posible_url
             img_len = (enclosure.attrib.get("length") or "100000").strip()
 
+    ns = {"media": "http://search.yahoo.com/mrss/"}
     if not img_url:
         media_c = nodo_item.find("media:content", namespaces=ns)
         if media_c is not None:
@@ -105,12 +100,7 @@ def normalizar_item_xml(
     guid_el.text = f"solfm-{huella}"
     ET.SubElement(nuevo, "pubDate").text = format_datetime(dt_pub)
     ET.SubElement(nuevo, "category").text = categoria
-    ET.SubElement(nuevo, "description").text = desc[:1200]
-
-    if content_enc:
-        ET.SubElement(
-            nuevo, "{http://purl.org/rss/1.0/modules/content/}encoded"
-        ).text = content_enc
+    ET.SubElement(nuevo, "description").text = desc[:800]
 
     if img_url:
         ET.SubElement(
@@ -191,18 +181,7 @@ def recolectar_la_nacion() -> list[tuple[datetime, str, ET.Element]]:
             guid_el.text = f"solfm-{huella}"
             ET.SubElement(item_el, "pubDate").text = format_datetime(dt_pub)
             ET.SubElement(item_el, "category").text = "Actualidad"
-            ET.SubElement(item_el, "description").text = resumen[:1200]
-
-            enlace_seg = html.escape(enlace, quote=True)
-            resumen_seg = html.escape(resumen)
-            ET.SubElement(
-                item_el, "{http://purl.org/rss/1.0/modules/content/}encoded"
-            ).text = (
-                f"<p>{resumen_seg}</p>"
-                f'<p><strong>Fuente:</strong> La Nación — '
-                f'<a href="{enlace_seg}" target="_blank" rel="noopener noreferrer">'
-                f"Ver nota original</a></p>"
-            )
+            ET.SubElement(item_el, "description").text = resumen[:800]
 
             if img_url.startswith(("http://", "https://")):
                 ET.SubElement(
@@ -244,32 +223,16 @@ def construir_rss_unificado():
     vistos_link = set()
     vistos_titulo = set()
     seleccionados = []
-    todos_ordenados = sorted(todos, key=lambda x: x[0], reverse=True)
 
-    categorias_vistas = set()
-    for _, clave_link, nodo in todos_ordenados:
-        cat = (nodo.findtext("category") or "").strip()
+    for _, clave_link, nodo in sorted(todos, key=lambda x: x[0], reverse=True):
         titulo_clave = (nodo.findtext("title") or "").strip().lower()
         if clave_link in vistos_link or titulo_clave in vistos_titulo:
             continue
-        if cat not in categorias_vistas:
-            categorias_vistas.add(cat)
-            vistos_link.add(clave_link)
-            vistos_titulo.add(titulo_clave)
-            seleccionados.append(nodo)
-            if len(seleccionados) >= MAX_NOTICIAS_TOTAL:
-                break
-
-    if len(seleccionados) < MAX_NOTICIAS_TOTAL:
-        for _, clave_link, nodo in todos_ordenados:
-            titulo_clave = (nodo.findtext("title") or "").strip().lower()
-            if clave_link in vistos_link or titulo_clave in vistos_titulo:
-                continue
-            vistos_link.add(clave_link)
-            vistos_titulo.add(titulo_clave)
-            seleccionados.append(nodo)
-            if len(seleccionados) >= MAX_NOTICIAS_TOTAL:
-                break
+        vistos_link.add(clave_link)
+        vistos_titulo.add(titulo_clave)
+        seleccionados.append(nodo)
+        if len(seleccionados) >= MAX_NOTICIAS_TOTAL:
+            break
 
     for viejo in list(channel_base.findall("item")):
         channel_base.remove(viejo)
