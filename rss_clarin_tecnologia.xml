@@ -5,12 +5,33 @@
     <link>https://solfm.ar</link>
     <description>Noticias de Tecnología de CLARIN.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:39:16 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:40:57 +0000</lastBuildDate>
+    <item>
+      <title>La UTN sufrió un ciberataque de ransomware: restauró sus sistemas centrales con copias de seguridad en cintas magnéticas</title>
+      <link>https://www.clarin.com/tecnologia/utn-sufrio-ciberataque-ransomware-restauro-sistemas-centrales-copias-seguridad-cintas-magneticas_0_XCAcfiYYVR.html</link>
+      <guid isPermaLink="false">clarin-tec-96375b07eaa9c7584c9f80534bcee76d</guid>
+      <pubDate>Fri, 18 Dec 2026 15:41:01 +0000</pubDate>
+      <category>Tecnología</category>
+      <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
+
+La Universidad Tecnológica Nacional ( UTN ) informó que un ciberataque afectó los sistemas centrales de su Rectorado. Clarín confirmó que fue un ransomware que cifró incluso los backups accesibles desde la red, por lo que la universidad recurrió a las copias en cintas magnéticas que quedaron intactas para reactivar de manera paulatina los servicios a comienzos de esta semana.
+
+El ransomware cifra archivos y bases de datos para impedir el acceso a la información y puede dejar sistemas fuera de servicio. Si los equipos de sistemas cuentan con copias de seguridad ( backups ), pueden recuperar los datos y restablecer los servicios, un proceso que puede demorar. Pero la mayoría de los grupos que realizan estos ataques copian archivos y amenazan con publicarlos como parte de la extorsión: en el caso de la UTN, todavía se desconoce si los atacantes se llevaron información y, de haberlo hecho, qué tipo de datos podrían haber obtenido.
+
+Parte del trabajo cotidiano de las 30 facultades regionales de la UTN depende de sistemas que administra el Rectorado. Para resolver un trámite, por ejemplo, el personal de una sede puede necesitar consultar el legajo de un estudiante o actualizar un registro administrativo. Cuando el servicio central queda fuera de línea, esas gestiones pueden quedar pendientes hasta que se recupere el acceso o se habilite una vía alternativa.
+
+Las cintas magnéticas llevan décadas en los centros de datos y todavía se usan para guardar copias de seguridad y conservar archivos a largo plazo. La tecnología se sigue renovando, como los cartuchos de la generación LTO-10, que ya se comercializan, pueden almacenar hasta 40 terabytes de datos sin compresión.
+
+Ver nota original: https://www.clarin.com/tecnologia/utn-sufrio-ciberataque-ransomware-restauro-sistemas-centrales-copias-seguridad-cintas-magneticas_0_XCAcfiYYVR.html</description>
+      <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;La Universidad Tecnológica Nacional ( UTN ) informó que un ciberataque afectó los sistemas centrales de su Rectorado. Clarín confirmó que fue un ransomware que cifró incluso los backups accesibles desde la red, por lo que la universidad recurrió a las copias en cintas magnéticas que quedaron intactas para reactivar de manera paulatina los servicios a comienzos de esta semana.&lt;/p&gt;&lt;p&gt;El ransomware cifra archivos y bases de datos para impedir el acceso a la información y puede dejar sistemas fuera de servicio. Si los equipos de sistemas cuentan con copias de seguridad ( backups ), pueden recuperar los datos y restablecer los servicios, un proceso que puede demorar. Pero la mayoría de los grupos que realizan estos ataques copian archivos y amenazan con publicarlos como parte de la extorsión: en el caso de la UTN, todavía se desconoce si los atacantes se llevaron información y, de haberlo hecho, qué tipo de datos podrían haber obtenido.&lt;/p&gt;&lt;p&gt;Parte del trabajo cotidiano de las 30 facultades regionales de la UTN depende de sistemas que administra el Rectorado. Para resolver un trámite, por ejemplo, el personal de una sede puede necesitar consultar el legajo de un estudiante o actualizar un registro administrativo. Cuando el servicio central queda fuera de línea, esas gestiones pueden quedar pendientes hasta que se recupere el acceso o se habilite una vía alternativa.&lt;/p&gt;&lt;p&gt;Las cintas magnéticas llevan décadas en los centros de datos y todavía se usan para guardar copias de seguridad y conservar archivos a largo plazo. La tecnología se sigue renovando, como los cartuchos de la generación LTO-10, que ya se comercializan, pueden almacenar hasta 40 terabytes de datos sin compresión.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/utn-sufrio-ciberataque-ransomware-restauro-sistemas-centrales-copias-seguridad-cintas-magneticas_0_XCAcfiYYVR.html&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_96375b07eaa9c758.jpg" type="image/jpeg" length="108731" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_96375b07eaa9c758.jpg" medium="image" type="image/jpeg" />
+    </item>
     <item>
       <title>“Un producto muerto”: la millonaria apuesta de Apple que va camino a convertirse en un fracaso histórico</title>
       <link>https://www.clarin.com/tecnologia/producto-muerto-millonaria-apuesta-apple-va-camino-convertirse-fracaso-historico_0_Y53kIJC4UI.html</link>
       <guid isPermaLink="false">clarin-tec-0b8caf01f80d312eb8274236eda51954</guid>
-      <pubDate>Fri, 18 Dec 2026 12:39:20 +0000</pubDate>
+      <pubDate>Fri, 18 Dec 2026 15:41:06 +0000</pubDate>
       <category>Tecnología</category>
       <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
@@ -31,7 +52,7 @@ Ver nota original: https://www.clarin.com/tecnologia/producto-muerto-millonaria-
       <title>Demandan a Mercado Libre para que explique qué datos usa para otorgar créditos y fijar las tasas</title>
       <link>https://www.clarin.com/tecnologia/demandan-mercado-libre-explique-datos-usa-otorgar-creditos-fijar-tasas_0_HcbgV9M1H2.html</link>
       <guid isPermaLink="false">clarin-tec-8b1799ac917a2026f1625ed67f65d5e8</guid>
-      <pubDate>Fri, 18 Dec 2026 12:39:25 +0000</pubDate>
+      <pubDate>Fri, 18 Dec 2026 15:41:11 +0000</pubDate>
       <category>Tecnología</category>
       <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
@@ -52,7 +73,7 @@ Ver nota original: https://www.clarin.com/tecnologia/demandan-mercado-libre-expl
       <title>"Están jugando a la ruleta rusa con nuestras vidas": cuatro gobernaciones de Estados Unidos demandan a empresas de IA</title>
       <link>https://www.clarin.com/tecnologia/jugando-ruleta-rusa-vidas-gobernaciones-estados-unidos-demandan-empresas-ia-piden-pausar-modelos-avanzados_0_WBdOjylkxg.html</link>
       <guid isPermaLink="false">clarin-tec-a8e513b0fe820840ebf48ff39039bbb3</guid>
-      <pubDate>Fri, 18 Dec 2026 12:39:30 +0000</pubDate>
+      <pubDate>Fri, 18 Dec 2026 15:41:15 +0000</pubDate>
       <category>Tecnología</category>
       <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
 
@@ -68,27 +89,6 @@ Ver nota original: https://www.clarin.com/tecnologia/jugando-ruleta-rusa-vidas-g
       <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;Una coalición de fiscales de cuatro estados de Estados Unidos presentó este miércoles una demanda contra las principales empresas de tecnología de su país y de China , para exigir que pausen el avance de sus principales modelos de Inteligencia Artificial y los sometan a evaluaciones independientes, agitando los riesgos a la seguridad que pueden traer.&lt;/p&gt;&lt;p&gt;En un escrito presentado ante un tribunal federal de Providence, Rhode Island, los fiscales acusaron a esas empresas de competir para "desarrollar sistemas de IA cada vez más potentes sin garantizar que los modelos sean seguros y estén sujetos al control humano".&lt;/p&gt;&lt;p&gt;"Las demandadas están jugando a la ruleta rusa con la vida de todos los habitantes de cada uno de nuestros estados", afirmaron los fiscales de Rhode Island, Nuevo México, Kentucky y Nuevo Hampshire.&lt;/p&gt;&lt;p&gt;Entre las empresas implicadas aparecen OpenAI (ChatGPT), Anthropic (Claude), Google (Gemini), Meta (Facebook) y SpaceX (Grok), y las chinas DeepSeek, Alibaba, Moonshot AI y Z.ai.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/jugando-ruleta-rusa-vidas-gobernaciones-estados-unidos-demandan-empresas-ia-piden-pausar-modelos-avanzados_0_WBdOjylkxg.html&lt;/p&gt;</content:encoded>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_a8e513b0fe820840.jpg" type="image/jpeg" length="94644" />
       <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_a8e513b0fe820840.jpg" medium="image" type="image/jpeg" />
-    </item>
-    <item>
-      <title>De Excel a Word: cómo evitar que la inteligencia artificial exponga información sensible en el trabajo</title>
-      <link>https://www.clarin.com/tecnologia/excel-word-evitar-inteligencia-artificial-exponga-informacion-sensible-trabajo_0_SekIrPJC5v.html</link>
-      <guid isPermaLink="false">clarin-tec-e2e20e9b1454ff52e1d25c3c1925f5a2</guid>
-      <pubDate>Fri, 18 Dec 2026 12:39:34 +0000</pubDate>
-      <category>Tecnología</category>
-      <description>Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.
-
-Aunque tengan sistemas robustos y desarrollados a medidad, el centro de operaciones de las empresas siguen siendo los programas de oficina de Microsoft. Y también en muchos casos los de Google. Finanzas cierra el trimestre en Excel, Ventas envía propuestas por Outlook o Gmail, Recursos Humanos integra talento en Teams y Legal guarda sus contratos en SharePoint. Además, los empleados suelen escribir sus notas en Word o Google Docs.
-
-Para los agentes de Inteligencia Artificial (IA) que ya habitan los sistemas, todo lo que está allí no son más que datos, y en muchos casos no logran discriminar entre los datos sensibles de los que no lo son.
-
-Con todo, mucho de lo que se vuelca a diario en esos mails o planillas de cálculos pueden ir a parar a la IA, y está los puede hacer públicos.
-
-“ El 90% de los datos son no estructurados, son archivos, mails. Las empresas viven así. Es parte del día a día. No hay control sobre un adjunto que yo te mando a vos, si ese dato es sensible o no. Y además, sabés que como empresa vos le abrís la puerta de tu organización a estos agentes. Entonces tenés que cuidar a qué datos accede”, explicó a Clarín Andrés de Beitia, Señor Director, Inside Sales de Veeam.
-
-Ver nota original: https://www.clarin.com/tecnologia/excel-word-evitar-inteligencia-artificial-exponga-informacion-sensible-trabajo_0_SekIrPJC5v.html</description>
-      <content:encoded>&lt;p&gt;Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador.&lt;/p&gt;&lt;p&gt;Aunque tengan sistemas robustos y desarrollados a medidad, el centro de operaciones de las empresas siguen siendo los programas de oficina de Microsoft. Y también en muchos casos los de Google. Finanzas cierra el trimestre en Excel, Ventas envía propuestas por Outlook o Gmail, Recursos Humanos integra talento en Teams y Legal guarda sus contratos en SharePoint. Además, los empleados suelen escribir sus notas en Word o Google Docs.&lt;/p&gt;&lt;p&gt;Para los agentes de Inteligencia Artificial (IA) que ya habitan los sistemas, todo lo que está allí no son más que datos, y en muchos casos no logran discriminar entre los datos sensibles de los que no lo son.&lt;/p&gt;&lt;p&gt;Con todo, mucho de lo que se vuelca a diario en esos mails o planillas de cálculos pueden ir a parar a la IA, y está los puede hacer públicos.&lt;/p&gt;&lt;p&gt;“ El 90% de los datos son no estructurados, son archivos, mails. Las empresas viven así. Es parte del día a día. No hay control sobre un adjunto que yo te mando a vos, si ese dato es sensible o no. Y además, sabés que como empresa vos le abrís la puerta de tu organización a estos agentes. Entonces tenés que cuidar a qué datos accede”, explicó a Clarín Andrés de Beitia, Señor Director, Inside Sales de Veeam.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.clarin.com/tecnologia/excel-word-evitar-inteligencia-artificial-exponga-informacion-sensible-trabajo_0_SekIrPJC5v.html&lt;/p&gt;</content:encoded>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_e2e20e9b1454ff52.jpg" type="image/jpeg" length="193702" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/clarin-tec_e2e20e9b1454ff52.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>
