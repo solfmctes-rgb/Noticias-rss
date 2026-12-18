@@ -43,6 +43,8 @@ ET.register_namespace("content", NS_CONTENT)
 ET.register_namespace("media", NS_MEDIA)
 ET.register_namespace("dc", NS_DC)
 
+FRASE_CLARIN_JS = "Para disfrutar los contenidos de Clarín es necesario que actives JavaScript en tu navegador."
+
 
 def es_url_valida(url: str) -> bool:
     if not url:
@@ -73,10 +75,11 @@ def normalizar_xml(raw: bytes) -> bytes:
 def limpiar_html_pesado(texto: str) -> str:
     if not texto:
         return ""
+    limpio = texto.replace(FRASE_CLARIN_JS, "")
     limpio = re.sub(
         r"<blockquote[^>]*class=[\"'][^\"']*instagram-media[^\"']*[\"'][^>]*>.*?</blockquote>",
         "",
-        texto,
+        limpio,
         flags=re.IGNORECASE | re.DOTALL,
     )
     limpio = re.sub(
@@ -93,7 +96,7 @@ def limpiar_html_pesado(texto: str) -> str:
     )
     limpio = re.sub(r'\s+style="[^"]*"', "", limpio, flags=re.IGNORECASE)
     limpio = re.sub(r"\s+style='[^']*'", "", limpio, flags=re.IGNORECASE)
-    return limpio.strip()
+    return re.sub(r"\s+", " ", limpio).strip()
 
 
 def limpiar_xmlns_en_nodo(nodo: ET.Element) -> None:
@@ -123,40 +126,15 @@ def quitar_xmlns_duplicados(xml_bytes: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
-def asegurar_fuente_y_enlace(item: ET.Element, nombre_fuente: str, link: str) -> None:
-    source_el = item.find("source")
-    if source_el is None:
-        source_el = ET.SubElement(item, "source")
-    source_el.text = nombre_fuente
-    source_el.attrib["url"] = link
-
-    firma_texto = f"Fuente: {nombre_fuente}"
-    firma_html = (
-        f'<p><strong>Fuente:</strong> {nombre_fuente} — '
-        f'<a href="{link}" target="_blank" rel="noopener noreferrer">Ver nota original</a></p>'
-    )
-
-    desc_el = item.find("description")
-    if desc_el is None:
-        desc_el = ET.SubElement(item, "description")
-    desc_actual = (desc_el.text or "").strip()
-    if firma_texto.lower() not in desc_actual.lower():
-        sep = " — " if desc_actual else ""
-        cierre_link = f" ({link})" if link.lower() not in desc_actual.lower() else ""
-        desc_el.text = f"{desc_actual}{sep}{firma_texto}{cierre_link}".strip()
-
-    content_el = item.find(f"{{{NS_CONTENT}}}encoded")
-    if content_el is None:
-        content_el = ET.SubElement(item, f"{{{NS_CONTENT}}}encoded")
-    content_actual = (content_el.text or "").strip() or f"<p>{desc_el.text}</p>"
-    if firma_texto.lower() not in content_actual.lower():
-        content_el.text = f"{content_actual}\n{firma_html}".strip()
-
-
 def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
     item = copy.deepcopy(item_orig)
     limpiar_xmlns_en_nodo(item)
     link = (item.findtext("link") or "").strip()
+
+    # Quitar content:encoded duplicado para aliviar el parser PHP
+    content_el = item.find(f"{{{NS_CONTENT}}}encoded")
+    if content_el is not None:
+        item.remove(content_el)
 
     guid_el = item.find("guid")
     if guid_el is None or not (guid_el.text or "").strip():
@@ -164,15 +142,23 @@ def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
         guid_el = ET.SubElement(item, "guid", {"isPermaLink": "false"})
         guid_el.text = f"solfm-{huella}"
 
-    content_el = item.find(f"{{{NS_CONTENT}}}encoded")
-    if content_el is not None and content_el.text:
-        content_el.text = limpiar_html_pesado(content_el.text)
+    source_el = item.find("source")
+    if source_el is None:
+        source_el = ET.SubElement(item, "source")
+    source_el.text = nombre_fuente
+    if link:
+        source_el.attrib["url"] = link
 
     desc_el = item.find("description")
-    if desc_el is not None and desc_el.text:
-        desc_el.text = limpiar_html_pesado(desc_el.text)
-
-    asegurar_fuente_y_enlace(item, nombre_fuente, link)
+    if desc_el is None:
+        desc_el = ET.SubElement(item, "description")
+    desc_txt = limpiar_html_pesado(desc_el.text or "")
+    firma = f"Fuente: {nombre_fuente}"
+    if firma.lower() not in desc_txt.lower():
+        sep = " — " if desc_txt else ""
+        cierre = f" ({link})" if link and link.lower() not in desc_txt.lower() else ""
+        desc_txt = f"{desc_txt}{sep}{firma}{cierre}".strip()
+    desc_el.text = desc_txt
 
     for enc in item.findall("enclosure"):
         length_val = (enc.attrib.get("length") or "").strip()
@@ -273,14 +259,14 @@ def construir_feeds() -> None:
         "Sol FM 104.9 - Generales, Política, Policiales y Deportes",
         "Feed 1 alternado de Sol FM 104.9.",
         FUENTES_FEED_1,
-        12,
+        6,
     )
     generar_feed(
         "rss_general_2.xml",
         "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología",
         "Feed 2 alternado de Sol FM 104.9.",
         FUENTES_FEED_2,
-        12,
+        6,
     )
 
 
