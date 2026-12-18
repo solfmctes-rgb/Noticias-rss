@@ -55,8 +55,13 @@ jobs:
           git add -A
           if ! git diff --staged --quiet; then
             git commit -m "Actualizar feeds RSS automáticamente"
-            git pull --rebase origin main
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin main; then
+                break
+              fi
+              sleep 3
+            done
           else
             echo "Sin cambios en los archivos RSS."
           fi
