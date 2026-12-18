@@ -1,29 +1,27 @@
+import copy
 import hashlib
-import html
 import re
 from datetime import datetime, timezone
-from email.utils import format_datetime, parsedate_to_datetime
-from urllib.parse import urlparse
+from email.utils import format_datetime
 import xml.etree.ElementTree as ET
 
-import feedparser
 import requests
 
 ARCHIVO_SALIDA = "rss_general.xml"
-MAX_NOTICIAS_TOTAL = 30
-TIMEOUT_SEG = 20
+MAX_NOTICIAS_TOTAL = 15
+TIMEOUT_SEG = 25
 
 FUENTES_RSS = [
-    ("La Nación", "Actualidad", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml", 6),
-    ("Policiales", "Policía", "https://solfmctes-rgb.github.io/Noticias-rss/rss_policiales.xml", 5),
-    ("Política", "Política", "https://solfmctes-rgb.github.io/Noticias-rss/rss_politica.xml", 5),
-    ("Olé", "Deportes", "https://solfmctes-rgb.github.io/Noticias-rss/rss_ole.xml", 4),
-    ("TyC Sports", "Deportes", "https://solfmctes-rgb.github.io/Noticias-rss/rss_tyc.xml", 4),
-    ("ESPN", "Deportes", "https://solfmctes-rgb.github.io/Noticias-rss/rss_espn.xml", 4),
-    ("Infobae", "Actualidad", "https://solfmctes-rgb.github.io/Noticias-rss/rss_infobae.xml", 5),
-    ("Clarín - Espectáculos", "Espectáculos", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_espectaculos.xml", 4),
-    ("Clarín - Tecnología", "Tecnología", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_tecnologia.xml", 4),
-    ("Actualidad y Tec", "Tecnología", "https://solfmctes-rgb.github.io/Noticias-rss/rss_actualidad_tec.xml", 4),
+    ("La Nación", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"),
+    ("Policiales", "https://solfmctes-rgb.github.io/Noticias-rss/rss_policiales.xml"),
+    ("Política", "https://solfmctes-rgb.github.io/Noticias-rss/rss_politica.xml"),
+    ("Olé", "https://solfmctes-rgb.github.io/Noticias-rss/rss_ole.xml"),
+    ("TyC Sports", "https://solfmctes-rgb.github.io/Noticias-rss/rss_tyc.xml"),
+    ("ESPN", "https://solfmctes-rgb.github.io/Noticias-rss/rss_espn.xml"),
+    ("Infobae", "https://solfmctes-rgb.github.io/Noticias-rss/rss_infobae.xml"),
+    ("Clarín - Espectáculos", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_espectaculos.xml"),
+    ("Clarín - Tecnología", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_tecnologia.xml"),
+    ("Actualidad y Tec", "https://solfmctes-rgb.github.io/Noticias-rss/rss_actualidad_tec.xml"),
 ]
 
 HEADERS = {
@@ -35,185 +33,109 @@ HEADERS = {
     "Accept-Language": "es-AR,es;q=0.9",
 }
 
+NS_CONTENT = "http://purl.org/rss/1.0/modules/content/"
+NS_MEDIA = "http://search.yahoo.com/mrss/"
+NS_DC = "http://purl.org/dc/elements/1.1/"
 
-def es_url_valida(url: str) -> bool:
-    if not url:
-        return False
-    try:
-        p = urlparse(url.strip())
-        return p.scheme in ("http", "https") and bool(p.netloc)
-    except Exception:
-        return False
+ET.register_namespace("content", NS_CONTENT)
+ET.register_namespace("media", NS_MEDIA)
+ET.register_namespace("dc", NS_DC)
 
 
-def limpiar_texto(texto: str, max_len: int = 600) -> str:
-    if not texto:
-        return ""
-    sin_tags = re.sub(r"<[^>]+>", " ", str(texto))
-    limpio = html.unescape(sin_tags)
-    # Quita caracteres de control inválidos en XML 1.0
-    limpio = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", limpio)
-    limpio = re.sub(r"\s+", " ", limpio).strip()
-    if max_len and len(limpio) > max_len:
-        limpio = limpio[: max_len - 1].rsplit(" ", 1)[0].strip() + "…"
-    return limpio
+def normalizar_xml(raw: bytes) -> bytes:
+    texto = raw.decode("utf-8", errors="replace")
+    texto = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", texto)
+    texto = re.sub(
+        r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)",
+        "&amp;",
+        texto,
+    )
+    return texto.encode("utf-8")
 
 
-def parsear_fecha(valor: str) -> datetime:
-    if valor:
-        try:
-            dt = parsedate_to_datetime(str(valor).strip())
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            return dt.astimezone(timezone.utc)
-        except Exception:
-            pass
-    return datetime.now(timezone.utc)
+def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
+    item = copy.deepcopy(item_orig)
+    link = (item.findtext("link") or "").strip()
+
+    guid_el = item.find("guid")
+    if guid_el is None or not (guid_el.text or "").strip():
+        huella = hashlib.md5(f"{nombre_fuente}|{link}".encode("utf-8")).hexdigest()[:16]
+        guid_el = ET.SubElement(item, "guid", {"isPermaLink": "false"})
+        guid_el.text = f"solfm-{huella}"
+
+    desc_el = item.find("description")
+    content_el = item.find(f"{{{NS_CONTENT}}}encoded")
+    tiene_fuente_en_content = bool(
+        content_el is not None and content_el.text and "fuente" in content_el.text.lower()
+    )
+
+    if desc_el is not None and desc_el.text and not tiene_fuente_en_content:
+        desc_txt = desc_el.text.strip()
+        if "fuente:" not in desc_txt.lower() and nombre_fuente.lower() not in desc_txt.lower():
+            desc_el.text = f"{desc_txt} — Fuente: {nombre_fuente}"
+
+    return item
 
 
-def extraer_imagen(entrada: dict) -> str:
-    for enc in entrada.get("enclosures") or []:
-        href = (enc.get("href") or enc.get("url") or "").strip()
-        if es_url_valida(href):
-            return href
-    for mc in entrada.get("media_content") or []:
-        url = (mc.get("url") or "").strip()
-        if es_url_valida(url):
-            return url
-    for mt in entrada.get("media_thumbnail") or []:
-        url = (mt.get("url") or "").strip()
-        if es_url_valida(url):
-            return url
-    return ""
+def obtener_items(nombre: str, url: str) -> list[ET.Element]:
+    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
+    resp.raise_for_status()
+    root = ET.fromstring(normalizar_xml(resp.content))
+    items_raw = root.findall("./channel/item") or root.findall(".//item")
+    return [preparar_item(item, nombre) for item in items_raw if (item.findtext("title") or "").strip()]
 
 
-def descargar_fuente(nombre: str, categoria: str, url: str, cupo: int) -> list[dict]:
-    items = []
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
-        resp.raise_for_status()
-        parsed = feedparser.parse(resp.content)
+def intercalar_alternado(colas: list[list[ET.Element]], limite: int) -> list[ET.Element]:
+    vistos_link = set()
+    vistos_titulo = set()
+    salida = []
 
-        if getattr(parsed, "bozo", 0) and not parsed.entries:
-            print(f"[Aviso] {nombre}: XML no legible ({getattr(parsed, 'bozo_exception', '')})")
-            return items
-
-        tomados = 0
-        for entrada in parsed.entries:
-            titulo = limpiar_texto(entrada.get("title", ""), max_len=220)
-            link = (entrada.get("link") or "").strip()
-            if not titulo or not es_url_valida(link):
+    max_len = max((len(c) for c in colas), default=0)
+    for i in range(max_len):
+        for cola in colas:
+            if i >= len(cola):
                 continue
-
-            resumen = limpiar_texto(
-                entrada.get("summary") or entrada.get("description") or titulo,
-                max_len=550,
-            )
-            fecha_raw = entrada.get("published") or entrada.get("updated") or ""
-            dt_pub = parsear_fecha(fecha_raw)
-            img = extraer_imagen(entrada)
-
-            items.append(
-                {
-                    "fuente": nombre,
-                    "categoria": categoria,
-                    "titulo": titulo,
-                    "link": link,
-                    "resumen": resumen,
-                    "dt": dt_pub,
-                    "pubDate": format_datetime(dt_pub),
-                    "img": img,
-                }
-            )
-            tomados += 1
-            if tomados >= cupo:
-                break
-
-        print(f"[OK] {nombre}: {tomados} noticias")
-    except Exception as e:
-        print(f"[Error] {nombre} ({url}): {e}")
-    return items
+            item = cola[i]
+            link = (item.findtext("link") or "").strip().lower()
+            titulo = re.sub(r"\W+", "", (item.findtext("title") or "").strip().lower())
+            if (link and link in vistos_link) or (titulo and titulo in vistos_titulo):
+                continue
+            if link:
+                vistos_link.add(link)
+            if titulo:
+                vistos_titulo.add(titulo)
+            salida.append(item)
+            if len(salida) >= limite:
+                return salida
+    return salida
 
 
 def construir_rss_unificado() -> None:
-    recolectadas = []
-    for nombre, categoria, url, cupo in FUENTES_RSS:
-        recolectadas.extend(descargar_fuente(nombre, categoria, url, cupo))
+    colas = [obtener_items(nombre, url) for nombre, url in FUENTES_RSS]
+    items_finales = intercalar_alternado(colas, MAX_NOTICIAS_TOTAL)
 
-    if not recolectadas:
-        print("[Abortado] No se pudo obtener ninguna noticia; se conserva el XML anterior.")
-        return
-
-    # Deduplicar por enlace y título normalizado
-    vistos_link = set()
-    vistos_titulo = set()
-    unicas = []
-    for it in sorted(recolectadas, key=lambda x: x["dt"], reverse=True):
-        key_link = it["link"].lower()
-        key_tit = re.sub(r"\W+", "", it["titulo"].lower())
-        if key_link in vistos_link or (key_tit and key_tit in vistos_titulo):
-            continue
-        vistos_link.add(key_link)
-        if key_tit:
-            vistos_titulo.add(key_tit)
-        unicas.append(it)
-
-    # Balancear categorías primero y luego completar por fecha
-    finales = []
-    cats_vistas = set()
-    for it in unicas:
-        if it["categoria"] not in cats_vistas:
-            cats_vistas.add(it["categoria"])
-            finales.append(it)
-            if len(finales) >= MAX_NOTICIAS_TOTAL:
-                break
-
-    if len(finales) < MAX_NOTICIAS_TOTAL:
-        ids_ya = {x["link"].lower() for x in finales}
-        for it in unicas:
-            if it["link"].lower() in ids_ya:
-                continue
-            finales.append(it)
-            ids_ya.add(it["link"].lower())
-            if len(finales) >= MAX_NOTICIAS_TOTAL:
-                break
-
-    rss = ET.Element("rss", {"version": "2.0"})
+    rss = ET.Element(
+        "rss",
+        {
+            "version": "2.0",
+            "xmlns:content": NS_CONTENT,
+            "xmlns:media": NS_MEDIA,
+            "xmlns:dc": NS_DC,
+        },
+    )
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Noticias Unificadas"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
-    ET.SubElement(channel, "description").text = "Feed unificado de Sol FM 104.9."
+    ET.SubElement(channel, "description").text = "Feed unificado alternado de Sol FM 104.9."
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
-    for it in finales:
-        guid_hash = hashlib.md5(it["link"].encode("utf-8")).hexdigest()[:16]
-        item_el = ET.SubElement(channel, "item")
-        ET.SubElement(item_el, "title").text = it["titulo"]
-        ET.SubElement(item_el, "link").text = it["link"]
-        guid_el = ET.SubElement(item_el, "guid", {"isPermaLink": "false"})
-        guid_el.text = f"solfm-{guid_hash}"
-        ET.SubElement(item_el, "pubDate").text = it["pubDate"]
-        ET.SubElement(item_el, "category").text = it["categoria"]
-        ET.SubElement(item_el, "description").text = f"{it['resumen']} — Fuente: {it['fuente']}"
-        if it["img"]:
-            ET.SubElement(
-                item_el,
-                "enclosure",
-                {"url": it["img"], "type": "image/jpeg", "length": "100000"},
-            )
+    for item in items_finales:
+        channel.append(item)
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
-
-    # Validar parseo XML antes de escribir en disco
-    xml_bytes = ET.tostring(rss, encoding="utf-8", xml_declaration=True)
-    ET.fromstring(xml_bytes)
-
-    with open(ARCHIVO_SALIDA, "wb") as f:
-        f.write(xml_bytes)
-
-    print(f"[Listo] {ARCHIVO_SALIDA} generado y validado con {len(finales)} noticias.")
+    tree.write(ARCHIVO_SALIDA, encoding="utf-8", xml_declaration=True)
 
 
 if __name__ == "__main__":
