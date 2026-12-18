@@ -3,12 +3,13 @@ import hashlib
 import re
 from datetime import datetime, timezone
 from email.utils import format_datetime
+from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 import requests
 
 ARCHIVO_SALIDA = "rss_general.xml"
-MAX_NOTICIAS_TOTAL = 15
+MAX_NOTICIAS_TOTAL = 20
 TIMEOUT_SEG = 25
 
 FUENTES_RSS = [
@@ -42,6 +43,16 @@ ET.register_namespace("media", NS_MEDIA)
 ET.register_namespace("dc", NS_DC)
 
 
+def es_url_valida(url: str) -> bool:
+    if not url:
+        return False
+    try:
+        p = urlparse(url.strip())
+        return p.scheme in ("http", "https") and bool(p.netloc)
+    except Exception:
+        return False
+
+
 def normalizar_xml(raw: bytes) -> bytes:
     texto = raw.decode("utf-8", errors="replace")
     texto = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", texto)
@@ -53,8 +64,36 @@ def normalizar_xml(raw: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
+def quitar_xmlns_duplicados(xml_bytes: bytes) -> bytes:
+    texto = xml_bytes.decode("utf-8", errors="replace")
+
+    def _limpiar_tag(match: re.Match) -> str:
+        tag = match.group(0)
+        vistos = set()
+
+        def _dedup_ns(m: re.Match) -> str:
+            attr = m.group(1)
+            if attr in vistos:
+                return ""
+            vistos.add(attr)
+            return m.group(0)
+
+        return re.sub(r'\s+(xmlns(?::[A-Za-z0-9_-]+)?)="[^"]*"', _dedup_ns, tag)
+
+    texto = re.sub(r"<[A-Za-z0-9:_-]+(?:\s+[^<>]+)?>", _limpiar_tag, texto)
+    return texto.encode("utf-8")
+
+
+def limpiar_atributos_xmlns_en_nodo(nodo: ET.Element) -> None:
+    for elem in nodo.iter():
+        for key in list(elem.attrib.keys()):
+            if key == "xmlns" or key.startswith("xmlns:"):
+                del elem.attrib[key]
+
+
 def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
     item = copy.deepcopy(item_orig)
+    limpiar_atributos_xmlns_en_nodo(item)
     link = (item.findtext("link") or "").strip()
 
     guid_el = item.find("guid")
@@ -78,11 +117,20 @@ def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
 
 
 def obtener_items(nombre: str, url: str) -> list[ET.Element]:
-    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
-    resp.raise_for_status()
-    root = ET.fromstring(normalizar_xml(resp.content))
-    items_raw = root.findall("./channel/item") or root.findall(".//item")
-    return [preparar_item(item, nombre) for item in items_raw if (item.findtext("title") or "").strip()]
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
+        resp.raise_for_status()
+        root = ET.fromstring(normalizar_xml(resp.content))
+        items_raw = root.findall("./channel/item") or root.findall(".//item")
+        return [
+            preparar_item(item, nombre)
+            for item in items_raw
+            if (item.findtext("title") or "").strip()
+            and es_url_valida((item.findtext("link") or "").strip())
+        ]
+    except Exception as e:
+        print(f"[Aviso] {nombre}: {e}")
+        return []
 
 
 def intercalar_alternado(colas: list[list[ET.Element]], limite: int) -> list[ET.Element]:
@@ -112,17 +160,14 @@ def intercalar_alternado(colas: list[list[ET.Element]], limite: int) -> list[ET.
 
 def construir_rss_unificado() -> None:
     colas = [obtener_items(nombre, url) for nombre, url in FUENTES_RSS]
-    items_finales = intercalar_alternado(colas, MAX_NOTICIAS_TOTAL)
+    colas_validas = [c for c in colas if c]
+    if not colas_validas:
+        print("[Aviso] Sin ítems para generar rss_general.xml.")
+        return
 
-    rss = ET.Element(
-        "rss",
-        {
-            "version": "2.0",
-            "xmlns:content": NS_CONTENT,
-            "xmlns:media": NS_MEDIA,
-            "xmlns:dc": NS_DC,
-        },
-    )
+    items_finales = intercalar_alternado(colas_validas, MAX_NOTICIAS_TOTAL)
+
+    rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "Sol FM 104.9 - Noticias Unificadas"
     ET.SubElement(channel, "link").text = "https://solfm.ar"
@@ -135,7 +180,17 @@ def construir_rss_unificado() -> None:
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
-    tree.write(ARCHIVO_SALIDA, encoding="utf-8", xml_declaration=True)
+
+    xml_bytes = ET.tostring(rss, encoding="utf-8", xml_declaration=True)
+    xml_bytes = quitar_xmlns_duplicados(xml_bytes)
+
+    # Validación XML antes de escribir
+    ET.fromstring(xml_bytes)
+
+    with open(ARCHIVO_SALIDA, "wb") as f:
+        f.write(xml_bytes)
+
+    print(f"[OK] {ARCHIVO_SALIDA} generado con {len(items_finales)} noticias alternadas.")
 
 
 if __name__ == "__main__":
