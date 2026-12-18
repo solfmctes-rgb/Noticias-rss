@@ -8,17 +8,18 @@ import xml.etree.ElementTree as ET
 
 import requests
 
-ARCHIVO_SALIDA = "rss_general.xml"
-MAX_NOTICIAS_TOTAL = 20
 TIMEOUT_SEG = 25
 
-FUENTES_RSS = [
+FUENTES_FEED_1 = [
     ("La Nación", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"),
     ("Policiales", "https://solfmctes-rgb.github.io/Noticias-rss/rss_policiales.xml"),
     ("Política", "https://solfmctes-rgb.github.io/Noticias-rss/rss_politica.xml"),
     ("Olé", "https://solfmctes-rgb.github.io/Noticias-rss/rss_ole.xml"),
     ("TyC Sports", "https://solfmctes-rgb.github.io/Noticias-rss/rss_tyc.xml"),
     ("ESPN", "https://solfmctes-rgb.github.io/Noticias-rss/rss_espn.xml"),
+]
+
+FUENTES_FEED_2 = [
     ("Infobae", "https://solfmctes-rgb.github.io/Noticias-rss/rss_infobae.xml"),
     ("Clarín - Espectáculos", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_espectaculos.xml"),
     ("Clarín - Tecnología", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_tecnologia.xml"),
@@ -68,9 +69,15 @@ def limpiar_html_pesado(texto: str) -> str:
     if not texto:
         return ""
     limpio = re.sub(
-        r"<(?:iframe|script|style|svg|path|noscript)\b[^>]*>.*?</(?:iframe|script|style|svg|path|noscript)>",
+        r"<blockquote[^>]*class=[\"'][^\"']*instagram-media[^\"']*[\"'][^>]*>.*?</blockquote>",
         "",
         texto,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    limpio = re.sub(
+        r"<(?:iframe|script|style|svg|path|noscript)\b[^>]*>.*?</(?:iframe|script|style|svg|path|noscript)>",
+        "",
+        limpio,
         flags=re.IGNORECASE | re.DOTALL,
     )
     limpio = re.sub(
@@ -79,6 +86,8 @@ def limpiar_html_pesado(texto: str) -> str:
         limpio,
         flags=re.IGNORECASE,
     )
+    limpio = re.sub(r'\s+style="[^"]*"', "", limpio, flags=re.IGNORECASE)
+    limpio = re.sub(r"\s+style='[^']*'", "", limpio, flags=re.IGNORECASE)
     return limpio.strip()
 
 
@@ -189,19 +198,25 @@ def intercalar_alternado(colas: list[list[ET.Element]], limite: int) -> list[ET.
     return salida
 
 
-def construir_rss_unificado() -> None:
-    colas = [c for c in (obtener_items(n, u) for n, u in FUENTES_RSS) if c]
+def generar_feed(
+    archivo_salida: str,
+    titulo_feed: str,
+    descripcion_feed: str,
+    fuentes: list[tuple[str, str]],
+    limite: int,
+) -> None:
+    colas = [c for c in (obtener_items(n, u) for n, u in fuentes) if c]
     if not colas:
-        print("[Abortado] Ninguna de las 10 fuentes devolvió ítems.")
+        print(f"[Abortado] Sin ítems para {archivo_salida}.")
         return
 
-    items_finales = intercalar_alternado(colas, MAX_NOTICIAS_TOTAL)
+    items_finales = intercalar_alternado(colas, limite)
 
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "Sol FM 104.9 - Noticias Unificadas"
+    ET.SubElement(channel, "title").text = titulo_feed
     ET.SubElement(channel, "link").text = "https://solfm.ar"
-    ET.SubElement(channel, "description").text = "Feed unificado alternado de Sol FM 104.9 (20 noticias)."
+    ET.SubElement(channel, "description").text = descripcion_feed
     ET.SubElement(channel, "language").text = "es-AR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
@@ -216,11 +231,28 @@ def construir_rss_unificado() -> None:
     )
     ET.fromstring(xml_bytes)
 
-    with open(ARCHIVO_SALIDA, "wb") as f:
+    with open(archivo_salida, "wb") as f:
         f.write(xml_bytes)
 
-    print(f"[OK] {ARCHIVO_SALIDA} generado con {len(items_finales)} noticias alternadas.")
+    print(f"[OK] {archivo_salida} generado con {len(items_finales)} noticias.")
+
+
+def construir_feeds() -> None:
+    generar_feed(
+        "rss_general_1.xml",
+        "Sol FM 104.9 - Generales, Política, Policiales y Deportes",
+        "Feed 1 alternado de Sol FM 104.9.",
+        FUENTES_FEED_1,
+        12,
+    )
+    generar_feed(
+        "rss_general_2.xml",
+        "Sol FM 104.9 - Actualidad, Espectáculos y Tecnología",
+        "Feed 2 alternado de Sol FM 104.9.",
+        FUENTES_FEED_2,
+        12,
+    )
 
 
 if __name__ == "__main__":
-    construir_rss_unificado()
+    construir_feeds()
