@@ -52,13 +52,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git reset -- imagenes/ noticias_corrientes.db 2>/dev/null || true
-          git checkout -- imagenes/ noticias_corrientes.db 2>/dev/null || true
-          git add "*.xml"
+          git reset -- noticias_corrientes.db 2>/dev/null || true
+          git checkout -- noticias_corrientes.db 2>/dev/null || true
+          git add "*.xml" imagenes/
           if ! git diff --staged --quiet; then
-            git commit -m "Actualizar feeds RSS automáticamente"
+            git commit -m "Actualizar feeds RSS e imágenes automáticamente"
             git pull --rebase -X ours origin main
             git push origin main
           else
-            echo "Sin cambios en los archivos XML."
+            echo "Sin cambios en los archivos RSS."
           fi
