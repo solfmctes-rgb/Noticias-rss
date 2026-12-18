@@ -64,6 +64,24 @@ def normalizar_xml(raw: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
+def limpiar_html_pesado(texto: str) -> str:
+    if not texto:
+        return ""
+    limpio = re.sub(
+        r"<(?:iframe|script|style|svg|path|noscript)\b[^>]*>.*?</(?:iframe|script|style|svg|path|noscript)>",
+        "",
+        texto,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    limpio = re.sub(
+        r"<(?:iframe|script|style|svg|path|noscript)\b[^>]*/?>",
+        "",
+        limpio,
+        flags=re.IGNORECASE,
+    )
+    return limpio.strip()
+
+
 def limpiar_xmlns_en_nodo(nodo: ET.Element) -> None:
     for elem in nodo.iter():
         for key in list(elem.attrib.keys()):
@@ -102,16 +120,27 @@ def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
         guid_el = ET.SubElement(item, "guid", {"isPermaLink": "false"})
         guid_el.text = f"solfm-{huella}"
 
-    desc_el = item.find("description")
     content_el = item.find(f"{{{NS_CONTENT}}}encoded")
-    tiene_fuente_en_content = bool(
-        content_el is not None and content_el.text and "fuente" in content_el.text.lower()
-    )
+    if content_el is not None and content_el.text:
+        content_el.text = limpiar_html_pesado(content_el.text)
 
-    if desc_el is not None and desc_el.text and not tiene_fuente_en_content:
-        desc_txt = desc_el.text.strip()
-        if "fuente:" not in desc_txt.lower() and nombre_fuente.lower() not in desc_txt.lower():
-            desc_el.text = f"{desc_txt} — Fuente: {nombre_fuente}"
+    desc_el = item.find("description")
+    if desc_el is not None and desc_el.text:
+        desc_txt = limpiar_html_pesado(desc_el.text)
+        tiene_fuente_en_content = bool(
+            content_el is not None and content_el.text and "fuente" in content_el.text.lower()
+        )
+        if desc_txt and not tiene_fuente_en_content:
+            if "fuente:" not in desc_txt.lower() and nombre_fuente.lower() not in desc_txt.lower():
+                desc_txt = f"{desc_txt} — Fuente: {nombre_fuente}"
+        desc_el.text = desc_txt
+
+    for enc in item.findall("enclosure"):
+        length_val = (enc.attrib.get("length") or "").strip()
+        if not length_val or not length_val.isdigit() or int(length_val) <= 0:
+            enc.attrib["length"] = "100000"
+        if not (enc.attrib.get("type") or "").strip():
+            enc.attrib["type"] = "image/jpeg"
 
     return item
 
