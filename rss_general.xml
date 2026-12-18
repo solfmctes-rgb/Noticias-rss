@@ -1,55 +1,136 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Sol FM 104.9 - Noticias General</title>
     <link>https://solfm.ar</link>
     <description>Feed unificado de noticias de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:36:02 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 02:20:42 +0000</lastBuildDate>
     <item>
-      <title>La Legislatura de San Juan eliminó la Ley de Lemas e implementará la Boleta Única para las elecciones de 2027</title>
-      <link>https://www.infobae.com/politica/2026/12/17/la-legislatura-de-san-juan-elimino-la-ley-de-lemas-e-implementara-la-boleta-unica-para-las-elecciones-de-2027/</link>
-      <guid isPermaLink="false">solfm-af860c4a58831737</guid>
-      <pubDate>Fri, 18 Dec 2026 00:36:00 +0000</pubDate>
-      <category>Política</category>
-      <description>La Legislatura de la provincia de San Juan avanzó este jueves con el nuevo Código Electoral y así aprobó la medida que eliminó la Ley de Lemas para las elecciones del 2027. Además, la normativa impulsa el uso de la Boleta Única de Papel con la intención de aplicarla para los comicios del próximo año. La medida fue impulsada por el gobernador Marcelo Orrego con el objetivo de modernizar el sistema </description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_af860c4a58831737.jpg" type="image/jpeg" length="100000" />
+      <title>Tres detenidos y más de 220 dosis de cocaína secuestradas por venta de drogas al menudeo en General Rodríguez</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/17/tres-detenidos-y-mas-de-220-dosis-de-cocaina-secuestradas-por-venta-de-drogas-al-menudeo-en-general-rodriguez/</link>
+      <guid isPermaLink="false">pol-e84219d7f440203f15d1194977b95375</guid>
+      <pubDate>Fri, 18 Dec 2026 02:20:10 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Tres sospechosos, entre ellos un adolescente de 16 años , fueron detenidos en las últimas horas durante cuatro allanamientos por venta de drogas al menudeo en el partido de General Rodríguez . En dos de las casas registradas, la Policía secuestró 223 envoltorios de cocaína y elementos para fraccionar la sustancia.
+
+La investigación comenzó el 1° de noviembre, a partir de una orden de la Unidad Funcional de Instrucción N°12 de Moreno-General Rodríguez, encabezada por los fiscales Ezequiel Freydier y Leandro Ventricelli .
+
+Durante más de un mes, agentes de la División Operativa de Ejecución de Capturas y de la Delegación Departamental de Investigaciones del Tráfico de Drogas Ilícitas de la fuerza policial bonaerense siguieron los movimientos de los sospechosos y reunieron información que llevó a que el Juzgado de Garantías N° 3 ordenara los allanamientos, que se realizaron en simultáneo.
+
+Uno de los operativos tuvo lugar en una vivienda de la calle Comechingones, entre Perú y Uruguay, en el barrio Los Naranjos . Allí detuvieron a Javier Alejandro Fernández , de 34 años, y encontraron 116 envoltorios de cocaína, con un peso de 70,55 gramos .
+
+También secuestraron un teléfono celular, sustancia de corte, bolsas de nylon y recortes que serían utilizados para preparar y dividir la droga antes de su venta.
+
+Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/tres-detenidos-y-mas-de-220-dosis-de-cocaina-secuestradas-por-venta-de-drogas-al-menudeo-en-general-rodriguez/</description>
+      <content:encoded>&lt;p&gt;Tres sospechosos, entre ellos un adolescente de 16 años , fueron detenidos en las últimas horas durante cuatro allanamientos por venta de drogas al menudeo en el partido de General Rodríguez . En dos de las casas registradas, la Policía secuestró 223 envoltorios de cocaína y elementos para fraccionar la sustancia.&lt;/p&gt;&lt;p&gt;La investigación comenzó el 1° de noviembre, a partir de una orden de la Unidad Funcional de Instrucción N°12 de Moreno-General Rodríguez, encabezada por los fiscales Ezequiel Freydier y Leandro Ventricelli .&lt;/p&gt;&lt;p&gt;Durante más de un mes, agentes de la División Operativa de Ejecución de Capturas y de la Delegación Departamental de Investigaciones del Tráfico de Drogas Ilícitas de la fuerza policial bonaerense siguieron los movimientos de los sospechosos y reunieron información que llevó a que el Juzgado de Garantías N° 3 ordenara los allanamientos, que se realizaron en simultáneo.&lt;/p&gt;&lt;p&gt;Uno de los operativos tuvo lugar en una vivienda de la calle Comechingones, entre Perú y Uruguay, en el barrio Los Naranjos . Allí detuvieron a Javier Alejandro Fernández , de 34 años, y encontraron 116 envoltorios de cocaína, con un peso de 70,55 gramos .&lt;/p&gt;&lt;p&gt;También secuestraron un teléfono celular, sustancia de corte, bolsas de nylon y recortes que serían utilizados para preparar y dividir la droga antes de su venta.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/tres-detenidos-y-mas-de-220-dosis-de-cocaina-secuestradas-por-venta-de-drogas-al-menudeo-en-general-rodriguez/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_e84219d7f440203f.jpg" type="image/jpeg" length="14873" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_e84219d7f440203f.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>El Gobierno coordina con Paraguay la prevención de enfermedades ante las inundaciones que provocó El Niño</title>
-      <link>https://www.infobae.com/politica/2026/12/17/el-gobierno-coordina-con-paraguay-la-prevencion-de-enfermedades-ante-las-inundaciones-que-provoco-el-nino/</link>
-      <guid isPermaLink="false">solfm-1cf7e1502e9b105c</guid>
-      <pubDate>Fri, 18 Dec 2026 00:35:56 +0000</pubDate>
-      <category>Política</category>
-      <description>Argentina , Paraguay , El Niño y la prevención sanitaria quedaron en el centro de una agenda conjunta ante la intensificación de las lluvias y la crecida de los ríos que avanzan sobre ciudades del Litoral. Las autoridades de ambos países acordaron intercambiar información epidemiológica, reforzar la vigilancia y planificar intervenciones para reducir el riesgo de transmisión de enfermedades en zon</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_1cf7e1502e9b105c.jpg" type="image/jpeg" length="100000" />
+      <title>Triple crimen de Florencio Varela: procesaron con prisión preventiva a “Roger”, el presunto jefe de las torturas</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/17/triple-crimen-de-florencio-varela-procesaron-con-prision-preventiva-a-roger-el-presunto-jefe-de-las-torturas/</link>
+      <guid isPermaLink="false">pol-9aa65a4983afc6b580423cae01b8276b</guid>
+      <pubDate>Fri, 18 Dec 2026 02:20:05 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Para la Justicia federal, el hombre que filmó las torturas a Lara Gutiérrez , la más joven de las víctimas del triple crimen de Florencio Varela, no era un simple espectador: era quien impartía las órdenes y dirigía a los demás agresores, entre ellos, Tony Janzen Valverde Victoriano, alias “Pequeño J” .
+
+Se trata de Pablo Daniel Macalopu Cafferata , un ciudadano peruano de 35 años conocido como “Roger”, a quien el juez federal de Morón, Jorge Rodríguez, procesó con prisión preventiva como coautor de los femicidios de Lara, Morena Verdi y Brenda del Castillo, perpetrados el 19 de septiembre de 2025.
+
+En la resolución, a la que accedió Infobae , el magistrado consideró que las pruebas reunidas permiten ubicar al acusado en una “posición central dentro de la ejecución del ataque” contra las tres chicas.
+
+Rodríguez lo procesó por privación ilegal de la libertad coactiva agravada, reiterada, y homicidio agravado por el concurso premeditado de dos o más personas, ensañamiento, alevosía y por mediar violencia de género, reiterado en tres hechos. También le atribuyó el delito de tráfico de estupefacientes agravado y ordenó trabar un embargo de $1.200 millones sobre sus bienes.
+
+Macalopu ya había sido procesado el 29 de octubre pasado en el marco de otra investigación por narcotráfico, a cargo de la jueza federal de San Isidro, Sandra Arroyo Salgado . Fue precisamente esa pesquisa la que permitió vincularlo con el triple femicidio y reconstruir su presunta jerarquía dentro de la organización criminal.
+
+Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/triple-crimen-de-florencio-varela-procesaron-con-prision-preventiva-a-roger-el-presunto-jefe-de-las-torturas/</description>
+      <content:encoded>&lt;p&gt;Para la Justicia federal, el hombre que filmó las torturas a Lara Gutiérrez , la más joven de las víctimas del triple crimen de Florencio Varela, no era un simple espectador: era quien impartía las órdenes y dirigía a los demás agresores, entre ellos, Tony Janzen Valverde Victoriano, alias “Pequeño J” .&lt;/p&gt;&lt;p&gt;Se trata de Pablo Daniel Macalopu Cafferata , un ciudadano peruano de 35 años conocido como “Roger”, a quien el juez federal de Morón, Jorge Rodríguez, procesó con prisión preventiva como coautor de los femicidios de Lara, Morena Verdi y Brenda del Castillo, perpetrados el 19 de septiembre de 2025.&lt;/p&gt;&lt;p&gt;En la resolución, a la que accedió Infobae , el magistrado consideró que las pruebas reunidas permiten ubicar al acusado en una “posición central dentro de la ejecución del ataque” contra las tres chicas.&lt;/p&gt;&lt;p&gt;Rodríguez lo procesó por privación ilegal de la libertad coactiva agravada, reiterada, y homicidio agravado por el concurso premeditado de dos o más personas, ensañamiento, alevosía y por mediar violencia de género, reiterado en tres hechos. También le atribuyó el delito de tráfico de estupefacientes agravado y ordenó trabar un embargo de $1.200 millones sobre sus bienes.&lt;/p&gt;&lt;p&gt;Macalopu ya había sido procesado el 29 de octubre pasado en el marco de otra investigación por narcotráfico, a cargo de la jueza federal de San Isidro, Sandra Arroyo Salgado . Fue precisamente esa pesquisa la que permitió vincularlo con el triple femicidio y reconstruir su presunta jerarquía dentro de la organización criminal.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/triple-crimen-de-florencio-varela-procesaron-con-prision-preventiva-a-roger-el-presunto-jefe-de-las-torturas/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_9aa65a4983afc6b5.jpg" type="image/jpeg" length="82730" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_9aa65a4983afc6b5.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>Martín Menem: “El Presidente va a reelegir en primera vuelta”</title>
-      <link>https://www.infobae.com/politica/2026/12/17/martin-menem-el-presidente-va-a-reelegir-en-primera-vuelta/</link>
-      <guid isPermaLink="false">solfm-c6dc9be232493719</guid>
-      <pubDate>Fri, 18 Dec 2026 00:35:51 +0000</pubDate>
-      <category>Política</category>
-      <description>El presidente de la Cámara de Diputados, Martín Menem , atribuyó las perspectivas electorales de La Libertad Avanza a los resultados de la política económica y sostuvo que la oposición tendrá dificultades para disputar el respaldo de la sociedad si el Gobierno consigue consolidar su programa. Entre los indicadores que destacó mencionó la inflación mayorista, la acumulación de reservas y la renovac</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_c6dc9be232493719.jpg" type="image/jpeg" length="100000" />
+      <title>Estudiaba para ser DT y se había postulado para una pasantía en Chacarita: quién era el hombre asesinado a puñaladas en San Martín</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/17/estudiaba-para-ser-dt-y-se-habia-postulado-para-una-pasantia-en-chacarita-quien-era-el-hombre-asesinado-a-punaladas-en-san-martin/</link>
+      <guid isPermaLink="false">pol-b867377e978927f78f78b7a214c8d7fa</guid>
+      <pubDate>Fri, 18 Dec 2026 02:20:00 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Fabián Dioses Dino Saavedra tenía 45 años y un proyecto profesional: convertirse en director técnico de fútbol . Estudiaba para obtener el título y buscaba una oportunidad laboral en las divisiones infantiles. Incluso, se había postulado para realizar una pasantía en Chacarita Juniors , aunque nunca llegó a integrar el club. Este miércoles, su nombre trascendió por una historia ajena al deporte: fue asesinado a puñaladas frente a sus hijos en una calle de la localidad bonaerense de Loma Hermosa, partido de San Martín.
+
+Por el crimen está detenido Jherson Ávalos Ramírez , el novio de su exmujer, quien fue capturado tras permanecer varias horas prófugo. El ataque ocurrió cuando Saavedra había ido a conversar con la mujer sobre los chicos.
+
+Padre de dos niños menores de seis años, Saavedra repartía su tiempo entre la crianza y el fútbol. Mientras cursaba los estudios para obtener el título de director técnico, buscaba abrirse camino en el deporte. En una fotografía difundida por SM Noticias , se lo ve con la indumentaria del Club Atlético Barracas Central, institución en cuyas divisiones inferiores habría trabajado.
+
+También había intentado incorporarse al área de fútbol infantil del Club Atlético Chacarita Juniors. Sin embargo, su ingreso nunca se concretó.
+
+Según confirmaron fuentes de la institución a Infobae , Saavedra se había postulado para realizar una pasantía, pero, tras participar de una entrevista y no presentar un certificado de entrenador, no fue seleccionado. Desde el club aseguraron que nunca formó parte del cuerpo técnico, ni trabajó allí ni recibió remuneración alguna.
+
+Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/estudiaba-para-ser-dt-y-se-habia-postulado-para-una-pasantia-en-chacarita-quien-era-el-hombre-asesinado-a-punaladas-en-san-martin/</description>
+      <content:encoded>&lt;p&gt;Fabián Dioses Dino Saavedra tenía 45 años y un proyecto profesional: convertirse en director técnico de fútbol . Estudiaba para obtener el título y buscaba una oportunidad laboral en las divisiones infantiles. Incluso, se había postulado para realizar una pasantía en Chacarita Juniors , aunque nunca llegó a integrar el club. Este miércoles, su nombre trascendió por una historia ajena al deporte: fue asesinado a puñaladas frente a sus hijos en una calle de la localidad bonaerense de Loma Hermosa, partido de San Martín.&lt;/p&gt;&lt;p&gt;Por el crimen está detenido Jherson Ávalos Ramírez , el novio de su exmujer, quien fue capturado tras permanecer varias horas prófugo. El ataque ocurrió cuando Saavedra había ido a conversar con la mujer sobre los chicos.&lt;/p&gt;&lt;p&gt;Padre de dos niños menores de seis años, Saavedra repartía su tiempo entre la crianza y el fútbol. Mientras cursaba los estudios para obtener el título de director técnico, buscaba abrirse camino en el deporte. En una fotografía difundida por SM Noticias , se lo ve con la indumentaria del Club Atlético Barracas Central, institución en cuyas divisiones inferiores habría trabajado.&lt;/p&gt;&lt;p&gt;También había intentado incorporarse al área de fútbol infantil del Club Atlético Chacarita Juniors. Sin embargo, su ingreso nunca se concretó.&lt;/p&gt;&lt;p&gt;Según confirmaron fuentes de la institución a Infobae , Saavedra se había postulado para realizar una pasantía, pero, tras participar de una entrevista y no presentar un certificado de entrenador, no fue seleccionado. Desde el club aseguraron que nunca formó parte del cuerpo técnico, ni trabajó allí ni recibió remuneración alguna.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/estudiaba-para-ser-dt-y-se-habia-postulado-para-una-pasantia-en-chacarita-quien-era-el-hombre-asesinado-a-punaladas-en-san-martin/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_b867377e978927f7.jpg" type="image/jpeg" length="50451" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_b867377e978927f7.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>Juan Grabois lanzó su candidatura a gobernador bonaerense: “Sé qué quiero hacer y cómo hacerlo”</title>
-      <link>https://www.infobae.com/politica/2026/12/17/juan-grabois-lanzo-su-candidatura-a-gobernador-bonaerense-se-que-quiero-hacer-y-como-hacerlo/</link>
-      <guid isPermaLink="false">solfm-8a4b44dc9efb2f57</guid>
-      <pubDate>Fri, 18 Dec 2026 00:35:46 +0000</pubDate>
-      <category>Política</category>
-      <description>Juan Grabois dio el paso que venía madurando desde hacía semanas: este jueves lanzó oficialmente su candidatura a gobernador de la provincia de Buenos Aires a través de un spot publicado en sus redes sociales. “Voy a ser candidato a gobernador de la provincia de Buenos Aires”, afirmó el diputado nacional y líder de Patria Grande en el video. La pieza arranca con un guiño descontracturado: “Y sí, m</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_8a4b44dc9efb2f57.jpg" type="image/jpeg" length="100000" />
+      <title>Investigaban a una banda narco y encontraron pruebas contra un funcionario del propio juzgado: lo detuvieron</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/17/investigaban-a-una-banda-narco-y-encontraron-pruebas-contra-un-funcionario-del-propio-juzgado-lo-detuvieron/</link>
+      <guid isPermaLink="false">pol-9b0fdcbbf39d46b33534f62d7edf81c6</guid>
+      <pubDate>Fri, 18 Dec 2026 02:19:55 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Lo que comenzó en mayo con la denuncia de un informante sobre una banda dedicada a la venta de cocaína terminó siete meses después con un escándalo en la Justicia federal de San Martín. Durante la investigación surgieron pruebas que comprometían a uno de los funcionarios del mismo juzgado en el que tramitaba la causa . Fue la propia titular de esa sede judicial, la jueza Alicia Vence , quien ordenó detenerlo.
+
+El caso salió a la luz este jueves, a través de un comunicado difundido por el Juzgado Federal en lo Criminal y Correccional N° 2 de San Martín , en el que se informó que el viernes 11 de diciembre se ordenó la detención del funcionario por su presunta intervención en actividades en infracción a la Ley de Estupefacientes y delitos contra la salud pública. Según pudo confirmar Infobae , se trata de Fernando Pascarella , quien estaba a cargo, de manera interina, de la Secretaría N° 4 del Juzgado Federal N° 2 de San Martín .
+
+“En el marco de una causa que tramitaba en este juzgado y en la que se investigaban hechos emparentados con el comercio de drogas, se hallaron evidencias que permitían inferir que el funcionario podría tratarse de un miembro de la agrupación delictiva investigada”, precisaron desde la sede judicial.
+
+Entre las pruebas que lo comprometerían, enumeraron contactos telefónicos, audios y mensajes que reflejaban presuntas operaciones de compraventa de materiales ilegales, además de capturas de transferencias.
+
+Ante el hallazgo de esas pruebas, la magistrada ordenó la detención de Pascarella y el allanamiento de domicilios vinculados a él y a su entorno, donde se hallaron elementos de interés para la causa.
+
+Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/investigaban-a-una-banda-narco-y-encontraron-pruebas-contra-un-funcionario-del-propio-juzgado-lo-detuvieron/</description>
+      <content:encoded>&lt;p&gt;Lo que comenzó en mayo con la denuncia de un informante sobre una banda dedicada a la venta de cocaína terminó siete meses después con un escándalo en la Justicia federal de San Martín. Durante la investigación surgieron pruebas que comprometían a uno de los funcionarios del mismo juzgado en el que tramitaba la causa . Fue la propia titular de esa sede judicial, la jueza Alicia Vence , quien ordenó detenerlo.&lt;/p&gt;&lt;p&gt;El caso salió a la luz este jueves, a través de un comunicado difundido por el Juzgado Federal en lo Criminal y Correccional N° 2 de San Martín , en el que se informó que el viernes 11 de diciembre se ordenó la detención del funcionario por su presunta intervención en actividades en infracción a la Ley de Estupefacientes y delitos contra la salud pública. Según pudo confirmar Infobae , se trata de Fernando Pascarella , quien estaba a cargo, de manera interina, de la Secretaría N° 4 del Juzgado Federal N° 2 de San Martín .&lt;/p&gt;&lt;p&gt;“En el marco de una causa que tramitaba en este juzgado y en la que se investigaban hechos emparentados con el comercio de drogas, se hallaron evidencias que permitían inferir que el funcionario podría tratarse de un miembro de la agrupación delictiva investigada”, precisaron desde la sede judicial.&lt;/p&gt;&lt;p&gt;Entre las pruebas que lo comprometerían, enumeraron contactos telefónicos, audios y mensajes que reflejaban presuntas operaciones de compraventa de materiales ilegales, además de capturas de transferencias.&lt;/p&gt;&lt;p&gt;Ante el hallazgo de esas pruebas, la magistrada ordenó la detención de Pascarella y el allanamiento de domicilios vinculados a él y a su entorno, donde se hallaron elementos de interés para la causa.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/investigaban-a-una-banda-narco-y-encontraron-pruebas-contra-un-funcionario-del-propio-juzgado-lo-detuvieron/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_9b0fdcbbf39d46b3.jpg" type="image/jpeg" length="26762" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_9b0fdcbbf39d46b3.jpg" medium="image" type="image/jpeg" />
     </item>
     <item>
-      <title>Milei dijo que está “aniquilando la inflación” y apuntó fuerte contra Lula: “Es lo que tenemos que sacar del continente”</title>
-      <link>https://www.infobae.com/politica/2026/12/17/milei-dijo-que-esta-aniquilando-la-inflacion-y-apunto-fuerte-contra-lula-es-lo-que-tenemos-que-sacar-del-continente/</link>
-      <guid isPermaLink="false">solfm-d810c5050bf2ee7a</guid>
-      <pubDate>Fri, 18 Dec 2026 00:35:41 +0000</pubDate>
-      <category>Política</category>
-      <description>(Desde Miami, Estados Unidos) Javier Milei defendió su programa económico y rescató el apoyo político de Donald Trump durante su disertación en el America Business Forum. “Estamos aniquilando la inflación”, sintetizó el Presidente ante un auditorio que aplaudió a rabiar y ocupó escasas filas del estadio Kaseya Center de Miami. Milei llegó acompañado por Luis Caputo -ministro de Economía y el canci</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_d810c5050bf2ee7a.jpg" type="image/jpeg" length="100000" />
+      <title>Juicio por Loan: “Acordate lo que tenés que decir”, la escucha que complica a uno de los acusados de entorpecer la investigación</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/17/juicio-por-loan-acordate-lo-que-tenes-que-decir-la-escucha-que-complica-a-uno-de-los-acusados-de-entorpecer-la-investigacion/</link>
+      <guid isPermaLink="false">pol-45cb675a33fc6093c3289989f6ead9ff</guid>
+      <pubDate>Fri, 18 Dec 2026 02:19:50 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Una escucha telefónica reproducida este jueves en el juicio por la desaparición de Loan Danilo Peña expuso las indicaciones que el imputado Alan Cañete le dio a Camila Núñez, prima del niño , antes de una entrevista con medios de televisión. “Acordate lo que tenés que decir” , le señaló durante la conversación, registrada en la tarde del 11 de julio de 2024, casi un mes después de que el menor desapareciera.
+
+Cañete integra el grupo de diez personas acusadas de haberse presentado en 9 de Julio como representantes de la Fundación Lucio Dupuy. Según la fiscalía, instalaron a familiares y testigos de Loan en el hotel Despertar del Iberá , donde habrían intentado influir sobre sus declaraciones y entorpecer la investigación.
+
+En ese diálogo, el detenido le planteó a Camila que una aparición pública podía permitir que él y otras personas siguieran vinculados al caso.
+
+“ Tenés que hacer una buena nota para que nosotros podamos seguir interviniendo , pidiendo por favor que vengan los abogados y los psicólogos para ayudarte”, le dijo al inicio de la llamada, según se escuchó en la sala del Tribunal Oral Federal de Corrientes.
+
+En ese sentido, el imputado aludió a cuestionamientos por la actuación del grupo y aseguró que dejaría la organización con la que había llegado a Corrientes para buscar “otro lado” desde el cual intervenir. “ Nos tiraron mierda por todos lados . Ahora nosotros no estamos en el hotel”, afirmó.
+
+Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/juicio-por-loan-acordate-lo-que-tenes-que-decir-la-escucha-que-complica-a-uno-de-los-acusados-de-entorpecer-la-investigacion/</description>
+      <content:encoded>&lt;p&gt;Una escucha telefónica reproducida este jueves en el juicio por la desaparición de Loan Danilo Peña expuso las indicaciones que el imputado Alan Cañete le dio a Camila Núñez, prima del niño , antes de una entrevista con medios de televisión. “Acordate lo que tenés que decir” , le señaló durante la conversación, registrada en la tarde del 11 de julio de 2024, casi un mes después de que el menor desapareciera.&lt;/p&gt;&lt;p&gt;Cañete integra el grupo de diez personas acusadas de haberse presentado en 9 de Julio como representantes de la Fundación Lucio Dupuy. Según la fiscalía, instalaron a familiares y testigos de Loan en el hotel Despertar del Iberá , donde habrían intentado influir sobre sus declaraciones y entorpecer la investigación.&lt;/p&gt;&lt;p&gt;En ese diálogo, el detenido le planteó a Camila que una aparición pública podía permitir que él y otras personas siguieran vinculados al caso.&lt;/p&gt;&lt;p&gt;“ Tenés que hacer una buena nota para que nosotros podamos seguir interviniendo , pidiendo por favor que vengan los abogados y los psicólogos para ayudarte”, le dijo al inicio de la llamada, según se escuchó en la sala del Tribunal Oral Federal de Corrientes.&lt;/p&gt;&lt;p&gt;En ese sentido, el imputado aludió a cuestionamientos por la actuación del grupo y aseguró que dejaría la organización con la que había llegado a Corrientes para buscar “otro lado” desde el cual intervenir. “ Nos tiraron mierda por todos lados . Ahora nosotros no estamos en el hotel”, afirmó.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/17/juicio-por-loan-acordate-lo-que-tenes-que-decir-la-escucha-que-complica-a-uno-de-los-acusados-de-entorpecer-la-investigacion/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_45cb675a33fc6093.jpg" type="image/jpeg" length="14873" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_45cb675a33fc6093.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Crimen de Ramiro Sosa en San Fernando: la Justicia sostiene que los tres acusados dispararon y busca al último prófugo</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/18/crimen-de-ramiro-sosa-en-san-fernando-la-justicia-sostiene-que-los-tres-acusados-dispararon-y-busca-al-ultimo-profugo/</link>
+      <guid isPermaLink="false">pol-869a5b874a27ba1e747c2fa43f48da81</guid>
+      <pubDate>Fri, 18 Dec 2026 02:19:45 +0000</pubDate>
+      <category>Policiales</category>
+      <description>A cuatro días del ataque a tiros que le costó la vida a Ramiro Sosa , el nene de 10 años que fue baleado mientras jugaba en una plaza del barrio San Jorge, en el partido bonaerense de San Fernando, los investigadores cuentan con elementos de prueba que comprometen a los tres acusados no solo por su presencia en el lugar del hecho, sino también por su participación en los disparos.
+
+Según confiaron fuentes judiciales a Infobae , desde las primeras horas de la investigación se pudo establecer que los tres sospechosos tuvieron intervención directa en el ataque y que, a partir de la evidencia reunida, son considerados coautores del homicidio .
+
+Con la detención de los dos adolescentes, de 16 y 15 años, que se entregaron entre el martes y este jueves, la búsqueda se concentra ahora en Joaquín Emmanuel Chávez, de 18 años , el único de los tres acusados que continúa prófugo.
+
+En particular, las imágenes de las cámaras de seguridad comprometen a Facundo F. , el adolescente de 15 años que se presentó durante la madrugada de este jueves en la Fiscalía de San Fernando , acompañado por su abogado y familiares. En las grabaciones se lo observa efectuando disparos.
+
+De acuerdo con las fuentes consultadas, la evidencia reunida contra este adolescente es más comprometedora que la que existe contra Jerónimo B., de 16 años, quien se entregó el martes por la tarde, acompañado por su defensor , Guillermo Gastón Durban.
+
+Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/18/crimen-de-ramiro-sosa-en-san-fernando-la-justicia-sostiene-que-los-tres-acusados-dispararon-y-busca-al-ultimo-profugo/</description>
+      <content:encoded>&lt;p&gt;A cuatro días del ataque a tiros que le costó la vida a Ramiro Sosa , el nene de 10 años que fue baleado mientras jugaba en una plaza del barrio San Jorge, en el partido bonaerense de San Fernando, los investigadores cuentan con elementos de prueba que comprometen a los tres acusados no solo por su presencia en el lugar del hecho, sino también por su participación en los disparos.&lt;/p&gt;&lt;p&gt;Según confiaron fuentes judiciales a Infobae , desde las primeras horas de la investigación se pudo establecer que los tres sospechosos tuvieron intervención directa en el ataque y que, a partir de la evidencia reunida, son considerados coautores del homicidio .&lt;/p&gt;&lt;p&gt;Con la detención de los dos adolescentes, de 16 y 15 años, que se entregaron entre el martes y este jueves, la búsqueda se concentra ahora en Joaquín Emmanuel Chávez, de 18 años , el único de los tres acusados que continúa prófugo.&lt;/p&gt;&lt;p&gt;En particular, las imágenes de las cámaras de seguridad comprometen a Facundo F. , el adolescente de 15 años que se presentó durante la madrugada de este jueves en la Fiscalía de San Fernando , acompañado por su abogado y familiares. En las grabaciones se lo observa efectuando disparos.&lt;/p&gt;&lt;p&gt;De acuerdo con las fuentes consultadas, la evidencia reunida contra este adolescente es más comprometedora que la que existe contra Jerónimo B., de 16 años, quien se entregó el martes por la tarde, acompañado por su defensor , Guillermo Gastón Durban.&lt;/p&gt;&lt;p&gt;Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/18/crimen-de-ramiro-sosa-en-san-fernando-la-justicia-sostiene-que-los-tres-acusados-dispararon-y-busca-al-ultimo-profugo/&lt;/p&gt;</content:encoded>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_869a5b874a27ba1e.jpg" type="image/jpeg" length="132739" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_869a5b874a27ba1e.jpg" medium="image" type="image/jpeg" />
     </item>
   </channel>
 </rss>
