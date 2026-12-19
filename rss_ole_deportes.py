@@ -36,6 +36,7 @@ FUENTES_DEPORTES = {
         ],
         "dominios": ("ole.com.ar",),
         "resumen_largo": True,
+        "portales_directos": [],
     },
     "TYC_SPORTS": {
         "archivo": "rss_tyc.xml",
@@ -46,17 +47,23 @@ FUENTES_DEPORTES = {
         ],
         "dominios": ("tycsports.com",),
         "resumen_largo": False,
+        "portales_directos": [
+            "https://www.tycsports.com/futbol.html",
+        ],
     },
     "ESPN": {
         "archivo": "rss_espn.xml",
         "fuente_nombre": "ESPN",
         "urls": [
             "https://news.google.com/rss/search?q=site:espn.com.ar+futbol&hl=es-419&gl=AR&ceid=AR:es-419",
-            "https://news.google.com/rss/search?q=site:espn.com.ar&hl=es-419&gl=AR&ceid=AR:es-419",
-            "https://news.google.com/rss/search?q=site:espn.com+futbol+argentina&hl=es-419&gl=AR&ceid=AR:es-419",
+            "https://news.google.com/rss/search?q=site:espn.com+deportes&hl=es-419&gl=AR&ceid=AR:es-419",
         ],
         "dominios": ("espn.com.ar", "espn.com"),
         "resumen_largo": False,
+        "portales_directos": [
+            "https://www.espn.com.ar/futbol/",
+            "https://www.espn.com.ar/",
+        ],
     },
 }
 
@@ -79,55 +86,24 @@ def es_dominio_permitido(url: str, dominios: tuple[str, ...]) -> bool:
         return False
 
 
-def decodificar_url_google_news(url: str, dominios: tuple[str, ...]) -> str | None:
-    match = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
-    if not match:
+def decodificar_google_news_base64(url: str, dominios: tuple[str, ...]) -> str | None:
+    m = re.search(r"/(?:rss/)?articles/([A-Za-z0-9_-]+)", url)
+    if not m:
         return None
-    token = match.group(1)
-
-    # Intento 1: extraer URL ASCII embebida en base64 si existe
+    token = m.group(1)
+    token += "=" * (-len(token) % 4)
     try:
-        padded = token + "=" * (-len(token) % 4)
-        raw = base64.urlsafe_b64decode(padded.encode("ascii"))
-        encontradas = re.findall(
-            r"https?://[^\s\"'<>\\x00-\\x1f]+",
-            raw.decode("latin-1", errors="ignore"),
-        )
-        for cand in encontradas:
-            limpia = cand.split("?")[0] if "news.google.com" in cand else cand
-            if es_dominio_permitido(limpia, dominios):
-                return limpia
+        raw = base64.urlsafe_b64decode(token.encode("ascii"))
+        texto = raw.decode("latin-1", errors="ignore")
+        for dominio in dominios:
+            patron = rf"https?://[A-Za-z0-9._-]*{re.escape(dominio)}[^\s\"'<>\\x00-\x1f]+"
+            match = re.search(patron, texto)
+            if match:
+                limpia = match.group(0).rstrip(").,]\"'")
+                if es_dominio_permitido(limpia, dominios):
+                    return limpia
     except Exception:
         pass
-
-    # Intento 2: resolución vía batchexecute de Google News
-    try:
-        payload = (
-            f'f.req=[[["Fbv4je","[\\"garturlreq\\",[[\\"en-US\\",\\"US\\",[\\"FINANCE_TOP_INDICES\\",'
-            f'\\"WEB_TEST_1_0_0\\"],null,null,1,1,\\"US:en\\",null,180,null,null,null,null,null,0,null,null,[1608992140,723341000]],'
-            f'\\"en-US\\",\\"US\\",1,[2,3,4,8],1,0,\\"655000\\",0,null,0],\\"{token}\\"]",null,"generic"]]]'
-        )
-        resp = requests.post(
-            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
-            headers={
-                **HEADERS,
-                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-            },
-            data=payload,
-            timeout=TIMEOUT_SEG,
-        )
-        patron_dominios = "|".join(re.escape(d) for d in dominios)
-        m = re.search(
-            rf'https?://(?:www\.)?(?:{patron_dominios})[^\s"\\]+',
-            resp.text,
-        )
-        if m:
-            candidata = m.group(0).replace("\\u003d", "=")
-            if es_dominio_permitido(candidata, dominios):
-                return candidata
-    except Exception:
-        pass
-
     return None
 
 
@@ -144,6 +120,10 @@ def resolver_url_limpia(url: str, dominios: tuple[str, ...]) -> str | None:
         candidata = unquote(match_http.group(0))
         if es_dominio_permitido(candidata, dominios):
             return candidata
+
+    decodificada = decodificar_google_news_base64(url, dominios)
+    if decodificada:
+        return decodificada
 
     try:
         resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG, allow_redirects=True)
@@ -164,11 +144,47 @@ def resolver_url_limpia(url: str, dominios: tuple[str, ...]) -> str | None:
     except Exception:
         pass
 
-    decodificada = decodificar_url_google_news(url, dominios)
-    if decodificada:
-        return decodificada
-
     return None
+
+
+def raspar_portal_directo(portales: list[str], dominios: tuple[str, ...], limite: int) -> list[dict]:
+    encontradas = []
+    vistas = set()
+
+    for portal in portales:
+        if len(encontradas) >= limite:
+            break
+        try:
+            resp = requests.get(portal, headers=HEADERS, timeout=TIMEOUT_SEG)
+            resp.raise_for_status()
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for a in soup.find_all("a", href=True):
+                if len(encontradas) >= limite:
+                    break
+                href = a["href"].strip()
+                if href.startswith("//"):
+                    href = "https:" + href
+                elif href.startswith("/"):
+                    base = f"{urlparse(portal).scheme}://{urlparse(portal).netloc}"
+                    href = base + href
+
+                if not es_dominio_permitido(href, dominios):
+                    continue
+                if href in vistas:
+                    continue
+                if not re.search(r"/(nota|articulo|article|noticia|futbol|deportes|story)/", href, re.I):
+                    continue
+
+                titulo = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+                if len(titulo) < 28:
+                    continue
+
+                vistas.add(href)
+                encontradas.append({"titulo": titulo, "link": href})
+        except Exception as e:
+            print(f"[Aviso portal directo] {portal}: {e}")
+
+    return encontradas
 
 
 def extraer_texto_nota(url: str, max_parrafos: int = 14) -> list[str]:
@@ -363,6 +379,21 @@ def escribir_rss(
     print(f"Archivo {archivo} generado con {len(notas)} noticias de {fuente_nombre}.")
 
 
+def armar_nota(clave: str, fuente_nombre: str, titulo: str, link_limpio: str, resumen_largo: bool, max_parrafos: int) -> dict:
+    parrafos = extraer_texto_nota(link_limpio, max_parrafos=max_parrafos)
+    resumen = reescribir_con_gemini(titulo, parrafos, fuente_nombre, resumen_largo=resumen_largo)
+    slug = hashlib.md5(link_limpio.encode("utf-8")).hexdigest()[:12]
+    img_origen = extraer_imagen_nota(link_limpio)
+    img_publica = descargar_imagen_local(img_origen or "", clave, slug)
+    return {
+        "titulo": titulo,
+        "link": link_limpio,
+        "guid": f"solfm-{clave.lower()}-{slug}",
+        "resumen": resumen,
+        "img_url": img_publica,
+    }
+
+
 def procesar_medio(clave: str, cfg: dict) -> None:
     archivo = cfg["archivo"]
     fuente_nombre = cfg["fuente_nombre"]
@@ -374,6 +405,8 @@ def procesar_medio(clave: str, cfg: dict) -> None:
     notas_listas = []
 
     for feed_url in cfg["urls"]:
+        if len(notas_listas) >= MAX_NOTAS_POR_MEDIO:
+            break
         print(f"Leyendo feed deportivo de {fuente_nombre}: {feed_url}")
         parsed = feedparser.parse(feed_url, agent=HEADERS["User-Agent"])
         entries = getattr(parsed, "entries", []) or []
@@ -390,55 +423,26 @@ def procesar_medio(clave: str, cfg: dict) -> None:
 
             link_limpio = resolver_url_limpia(link_crudo, dominios)
             if not link_limpio:
-                print(
-                    f" -> Omitida ({fuente_nombre}): no se pudo resolver URL limpia "
-                    f"desde {link_crudo[:75]}..."
-                )
                 continue
 
             if link_limpio in entradas_vistas:
                 continue
             entradas_vistas.add(link_limpio)
 
-            parrafos = extraer_texto_nota(link_limpio, max_parrafos=max_parrafos)
-            resumen = reescribir_con_gemini(
-                titulo,
-                parrafos,
-                fuente_nombre,
-                resumen_largo=resumen_largo,
-            )
-
-            slug = hashlib.md5(link_limpio.encode("utf-8")).hexdigest()[:12]
-            img_origen = extraer_imagen_nota(link_limpio)
-            img_publica = descargar_imagen_local(img_origen or "", clave, slug)
-
-            notas_listas.append(
-                {
-                    "titulo": titulo,
-                    "link": link_limpio,
-                    "guid": f"solfm-{clave.lower()}-{slug}",
-                    "resumen": resumen,
-                    "img_url": img_publica,
-                }
-            )
+            nota = armar_nota(clave, fuente_nombre, titulo, link_limpio, resumen_largo, max_parrafos)
+            notas_listas.append(nota)
             print(f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] ({fuente_nombre}) OK -> {titulo}")
 
-        if len(notas_listas) >= MAX_NOTAS_POR_MEDIO:
-            break
-
-    if not notas_listas:
-        escribir_rss(
-            archivo,
-            f"Sol FM 104.9 - {fuente_nombre}",
-            fuente_nombre,
-            [],
-            resumen_largo=resumen_largo,
-        )
-        print(
-            f"[Aviso] Sin notas limpias para {fuente_nombre}. "
-            f"Se publicó {archivo} limpio (0 ítems)."
-        )
-        return
+    if not notas_listas and cfg.get("portales_directos"):
+        print(f"[Respaldo directo] Buscando notas en portales de {fuente_nombre}...")
+        directas = raspar_portal_directo(cfg["portales_directos"], dominios, MAX_NOTAS_POR_MEDIO)
+        for item in directas:
+            if item["link"] in entradas_vistas:
+                continue
+            entradas_vistas.add(item["link"])
+            nota = armar_nota(clave, fuente_nombre, item["titulo"], item["link"], resumen_largo, max_parrafos)
+            notas_listas.append(nota)
+            print(f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] ({fuente_nombre} directo) OK -> {item['titulo']}")
 
     escribir_rss(
         archivo,
