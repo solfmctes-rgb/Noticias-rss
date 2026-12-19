@@ -1,29 +1,26 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 02:32:32 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 03:33:57 +0000</lastBuildDate>
     <item>
-      <title>Agenda de TV y streaming del sábado: Belgrano - River, Madryn - Colón, ligas europeas y tenis</title>
-      <link>https://www.lanacion.com.ar/deportes/agenda-de-tv-y-streaming-del-sabado-belgrano-river-madryn-colon-ligas-europeas-y-tenis-nid18122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/agenda-de-tv-y-streaming-del-sabado-belgrano-river-madryn-colon-ligas-europeas-y-tenis-nid18122026/</guid>
-      <description>Fútbol local y exterior, Top 14 de Francia y semifinales de exhibición en el Lawn Tennis integran la oferta deportiva del día en las pantallas — Fuente: La Nación (https://www.lanacion.com.ar/deportes/agenda-de-tv-y-streaming-del-sabado-belgrano-river-madryn-colon-ligas-europeas-y-tenis-nid18122026/)</description>
-      <pubDate>Sat, 19 Dec 2026 02:12:59 +0000</pubDate>
-      <category>Deportes</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/4GQ6PNCNXVHLVLIOSYL76EMTBU.jpg?auth=85f128710d816b416f01cf14eaf85da9aecf1425bfc74047b829e6092160276e&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Thiago Almada y Franco Vázquez, responsables del ataque en River y Belgrano, que disputarán el Trofeo de Campeones en Córdoba.</media:description>
-        <media:credit role="author" scheme="urn:ebu">Canchallena</media:credit>
-      </media:content>
-      <source url="https://www.lanacion.com.ar/deportes/agenda-de-tv-y-streaming-del-sabado-belgrano-river-madryn-colon-ligas-europeas-y-tenis-nid18122026/">La Nación</source>
+      <title>Reseña: “Podría morirme ahora”, de Liliana Escliar</title>
+      <link>https://www.lanacion.com.ar/ideas/resena-podria-morirme-ahora-de-liliana-escliar-nid19122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/ideas/resena-podria-morirme-ahora-de-liliana-escliar-nid19122026/</guid>
+      <dc:creator>Natalia Blanc</dc:creator>
+      <description>El humor como trinchera frente al derrumbe — Fuente: La Nación (https://www.lanacion.com.ar/ideas/resena-podria-morirme-ahora-de-liliana-escliar-nid19122026/)</description>
+      <pubDate>Sat, 19 Dec 2026 03:16:00 +0000</pubDate>
+      <category>Ideas</category>
+      <source url="https://www.lanacion.com.ar/ideas/resena-podria-morirme-ahora-de-liliana-escliar-nid19122026/">La Nación</source>
     </item>
     <item>
       <title>Detuvieron al último prófugo por el crimen de Ramiro, el nene asesinado en un tiroteo en San Fernando</title>
       <link>https://www.infobae.com/sociedad/policiales/2026/12/18/detuvieron-al-ultimo-profugo-por-el-crimen-de-ramiro-el-nene-asesinado-en-un-tiroteo-en-san-fernando/</link>
       <guid isPermaLink="false">pol-602da4c69b518967b1de8c57c07357d6</guid>
-      <pubDate>Sat, 19 Dec 2026 01:55:29 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 02:31:36 +0000</pubDate>
       <category>Policiales</category>
       <description>En las últimas horas de este viernes, la Policía Bonaerense detuvo al último prófugo por el crimen de Ramiro Sosa , el nene de 10 años que fue asesinado de un disparo en la cabeza durante un tiroteo en el partido bonaerense de San Fernando. Se trata de Joaquín Emmanuel Chávez, de 18 años , quien era el único de los tres acusados por el homicidio que permanecía prófugo. El joven fue encontrado en la Villa Santos Vega , ubicada en la localidad de Lomas del Mirador, en el partido de La Matanza . Según fuentes policiales, el dato que llevó a los investigadores a localizar a Chávez surgió durante el allanamiento realizado más temprano este viernes en la celda de su hermana, Candela Magali Chávez , quien está alojada en la Unidad Carcelaria Nº61 de Melchor Romero, en La Plata, en el marco de una causa por comercialización de estupefacientes. En ese procedimiento, los agentes de la Estación de Policía Departamental de Seguridad de San Fernando secuestraron 91 envoltorios de clorhidrato de cocaína , con un peso total de 42,1 gramos, y tres teléfonos celulares , de acuerdo con el parte oficial. Por el hallazgo, se dio intervención a la fiscalía especializada en casos de drogas del Departamento Judicial La Plata. El fiscal Néstor Tesón , titular de la Unidad Funcional de Instrucción Nº18, dispuso las primeras medidas y luego ordenó remitir las actuaciones a la Justicia de San Fernando para su continuidad. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/18/detuvieron-al-ultimo-profugo-por-el-crimen-de-ramiro-el-nene-asesinado-en-un-tiroteo-en-san-fernando/ — Fuente: Policiales</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_602da4c69b518967.jpg" type="image/jpeg" length="14873" />
@@ -34,7 +31,7 @@
       <title>Menem tomó distancia del diputado peronista que rompió una bandera británica, pero cuestionó a Londres por Malvinas</title>
       <link>https://www.infobae.com/politica/2026/12/18/menem-tomo-distancia-del-diputado-peronista-que-rompio-una-bandera-britanica-pero-cuestiono-a-londres-por-malvinas/</link>
       <guid isPermaLink="false">pol-nac-817154ef14943a39ba2ec1e915b31c2f</guid>
-      <pubDate>Sat, 19 Dec 2026 01:55:57 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 02:32:06 +0000</pubDate>
       <category>Política</category>
       <description>El presidente de la Cámara de Diputados, Martín Menem , respondió a la Embajada Británica en Argentina que la rotura de una bandera del Reino Unido por parte del diputado peronista Aldo Leiva fue un hecho individual, sin representación ni autorización del cuerpo legislativo . No obstante, también expresó su preocupación personal por la reticencia del gobierno del Reino Unido a entablar una negociación para resolver la disputa sobre la soberanía de las Islas Malvinas y por la explotación ilegal de hidrocarburos en el área. La nota de Menem fue enviada después de que la representación diplomática británica cuestionara como “ inapropiado y ofensivo ” el gesto de Leiva durante la sesión del 16 de diciembre, en la que Diputados aprobó con media sanción el proyecto de ley de Defensa de la Soberanía Nacional. “El mismo (por el gesto) ha sido efectuado a título individual por dicho legislador”, sostuvo Menem. En ese sentido, recordó que el diputado de Unión por la Patria (UxP) había aclarado en el recinto que actuaba por una motivación personal y que no expresaba la posición de su bloque. “ El hecho no puede implicar un acto protagonizado en representación de esta Cámara ni bajo autorización de la misma ”, agregó el titular de Diputados. También señaló que el cuerpo cuenta con facultades reglamentarias para analizar las conductas de sus miembros de acuerdo con sus procedimientos vigentes. El presidente de la Cámara aclaró que su planteo no implicaba “excusar o emitir juicio de valor” sobre lo ocurrido. De todos modos, afirmó que las expresiones producidas durante el debate deben interpretarse en el contexto político de una discusión que definió como una cuestión de Estado y un mandato constitucional. Ver nota original: https://www.infobae.com/politica/2026/12/18/menem-tomo-distancia-del-diputado-peronista-que-rompio-una-bandera-britanica-pero-cuestiono-a-londres-por-malvinas/ — Fuente: Política</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_817154ef14943a39.jpg" type="image/jpeg" length="115721" />
@@ -42,35 +39,36 @@
       <source url="https://www.infobae.com/politica/2026/12/18/menem-tomo-distancia-del-diputado-peronista-que-rompio-una-bandera-britanica-pero-cuestiono-a-londres-por-malvinas/">Política</source>
     </item>
     <item>
-      <title>Video: la mágica Gran Willy de Ugo Carabelli ante Darderi en su camino a las semis del Road to Australia</title>
-      <link>https://www.ole.com.ar/tenis/video-magica-gran-willy-ugo-carabelli-darderi-camino-semis-road-to-australia_0_Wb5J2ppRVg.html</link>
-      <guid isPermaLink="false">solfm-ole-ce6b08cd1131</guid>
-      <pubDate>Sat, 19 Dec 2026 01:51:01 +0000</pubDate>
-      <source url="https://www.ole.com.ar/tenis/video-magica-gran-willy-ugo-carabelli-darderi-camino-semis-road-to-australia_0_Wb5J2ppRVg.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_ce6b08cd1131.jpg" type="image/jpeg" length="100000" />
-      <description>Ugo Carabelli, ovacionado tras su espectacular Gran Willy. Camilo Ugo Carabelli (65°) no necesitó de una varita para hacer magia en Palermo: le alcanzó con su raqueta. Por los cuartos de final del Road to Australia, el porteño venció al italoargentino Luciano Darderi (21°) por 6-2, 6-7 y 7-4 y se metió entre los cuatro mejores del certamen. Sin embargo, más allá del resultado, el Brujo dejó una perlita que se robó todas las miradas: una espectacular Gran Willy. El torneo de exhibición, que transita su segunda edición, se disputa sobre cemento en el Buenos Aires Lawn Tennis Club y sirve como preparación para el Abierto de Australia , primer Grand Slam de la temporada 2027, que se desarrollará del 17 al 31 de enero. La genialidad del argentino llegó en un momento delicado del segundo set. Con el marcador 4-5 y 40-40, el Brujo sacó abierto y, tras una potente devolución de su rival, ejecutó un exquisito drop shot que obligó a Darderi a correr hacia la red. El geselino alcanzó la pelota y respondió con un globo que obligó a Camilo a retroceder hasta el fondo de la cancha. Allí, de espaldas a la red y tras el pique de la pelota, Ugo Carabelli sacó de la galera una Gran Willy en forma de globo que superó a su rival y lo dejó sin posibilidades de respuesta. El puntazo le permitió ponerse en ventaja en el game y desató una ovación de los espectadores presentes en el BALTC. El Brujo, consciente de la genialidad que acababa de protagonizar, agradeció los aplausos del público. — Fuente: Olé (https://www.ole.com.ar/tenis/video-magica-gran-willy-ugo-carabelli-darderi-camino-semis-road-to-australia_0_Wb5J2ppRVg.html)</description>
+      <title>River y Belgrano, cara a cara otra vez: definen al campeón de campeones</title>
+      <link>https://www.ole.com.ar/futbol-primera/river-belgrano-trofeo-campeones-dia-hora-claves-ponzio-zielinski_0_Idq1TBmJki.html</link>
+      <guid isPermaLink="false">solfm-ole-6ff8686c49a2</guid>
+      <pubDate>Sat, 19 Dec 2026 02:26:56 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-primera/river-belgrano-trofeo-campeones-dia-hora-claves-ponzio-zielinski_0_Idq1TBmJki.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_6ff8686c49a2.jpg" type="image/jpeg" length="100000" />
+      <description>Nada es igual. ¿Cuántas cosas pueden cambiar en 209 días ? La cantidad de agua que corrió debajo la Cañada cordobesa hace que este Trofeo de Campeones con increíbles coincidencias sea muy diferente a aquella final del Apertura , particularmente en el mismo estadio y con un marco muy similar. Porque Belgrano llega con casi un mes de inactividad y el cansancio de físico y mental de uno de los mejores años de su historia. Y porque River , fundamentalmente, ahora está envalentonado con el título de la semana pasada y presenta mucha más jerarquía. Pochoclos en mano, este último partido de la temporada del fútbol argentino en un Kempes a reventar y una ciudad revolucionada por la presencia de los vigentes campeones del Clausura atrae por todos lados. Primero, y nada menor, porque el césped no será excusa. Y después, porque ambos llegan con motivos para poder sumar su segunda estrella del 2026 e iniciar unas merecidas vacaciones tan tarde como ningún otro de los 28 equipos de la Liga. River, evidentemente, parte como favorito . Este River recibido por una multitud el viernes a la noche en el Holiday Inn y que, después de unos días en los que relajó piernas y reseteó, afronta un encuentro que le puede servir para seguir aumentando esa aura ganadora: si bien el máximo objetivo del semestre fue cumplido y todavía queda un poco de resaca del inolvidable día en La Plata, terminar el año con una sonrisa y con Nicolás Otamendi levantando una nueva copa es una imagen más que tentadora para un plantel que empieza a volverse especialista en los mano a mano. Ni hablar de que, además, significaría el pase a la Supercopa Argentina y Supercopa Internacional del 2027, ambas contra Boca (también Recopa de Campeones 2028). Video: @gastonpestarino - @lucasbenda - Facu Echarren Si hay ilusión en la interna y en los hinchas no es solamente por lo sucedido hace una semana: las diferencias entre este equipo y el que definió el Apertura el 24 de mayo contra el mismo rival y en el mismo estadio son notables. Época de precontainer, Kendry Páez, Salas, Castaño y Galoppo todavía eran piezas de recambio y de mitad de cancha para adelante solo repite Tomás Galván dentro del once inicial. Atrás, Beltrán, Rivero y Acuña. Sí, el upgrade cualitativo que se llevó adelante para este segundo semestre y que llevó un poco de tiempo para amalgamarse está a la vista. Quizás, para esta noche de sábado, el tema en el equipo de Ponzio pase por qué tan fresco de la cabeza pueda estar y hasta qué punto el título del Clausura termina siendo un motor y no un relajamiento (el martes, por caso, el plantel se entrenó con la compañía de la copa). Sin ninguna duda en la formación ( Gio González reemplaza al desgarrado Montiel ), el desafío será otra vez mostrar el fútbol que se vio en los playoffs , cuidarse de un rival que ataca directo y tener a las individualidades nuevamente en el pico: si Angelito Correa, Almada, Andrada y el chico Espíndola están lúcidos y Driussi traduce en gol ese olfato que siempre tiene, la cosa se encaminará para arrancar el merecido descanso pasado de copas. — Fuente: Olé (https://www.ole.com.ar/futbol-primera/river-belgrano-trofeo-campeones-dia-hora-claves-ponzio-zielinski_0_Idq1TBmJki.html)</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganÃ³ a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Sat, 19 Dec 2026 01:51:38 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 02:27:31 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trÃ¡gico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. RepasÃ¡ lo mejor del duelo. Inter Miami venciÃ³ por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 aÃ±os Santiago Morales adelantÃ³ a Las Garzas a los 15 minutos, Patrik Mercado igualÃ³ el marcador segundos mÃ¡s tarde y Lionel Messi , quien ingresÃ³ en el segundo tiempo junto a Rodrigo De Paul, anotÃ³ de penal y le dio el triunfo definitivo al conjunto estadounidense. RepasÃ¡ lo mejor del partido. — Fuente: TyC Sports (https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html)</description>
     </item>
     <item>
-      <title>Javier Milei hablará en cadena nacional el próximo martes 22 de diciembre a las 20.30</title>
-      <link>https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-defender-la-propiedad-es-terminar-con-la-inflacion-dijo-el-nid18122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-defender-la-propiedad-es-terminar-con-la-inflacion-dijo-el-nid18122026/</guid>
-      <description>El minuto a minuto de las decisiones del jefe de Estado, las reacciones de la oposición y las declaraciones de los funcionarios — Fuente: La Nación (https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-defender-la-propiedad-es-terminar-con-la-inflacion-dijo-el-nid18122026/)</description>
-      <pubDate>Sat, 19 Dec 2026 02:08:44 +0000</pubDate>
-      <category>Política</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/X6ROOE2KCJGSTOKWHXHQ4VL2S4.JPG?auth=4489efe528252a23f0dd5fac8c8d2058bacf811a5dcef71192aa436681329e92&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">El presidente argentino Javier Milei fue invitado al America Business Forum </media:description>
-        <media:credit role="author" scheme="urn:ebu">CHANDAN KHANNA</media:credit>
+      <title>Joyas escondidas: 4 restaurantes en museos que vale la pena descubrir</title>
+      <link>https://www.lanacion.com.ar/revista-lugares/joyas-escondidas-4-restaurantes-en-museos-que-vale-la-pena-descubrir-nid19122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/revista-lugares/joyas-escondidas-4-restaurantes-en-museos-que-vale-la-pena-descubrir-nid19122026/</guid>
+      <dc:creator>Vicky Guazzone di Passalacqua</dc:creator>
+      <description>Palacios, bibliotecas y salas de arte alojan cocinas con equipo, carta y público propios — Fuente: La Nación (https://www.lanacion.com.ar/revista-lugares/joyas-escondidas-4-restaurantes-en-museos-que-vale-la-pena-descubrir-nid19122026/)</description>
+      <pubDate>Sat, 19 Dec 2026 03:15:00 +0000</pubDate>
+      <category>Revista Lugares</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/VIDUWND5BNARNBDU7OJSIAUPQI.jpg?auth=4b9f9539b416d2111786707ed0f3247495ce50a25292a42efb0e735af6818a54&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">Para no competir con la riqueza arquitectónica del palacio, se construyó un invernadero que aloja al restaurante Los Jardines de las Barquín</media:description>
+        <media:credit role="author" scheme="urn:ebu">Mariana Eliano</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-defender-la-propiedad-es-terminar-con-la-inflacion-dijo-el-nid18122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/revista-lugares/joyas-escondidas-4-restaurantes-en-museos-que-vale-la-pena-descubrir-nid19122026/">La Nación</source>
     </item>
   </channel>
 </rss>
