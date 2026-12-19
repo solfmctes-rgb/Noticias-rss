@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import os
 import re
@@ -51,7 +52,8 @@ FUENTES_DEPORTES = {
         "fuente_nombre": "ESPN",
         "urls": [
             "https://news.google.com/rss/search?q=site:espn.com.ar+futbol&hl=es-419&gl=AR&ceid=AR:es-419",
-            "https://news.google.com/rss/search?q=site:espn.com+deportes&hl=es-419&gl=AR&ceid=AR:es-419",
+            "https://news.google.com/rss/search?q=site:espn.com.ar&hl=es-419&gl=AR&ceid=AR:es-419",
+            "https://news.google.com/rss/search?q=site:espn.com+futbol+argentina&hl=es-419&gl=AR&ceid=AR:es-419",
         ],
         "dominios": ("espn.com.ar", "espn.com"),
         "resumen_largo": False,
@@ -75,6 +77,58 @@ def es_dominio_permitido(url: str, dominios: tuple[str, ...]) -> bool:
         return any(host == d or host.endswith(f".{d}") for d in dominios)
     except Exception:
         return False
+
+
+def decodificar_url_google_news(url: str, dominios: tuple[str, ...]) -> str | None:
+    match = re.search(r"/articles/([A-Za-z0-9_-]+)", url)
+    if not match:
+        return None
+    token = match.group(1)
+
+    # Intento 1: extraer URL ASCII embebida en base64 si existe
+    try:
+        padded = token + "=" * (-len(token) % 4)
+        raw = base64.urlsafe_b64decode(padded.encode("ascii"))
+        encontradas = re.findall(
+            r"https?://[^\s\"'<>\\x00-\\x1f]+",
+            raw.decode("latin-1", errors="ignore"),
+        )
+        for cand in encontradas:
+            limpia = cand.split("?")[0] if "news.google.com" in cand else cand
+            if es_dominio_permitido(limpia, dominios):
+                return limpia
+    except Exception:
+        pass
+
+    # Intento 2: resolución vía batchexecute de Google News
+    try:
+        payload = (
+            f'f.req=[[["Fbv4je","[\\"garturlreq\\",[[\\"en-US\\",\\"US\\",[\\"FINANCE_TOP_INDICES\\",'
+            f'\\"WEB_TEST_1_0_0\\"],null,null,1,1,\\"US:en\\",null,180,null,null,null,null,null,0,null,null,[1608992140,723341000]],'
+            f'\\"en-US\\",\\"US\\",1,[2,3,4,8],1,0,\\"655000\\",0,null,0],\\"{token}\\"]",null,"generic"]]]'
+        )
+        resp = requests.post(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            headers={
+                **HEADERS,
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            },
+            data=payload,
+            timeout=TIMEOUT_SEG,
+        )
+        patron_dominios = "|".join(re.escape(d) for d in dominios)
+        m = re.search(
+            rf'https?://(?:www\.)?(?:{patron_dominios})[^\s"\\]+',
+            resp.text,
+        )
+        if m:
+            candidata = m.group(0).replace("\\u003d", "=")
+            if es_dominio_permitido(candidata, dominios):
+                return candidata
+    except Exception:
+        pass
+
+    return None
 
 
 def resolver_url_limpia(url: str, dominios: tuple[str, ...]) -> str | None:
@@ -109,6 +163,10 @@ def resolver_url_limpia(url: str, dominios: tuple[str, ...]) -> str | None:
                     return href
     except Exception:
         pass
+
+    decodificada = decodificar_url_google_news(url, dominios)
+    if decodificada:
+        return decodificada
 
     return None
 
