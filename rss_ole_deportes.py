@@ -12,7 +12,7 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
-TIMEOUT_SEG = 20
+TIMEOUT_SEG = 15
 MAX_NOTAS_POR_MEDIO = 5
 SOLFM_BASE_URL = "https://solfmctes-rgb.github.io/Noticias-rss"
 NS_CONTENT = "http://purl.org/rss/1.0/modules/content/"
@@ -36,7 +36,10 @@ FUENTES_DEPORTES = {
         ],
         "dominios": ("ole.com.ar",),
         "resumen_largo": True,
-        "portales_directos": [],
+        "portales_directos": [
+            "https://www.ole.com.ar/futbol-primera/",
+            "https://www.ole.com.ar/",
+        ],
     },
     "TYC_SPORTS": {
         "archivo": "rss_tyc.xml",
@@ -147,7 +150,11 @@ def resolver_url_limpia(url: str, dominios: tuple[str, ...]) -> str | None:
     return None
 
 
-def raspar_portal_directo(portales: list[str], dominios: tuple[str, ...], limite: int) -> list[dict]:
+def raspar_portal_directo(
+    portales: list[str],
+    dominios: tuple[str, ...],
+    limite: int,
+) -> list[dict]:
     encontradas = []
     vistas = set()
 
@@ -172,7 +179,11 @@ def raspar_portal_directo(portales: list[str], dominios: tuple[str, ...], limite
                     continue
                 if href in vistas:
                     continue
-                if not re.search(r"/(nota|articulo|article|noticia|futbol|deportes|story)/", href, re.I):
+                if not re.search(
+                    r"/(nota|articulo|article|noticia|futbol|deportes|story)/",
+                    href,
+                    re.I,
+                ):
                     continue
 
                 titulo = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
@@ -187,35 +198,35 @@ def raspar_portal_directo(portales: list[str], dominios: tuple[str, ...], limite
     return encontradas
 
 
-def extraer_texto_nota(url: str, max_parrafos: int = 14) -> list[str]:
+def obtener_html_y_imagen(url: str, max_parrafos: int = 14) -> tuple[list[str], str | None]:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
-        for tag in soup(["script", "style", "noscript", "iframe", "svg", "nav", "footer", "aside"]):
-            tag.decompose()
-        parrafos = []
-        for p in soup.find_all("p"):
-            txt = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
-            if len(txt) >= 45 and "cookies" not in txt.lower():
-                parrafos.append(txt)
-        return parrafos[:max_parrafos]
-    except Exception:
-        return []
 
-
-def extraer_imagen_nota(url: str) -> str | None:
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
+        img_url = None
         for attr_name, attr_val in (("property", "og:image"), ("name", "twitter:image")):
             meta = soup.find("meta", attrs={attr_name: attr_val})
             if meta and meta.get("content", "").startswith("http"):
-                return meta["content"].strip()
-    except Exception:
-        pass
-    return None
+                img_url = meta["content"].strip()
+                break
+
+        for tag in soup(
+            ["script", "style", "noscript", "iframe", "svg", "nav", "footer", "aside"]
+        ):
+            tag.decompose()
+
+        parrafos = [
+            re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
+            for p in soup.find_all("p")
+        ]
+        parrafos = [
+            t for t in parrafos if len(t) >= 45 and "cookies" not in t.lower()
+        ][:max_parrafos]
+        return parrafos, img_url
+    except Exception as e:
+        print(f"[Aviso nota] {url}: {e}")
+        return [], None
 
 
 def reescribir_con_gemini(
@@ -269,7 +280,7 @@ def reescribir_con_gemini(
         }
         for espera in (2, 6):
             try:
-                resp = requests.post(url, json=payload, timeout=40)
+                resp = requests.post(url, json=payload, timeout=30)
                 if resp.status_code == 200:
                     data = resp.json()
                     partes = (
@@ -318,6 +329,16 @@ def formatear_parrafos_html(texto: str) -> str:
     if not bloques and texto:
         bloques = [texto.strip()]
     return "".join(f"<p>{b}</p>" for b in bloques)
+
+
+def xml_previo_tiene_items(archivo: str) -> bool:
+    if not os.path.exists(archivo):
+        return False
+    try:
+        root = ET.parse(archivo).getroot()
+        return len(root.findall(".//item")) > 0
+    except Exception:
+        return False
 
 
 def escribir_rss(
@@ -379,11 +400,22 @@ def escribir_rss(
     print(f"Archivo {archivo} generado con {len(notas)} noticias de {fuente_nombre}.")
 
 
-def armar_nota(clave: str, fuente_nombre: str, titulo: str, link_limpio: str, resumen_largo: bool, max_parrafos: int) -> dict:
-    parrafos = extraer_texto_nota(link_limpio, max_parrafos=max_parrafos)
-    resumen = reescribir_con_gemini(titulo, parrafos, fuente_nombre, resumen_largo=resumen_largo)
+def armar_nota(
+    clave: str,
+    fuente_nombre: str,
+    titulo: str,
+    link_limpio: str,
+    resumen_largo: bool,
+    max_parrafos: int,
+) -> dict:
+    parrafos, img_origen = obtener_html_y_imagen(link_limpio, max_parrafos=max_parrafos)
+    resumen = reescribir_con_gemini(
+        titulo,
+        parrafos,
+        fuente_nombre,
+        resumen_largo=resumen_largo,
+    )
     slug = hashlib.md5(link_limpio.encode("utf-8")).hexdigest()[:12]
-    img_origen = extraer_imagen_nota(link_limpio)
     img_publica = descargar_imagen_local(img_origen or "", clave, slug)
     return {
         "titulo": titulo,
@@ -408,7 +440,14 @@ def procesar_medio(clave: str, cfg: dict) -> None:
         if len(notas_listas) >= MAX_NOTAS_POR_MEDIO:
             break
         print(f"Leyendo feed deportivo de {fuente_nombre}: {feed_url}")
-        parsed = feedparser.parse(feed_url, agent=HEADERS["User-Agent"])
+        try:
+            resp_feed = requests.get(feed_url, headers=HEADERS, timeout=TIMEOUT_SEG)
+            print(f"HTTP {resp_feed.status_code} en {fuente_nombre} ({feed_url})")
+            parsed = feedparser.parse(resp_feed.content)
+        except Exception as e:
+            print(f"[Aviso feed] {fuente_nombre}: {e}")
+            parsed = feedparser.parse(feed_url, agent=HEADERS["User-Agent"])
+
         entries = getattr(parsed, "entries", []) or []
         print(f"Entradas encontradas en {fuente_nombre}: {len(entries)}")
 
@@ -429,20 +468,46 @@ def procesar_medio(clave: str, cfg: dict) -> None:
                 continue
             entradas_vistas.add(link_limpio)
 
-            nota = armar_nota(clave, fuente_nombre, titulo, link_limpio, resumen_largo, max_parrafos)
+            nota = armar_nota(
+                clave,
+                fuente_nombre,
+                titulo,
+                link_limpio,
+                resumen_largo,
+                max_parrafos,
+            )
             notas_listas.append(nota)
             print(f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] ({fuente_nombre}) OK -> {titulo}")
 
     if not notas_listas and cfg.get("portales_directos"):
         print(f"[Respaldo directo] Buscando notas en portales de {fuente_nombre}...")
-        directas = raspar_portal_directo(cfg["portales_directos"], dominios, MAX_NOTAS_POR_MEDIO)
+        directas = raspar_portal_directo(
+            cfg["portales_directos"], dominios, MAX_NOTAS_POR_MEDIO
+        )
         for item in directas:
             if item["link"] in entradas_vistas:
                 continue
             entradas_vistas.add(item["link"])
-            nota = armar_nota(clave, fuente_nombre, item["titulo"], item["link"], resumen_largo, max_parrafos)
+            nota = armar_nota(
+                clave,
+                fuente_nombre,
+                item["titulo"],
+                item["link"],
+                resumen_largo,
+                max_parrafos,
+            )
             notas_listas.append(nota)
-            print(f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] ({fuente_nombre} directo) OK -> {item['titulo']}")
+            print(
+                f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] "
+                f"({fuente_nombre} directo) OK -> {item['titulo']}"
+            )
+
+    if not notas_listas and xml_previo_tiene_items(archivo):
+        print(
+            f"[Conservado] Sin notas nuevas para {fuente_nombre}; "
+            f"se mantiene {archivo} previo."
+        )
+        return
 
     escribir_rss(
         archivo,
@@ -455,7 +520,10 @@ def procesar_medio(clave: str, cfg: dict) -> None:
 
 def main() -> None:
     for clave, cfg in FUENTES_DEPORTES.items():
-        procesar_medio(clave, cfg)
+        try:
+            procesar_medio(clave, cfg)
+        except Exception as e:
+            print(f"[Error medio] {clave}: {e}")
 
 
 if __name__ == "__main__":
