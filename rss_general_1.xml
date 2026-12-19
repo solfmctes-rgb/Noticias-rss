@@ -1,29 +1,30 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:57:23 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:21:33 +0000</lastBuildDate>
     <item>
-      <title>Cómo actúan los edulcorantes en el cuerpo y qué efectos pueden tener en la salud</title>
-      <link>https://www.lanacion.com.ar/sociedad/como-actuan-los-edulcorantes-en-el-cuerpo-y-que-efectos-pueden-tener-en-la-salud-nid15122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/como-actuan-los-edulcorantes-en-el-cuerpo-y-que-efectos-pueden-tener-en-la-salud-nid15122026/</guid>
-      <description>Jorge Tartaglione analizó en LN+ el impacto real de los endulzantes artificiales en el metabolismo, desmintió mitos sobre su toxicidad y explicó por qué no resultan efectivos para adelgazar — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/como-actuan-los-edulcorantes-en-el-cuerpo-y-que-efectos-pueden-tener-en-la-salud-nid15122026/)</description>
-      <pubDate>Fri, 18 Dec 2026 22:51:00 +0000</pubDate>
-      <category>Sociedad</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/AU5M244NX5FSRADF5JLSJNFWU4.jpg?auth=22c9bb80d8ece9a796c9a6955cfc00be6bba762f5e425f3111770b94d481c6a6&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Algunos endulzantes pueden ser perjudiciales para la salud</media:description>
-        <media:credit role="author" scheme="urn:ebu">Pexels</media:credit>
+      <title>El juez Lijo resolvió que Adorni deje de ser investigado por corrupción y envió su caso al fuero Penal Económico</title>
+      <link>https://www.lanacion.com.ar/politica/el-juez-lijo-resolvio-que-adorni-deje-de-ser-investigado-por-corrupcion-y-envio-su-casa-al-fuero-nid18122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/politica/el-juez-lijo-resolvio-que-adorni-deje-de-ser-investigado-por-corrupcion-y-envio-su-casa-al-fuero-nid18122026/</guid>
+      <dc:creator>Federico González del Solar</dc:creator>
+      <description>El magistrado firmó el pase a la Justicia en lo Penal Económico, como había pedido el fiscal Gerardo Pollicita; el exfuncionario será ahora investigado por evasión fiscal — Fuente: La Nación (https://www.lanacion.com.ar/politica/el-juez-lijo-resolvio-que-adorni-deje-de-ser-investigado-por-corrupcion-y-envio-su-casa-al-fuero-nid18122026/)</description>
+      <pubDate>Sat, 19 Dec 2026 00:13:32 +0000</pubDate>
+      <category>Política</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/ZVQIHQWBJ5HQBIDVAFCYORWWQY.JPG?auth=9181669acefdc8d96bd46048e19ddf4b67cd2b60c3231cd5b79cdbb1cacb51d2&amp;smart=true&amp;width=1253&amp;height=940" type="image/jpeg" height="940" width="1253">
+        <media:description type="plain">El giro implica que la Justicia dio crédito a la explicación que ofreció Adorni sobre las criptomonedas</media:description>
+        <media:credit role="author" scheme="urn:ebu">Augusto Famulari</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/sociedad/como-actuan-los-edulcorantes-en-el-cuerpo-y-que-efectos-pueden-tener-en-la-salud-nid15122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/politica/el-juez-lijo-resolvio-que-adorni-deje-de-ser-investigado-por-corrupcion-y-envio-su-casa-al-fuero-nid18122026/">La Nación</source>
     </item>
     <item>
       <title>El mensaje intimidatorio que apareció en los dos paquetes explosivos hallados en YPF y Correo Argentino</title>
       <link>https://www.infobae.com/sociedad/policiales/2026/12/18/el-mensaje-intimidatorio-que-aparecio-en-los-dos-paquetes-explosivos-hallados-en-ypf-y-correo-argentino/</link>
       <guid isPermaLink="false">pol-f92dc1aab2d6b9d27c1a12ed83c6b035</guid>
-      <pubDate>Fri, 18 Dec 2026 22:42:49 +0000</pubDate>
+      <pubDate>Fri, 18 Dec 2026 22:56:28 +0000</pubDate>
       <category>Policiales</category>
       <description>“Siempre con la tierra salvaje. Siempre por la anarquía”. El mensaje, escrito con lapicera, fue hallado en dos de los tres paquetes que quedaron bajo investigación este viernes, tras los operativos realizados en el edificio central de YPF, en Puerto Madero, y en una planta del Correo Argentino, en Monte Grande. La frase es uno de los elementos centrales que conecta ambos casos y que se convirtió en una pista clave para la Justicia que busca determinar quién estuvo detrás de los envíos. Según supo Infobae, las pericias realizadas sobre las encomiendas permitieron establecer que dos de los tres paquetes contenían explosivos . Uno de ellos fue el que llegó al edificio central de YPF, el cual estaba dirigido al presidente de la compañía, Horacio Marín. Se trataba de una caja de madera envuelta en film transparente, que tenía una etiqueta con el nombre del CEO. Tras la intervención de los especialistas, el contenido fue identificado como un artefacto detonante improvisado y fue neutralizado. A partir de ese envío, la investigación avanzó sobre el remitente de la encomienda. Así, se identificó otros dos similares en la planta de Correo Argentino en Monte Grande, partido de Esteban Echeverría. Ambos envíos fueron examinados: uno de ellos dio negativo para explosivos, pero el otro también contenía un artefacto detonante. Este estaba dirigido a Sergio Martín Álvarez, director de Parques Nacionales. El procedimiento obligó a desplegar un operativo de seguridad en las instalaciones postales. Este mediodía, las autoridades dispusieron la evacuación preventiva de la planta para permitir que los especialistas trabajaran sobre los paquetes y realizaran las pericias correspondientes. Durante el operativo intervinieron efectivos policiales y personal especializado en explosivos. Una vez concluidos los trabajos y realizadas las verificaciones, los trabajadores pudieron regresar a sus puestos y la actividad en la planta se reanudó. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/18/el-mensaje-intimidatorio-que-aparecio-en-los-dos-paquetes-explosivos-hallados-en-ypf-y-correo-argentino/ — Fuente: Policiales</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_f92dc1aab2d6b9d2.jpg" type="image/jpeg" length="14873" />
@@ -34,7 +35,7 @@
       <title>El lunes habrá paro escalonado en las líneas de subterráneo y Premetro</title>
       <link>https://www.infobae.com/politica/2026/12/18/el-lunes-habra-paro-escalonado-en-las-lineas-de-subterraneo-y-premetro/</link>
       <guid isPermaLink="false">pol-nac-c04998807ff723a4fa788191ff84bfcc</guid>
-      <pubDate>Fri, 18 Dec 2026 22:43:19 +0000</pubDate>
+      <pubDate>Fri, 18 Dec 2026 22:56:57 +0000</pubDate>
       <category>Política</category>
       <description>Los metrodelegados confirmaron su adhesión a la jornada nacional de protesta convocada por la Confederación General del Trabajo (CGT) para el lunes 21 de diciembre, con una interrupción del servicio en franjas horarias distintas para cada línea del subte y el Premetro entre las 11 y las 15 . La medida, resuelta por la Asociación Gremial de Trabajadores del Subterráneo y Premetro (AGTSyP) , distribuye las cuatro horas de protesta de manera que el reclamo tenga presencia durante toda esa ventana horaria, en lugar de concentrarse en un único bloque. El cronograma arrancará a las 11 con el corte de las líneas D y H. Una hora después, a las 12, será el turno de las líneas B y C. Entre las 13 y las 14 se detendrán la línea E y el Premetro, y el esquema cerrará con la línea A, que permanecerá sin servicio entre las 14 y las 15. Cada ramal estará interrumpido durante una hora, de modo que la totalidad del sistema de subterráneos atraviese algún tramo de la protesta a lo largo de la jornada. El secretario general de la AGTSyP, Néstor Segovia , confirmó a Infobae la adhesión del gremio a la jornada de protesta y fue crítico de la convocatoria de la central obrera: “La medida de fuerza de la CGT es débil, poca. Nosotros pedimos un paro de 24 horas, pero adherimos porque algo hay que hacer, hay que expresar nuestra disconformidad con la política de este gobierno” , afirmó. Transporte: qué servicios circularán y cuáles siguen en evaluación El impacto en la movilidad del AMBA y del interior del país presenta definiciones dispares. La Unión Tranviarios Automotor (UTA) , cuyo titular, Roberto Fernández , cuestionó la modalidad de la protesta, confirmó que los colectivos circularán con normalidad. En contraste, el sector aeronáutico quedará paralizado entre las 10 y las 14 por la adhesión de la Asociación de Pilotos de Líneas Aéreas (APLA) y la Asociación Argentina de Aeronavegantes (AAA) . Ver nota original: https://www.infobae.com/politica/2026/12/18/el-lunes-habra-paro-escalonado-en-las-lineas-de-subterraneo-y-premetro/ — Fuente: Política</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_c04998807ff723a4.jpg" type="image/jpeg" length="128530" />
@@ -42,32 +43,33 @@
       <source url="https://www.infobae.com/politica/2026/12/18/el-lunes-habra-paro-escalonado-en-las-lineas-de-subterraneo-y-premetro/">Política</source>
     </item>
     <item>
-      <title>De debutar a los 15 años en Almirante a ser la bandera de Colón: la historia de Nacho Lago</title>
-      <link>https://www.ole.com.ar/futbol-ascenso/nacholago-colon-primeranacional-almirantebrown-talleres-madryn-final-ascenso_0_Mm52PLCHhl.html</link>
-      <guid isPermaLink="false">solfm-ole-65e190cf45b7</guid>
-      <pubDate>Fri, 18 Dec 2026 22:38:13 +0000</pubDate>
-      <source url="https://www.ole.com.ar/futbol-ascenso/nacholago-colon-primeranacional-almirantebrown-talleres-madryn-final-ascenso_0_Mm52PLCHhl.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_65e190cf45b7.jpg" type="image/jpeg" length="100000" />
-      <description>Es bien sabido que en el fútbol no se puede ganar con individualidades. Es necesario conformar un equipo alrededor de esa figurita que la acompañe durante el año para poder conseguir resultados. En Colón lo entendieron a la perfección y por eso hoy el Sabalero está donde está: a 90 minutos de volver a Primera . Táctica infalible: mimar a la estrella y rodearla de jugadores que la potencien. Porque, si hoy el Negro tiene motivos para soñar, en gran parte se lo debe a Nacho Lago . Porque sí, los Lértora, los Rasmussen, los Conejo Giménez, los Sarmiento o hasta los Bonansea tuvieron rendimientos más que positivos a lo largo de la Primera Nacional , pero lo del 10 fue superlativo . Con los números alcanzaría para entender lo que significa el pibe para este equipo, pero es que ni así se grafica porque sus estadísticas no le hacen justicia a lo que fue su nivel: 17 goles y 8 asistencias en 39 partidos , y se quedó corto... — Fuente: Olé</description>
-      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_65e190cf45b7.jpg" alt="De debutar a los 15 años en Almirante a ser la bandera de Colón: la historia de Nacho Lago" /&gt;&lt;/p&gt;&lt;p&gt;Es bien sabido que en el fútbol no se puede ganar con individualidades. Es necesario conformar un equipo alrededor de esa figurita que la acompañe durante el año para poder conseguir resultados. En Colón lo entendieron a la perfección y por eso hoy el Sabalero está donde está: a 90 minutos de volver a Primera . Táctica infalible: mimar a la estrella y rodearla de jugadores que la potencien. Porque, si hoy el Negro tiene motivos para soñar, en gran parte se lo debe a Nacho Lago . Porque sí, los Lértora, los Rasmussen, los Conejo Giménez, los Sarmiento o hasta los Bonansea tuvieron rendimientos más que positivos a lo largo de la Primera Nacional , pero lo del 10 fue superlativo . Con los números alcanzaría para entender lo que significa el pibe para este equipo, pero es que ni así se grafica porque sus estadísticas no le hacen justicia a lo que fue su nivel: 17 goles y 8 asistencias en 39 partidos , y se quedó corto...&lt;/p&gt;</content>
+      <title>Gimnasia sueña con repatriar a Milton Casco: los detalles de la negociación y el optimismo en La Plata</title>
+      <link>https://www.ole.com.ar/gimnasia-y-esgrima/gimnasia-milton-casco-atletico-nacional-regreso-vuelta-lobo_0_RE8zqa51a7.html</link>
+      <guid isPermaLink="false">solfm-ole-739fed4d8299</guid>
+      <pubDate>Fri, 18 Dec 2026 22:51:56 +0000</pubDate>
+      <source url="https://www.ole.com.ar/gimnasia-y-esgrima/gimnasia-milton-casco-atletico-nacional-regreso-vuelta-lobo_0_RE8zqa51a7.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_739fed4d8299.jpg" type="image/jpeg" length="100000" />
+      <description>Volver a casa. Regresar a donde fue feliz. Los sentimientos en el fútbol, como en la vida, siempre influyen en las decisiones que pueden llegar a tomar las personas y, en este caso, los futbolistas. Milton Casco , que se terminó de formar, debutó y se transformó en profesional con la camiseta de Gimnasia , volverá al país el 29 de diciembre y, tras unos primeros contactos telefónicos, se dispondrá a escuchar la propuesta de la dirigencia tripera , que sueña con repatriar al lateral. Al ex River se le termina su vínculo con Atlético Nacional a fines de este año y quedaría con el pase en su poder , tras disputar 35 partidos a lo largo de la temporada, en los cuales marcó dos tantos y repartió la misma cantidad de asistencias. A pesar de su cercanía a los 40 años, el nacido en Entre Ríos mantiene su vigencia tanto física como futbolística. — Fuente: Olé</description>
+      <content>&lt;p&gt;&lt;img src="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_739fed4d8299.jpg" alt="Gimnasia sueña con repatriar a Milton Casco: los detalles de la negociación y el optimismo en La Plata" /&gt;&lt;/p&gt;&lt;p&gt;Volver a casa. Regresar a donde fue feliz. Los sentimientos en el fútbol, como en la vida, siempre influyen en las decisiones que pueden llegar a tomar las personas y, en este caso, los futbolistas. Milton Casco , que se terminó de formar, debutó y se transformó en profesional con la camiseta de Gimnasia , volverá al país el 29 de diciembre y, tras unos primeros contactos telefónicos, se dispondrá a escuchar la propuesta de la dirigencia tripera , que sueña con repatriar al lateral. Al ex River se le termina su vínculo con Atlético Nacional a fines de este año y quedaría con el pase en su poder , tras disputar 35 partidos a lo largo de la temporada, en los cuales marcó dos tantos y repartió la misma cantidad de asistencias. A pesar de su cercanía a los 40 años, el nacido en Entre Ríos mantiene su vigencia tanto física como futbolística.&lt;/p&gt;</content>
     </item>
     <item>
-      <title>Pronóstico del tiempo: hasta cuándo seguirá el calor intenso en AMBA, según el SMN</title>
-      <link>https://www.lanacion.com.ar/sociedad/cuando-sera-el-dia-mas-caluroso-de-la-semana-en-amba-segun-el-smn-nid17122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/cuando-sera-el-dia-mas-caluroso-de-la-semana-en-amba-segun-el-smn-nid17122026/</guid>
-      <description>Las temperaturas podrían acercarse a los 35°C antes de un cambio de tiempo; rige una alerta amarilla por tormentas para la noche de este jueves y la madrugada del viernes — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/cuando-sera-el-dia-mas-caluroso-de-la-semana-en-amba-segun-el-smn-nid17122026/)</description>
-      <pubDate>Fri, 18 Dec 2026 22:51:00 +0000</pubDate>
-      <category>Sociedad</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/UOO6WG52BFFNVHFA6TAGU3DVEA.png?auth=adf9453650e5954f5dabfbb24e8de4eb29646303bbed2167b081f47433b4710f&amp;smart=true&amp;width=566&amp;height=392" type="image/png" height="392" width="566">
-        <media:description type="plain">Mapa de Meteored</media:description>
+      <title>Rosatti consideró que los juicios por la violencia de los años 70 debieron alcanzar también a las organizaciones guerrilleras</title>
+      <link>https://www.lanacion.com.ar/politica/rosatti-considero-que-los-juicios-por-la-violencia-de-los-anos-70-debieron-alcanzar-tambien-a-las-nid18122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/politica/rosatti-considero-que-los-juicios-por-la-violencia-de-los-anos-70-debieron-alcanzar-tambien-a-las-nid18122026/</guid>
+      <dc:creator>Federico González del Solar</dc:creator>
+      <description>Durante la defensa de su tesis doctoral en Filosofía, el presidente de la Corte advirtió que el proceso de judicialización está llegando a su fin por “cuestiones biológicas” sin que se haya alcanzado una “reconciliación amplia” — Fuente: La Nación (https://www.lanacion.com.ar/politica/rosatti-considero-que-los-juicios-por-la-violencia-de-los-anos-70-debieron-alcanzar-tambien-a-las-nid18122026/)</description>
+      <pubDate>Sat, 19 Dec 2026 00:07:35 +0000</pubDate>
+      <category>Política</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/FIIO3ARK6ZCDTOWCLGBZC5JUYE.jpg?auth=8921a1584abf49a2aa8936fcd7a9f9705457698e50f98526ae658cb880f12f15&amp;smart=true&amp;width=3117&amp;height=2079" type="image/jpeg" height="2079" width="3117">
+        <media:credit role="author" scheme="urn:ebu">Rodrigo Néspolo</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/sociedad/cuando-sera-el-dia-mas-caluroso-de-la-semana-en-amba-segun-el-smn-nid17122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/politica/rosatti-considero-que-los-juicios-por-la-violencia-de-los-anos-70-debieron-alcanzar-tambien-a-las-nid18122026/">La Nación</source>
     </item>
     <item>
       <title>Un preso saltó desde un segundo piso durante una audiencia en los tribunales de Morón e intentó huir por los techos</title>
       <link>https://www.infobae.com/sociedad/policiales/2026/12/18/un-preso-salto-desde-un-segundo-piso-durante-una-audiencia-en-los-tribunales-de-moron-e-intento-huir-por-los-techos/</link>
       <guid isPermaLink="false">pol-928f187d5a6683242f17630514cb3762</guid>
-      <pubDate>Fri, 18 Dec 2026 22:42:54 +0000</pubDate>
+      <pubDate>Fri, 18 Dec 2026 22:56:33 +0000</pubDate>
       <category>Policiales</category>
       <description>Un preso intentó escapar durante una audiencia de juicio abreviado en los tribunales de Morón. Empujó al agente penitenciario que lo custodiaba, saltó por una ventana del segundo piso y cayó sobre el techo de una vivienda lindera . Tras avanzar por los techos de varias casas, fue recapturado en el pasillo de una de ellas. El episodio ocurrió este jueves ante la jueza Verónica Gerez, del Tribunal Oral Criminal N°4 de Morón. El hombre había sido trasladado desde la Alcaidía Departamental de Merlo por personal del Servicio Penitenciario Bonaerense, en el marco de una causa por hurto agravado . Fuentes oficiales indicaron a Infobae que el detenido llegó a la audiencia sin esposas por pedido del Poder Judicial . Luego, la declaración transcurría con normalidad hasta que, en un momento, empujó al guardia a cargo de su custodia y corrió hacia una ventana. El interno saltó desde unos seis metros de altura y cayó en un techo. Vecinos registraron con sus celulares la secuencia: en las filmaciones se lo ve desplazarse de una casa a otra, mientras agentes penitenciarios y policías rodeaban la zona para impedir que escapara. La búsqueda duró pocos minutos. El personal finalmente logró ubicarlo en el pasillo de una vivienda cercana al edificio judicial y lo detuvo otra vez. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/18/un-preso-salto-desde-un-segundo-piso-durante-una-audiencia-en-los-tribunales-de-moron-e-intento-huir-por-los-techos/ — Fuente: Policiales</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_928f187d5a668324.jpg" type="image/jpeg" length="132739" />
