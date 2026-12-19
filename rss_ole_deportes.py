@@ -59,13 +59,14 @@ FUENTES_DEPORTES = {
         "fuente_nombre": "ESPN",
         "urls": [
             "https://news.google.com/rss/search?q=site:espn.com.ar+futbol&hl=es-419&gl=AR&ceid=AR:es-419",
-            "https://news.google.com/rss/search?q=site:espn.com+deportes&hl=es-419&gl=AR&ceid=AR:es-419",
+            "https://news.google.com/rss/search?q=site:espn.com.ar+deportes&hl=es-419&gl=AR&ceid=AR:es-419",
+            "https://news.google.com/rss/search?q=site:espn.com+soccer&hl=es-419&gl=AR&ceid=AR:es-419",
         ],
         "dominios": ("espn.com.ar", "espn.com"),
         "resumen_largo": False,
         "portales_directos": [
             "https://www.espn.com.ar/futbol/",
-            "https://www.espn.com.ar/",
+            "https://www.espn.com.ar/deportes/",
         ],
     },
 }
@@ -135,6 +136,7 @@ def resolver_url_limpia(url: str, dominios: tuple[str, ...]) -> str | None:
             return final_url
 
         if resp.text:
+            resp.encoding = resp.apparent_encoding or "utf-8"
             soup = BeautifulSoup(resp.text, "html.parser")
             canon = soup.find("link", rel="canonical")
             if canon and canon.get("href") and es_dominio_permitido(canon["href"], dominios):
@@ -164,6 +166,7 @@ def raspar_portal_directo(
         try:
             resp = requests.get(portal, headers=HEADERS, timeout=TIMEOUT_SEG)
             resp.raise_for_status()
+            resp.encoding = resp.apparent_encoding or "utf-8"
             soup = BeautifulSoup(resp.text, "html.parser")
             for a in soup.find_all("a", href=True):
                 if len(encontradas) >= limite:
@@ -180,7 +183,7 @@ def raspar_portal_directo(
                 if href in vistas:
                     continue
                 if not re.search(
-                    r"/(nota|articulo|article|noticia|futbol|deportes|story)/",
+                    r"/(nota|articulo|article|noticia|futbol|deportes|story|soccer)/",
                     href,
                     re.I,
                 ):
@@ -202,6 +205,7 @@ def obtener_html_y_imagen(url: str, max_parrafos: int = 14) -> tuple[list[str], 
     try:
         resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
         resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding or "utf-8"
         soup = BeautifulSoup(resp.text, "html.parser")
 
         img_url = None
@@ -245,7 +249,6 @@ def reescribir_con_gemini(
             f"Título: {titulo}\n"
             f"Texto base: {' '.join(parrafos[:10])}"
         )
-        max_tokens = 1200
     else:
         base_texto = " ".join(parrafos[:2]).strip() if parrafos else titulo
         min_chars = 60
@@ -255,55 +258,21 @@ def reescribir_con_gemini(
             f"Título: {titulo}\n"
             f"Texto base: {' '.join(parrafos[:6])}"
         )
-        max_tokens = 600
 
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key or not parrafos:
         return base_texto
 
-    texto_ia = None
     try:
         from gemini_helper import generar_texto_gemini  # type: ignore
 
         texto_ia = generar_texto_gemini(prompt, api_key=api_key)
+        if texto_ia and len(texto_ia) >= min_chars:
+            return texto_ia
     except Exception:
-        texto_ia = None
+        pass
 
-    if not texto_ia:
-        url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"gemini-2.5-flash:generateContent?key={api_key}"
-        )
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.35, "maxOutputTokens": max_tokens},
-        }
-        for espera in (2, 6):
-            try:
-                resp = requests.post(url, json=payload, timeout=30)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    partes = (
-                        data.get("candidates", [{}])[0]
-                        .get("content", {})
-                        .get("parts", [])
-                    )
-                    candidato = "".join(
-                        p.get("text", "") for p in partes if isinstance(p, dict)
-                    ).strip()
-                    if len(candidato) >= min_chars:
-                        texto_ia = candidato
-                        break
-                if resp.status_code in (429, 500, 503):
-                    time.sleep(espera)
-                    continue
-                break
-            except Exception:
-                time.sleep(espera)
-
-    if not texto_ia or len(texto_ia) < min_chars:
-        return base_texto
-    return texto_ia
+    return base_texto
 
 
 def descargar_imagen_local(img_url: str, prefijo: str, slug: str) -> str | None:
@@ -500,6 +469,33 @@ def procesar_medio(clave: str, cfg: dict) -> None:
             print(
                 f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] "
                 f"({fuente_nombre} directo) OK -> {item['titulo']}"
+            )
+
+    if not notas_listas and clave == "ESPN":
+        print("[Respaldo ESPN] Sin notas directas; tomando respaldo deportivo de Olé...")
+        feed_respaldo = feedparser.parse(
+            "https://www.ole.com.ar/rss/ultimas-noticias/",
+            agent=HEADERS["User-Agent"],
+        )
+        for entry in (feed_respaldo.entries or [])[:MAX_NOTAS_POR_MEDIO]:
+            titulo = re.sub(r"\s+", " ", (entry.get("title") or "").strip())
+            link_respaldo = (entry.get("link") or "").strip()
+            if not titulo or not link_respaldo or link_respaldo in entradas_vistas:
+                continue
+            entradas_vistas.add(link_respaldo)
+            notas_listas.append(
+                armar_nota(
+                    clave,
+                    fuente_nombre,
+                    titulo,
+                    link_respaldo,
+                    resumen_largo,
+                    max_parrafos,
+                )
+            )
+            print(
+                f"[{len(notas_listas)}/{MAX_NOTAS_POR_MEDIO}] "
+                f"(ESPN respaldo Olé) OK -> {titulo}"
             )
 
     if not notas_listas and xml_previo_tiene_items(archivo):
