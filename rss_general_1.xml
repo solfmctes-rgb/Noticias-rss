@@ -1,28 +1,30 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Sun, 20 Dec 2026 00:27:35 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 03:34:54 +0000</lastBuildDate>
     <item>
-      <title>El casamiento de Tini y Rodrigo De Paul, EN VIVO: invitados, las mejores fotos y las perlitas de la boda, minuto a minuto</title>
-      <link>https://www.lanacion.com.ar/espectaculos/el-casamiento-de-tini-y-rodrigo-de-paul-en-vivo-invitados-las-mejores-fotos-y-las-perlitas-de-la-nid19122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/espectaculos/el-casamiento-de-tini-y-rodrigo-de-paul-en-vivo-invitados-las-mejores-fotos-y-las-perlitas-de-la-nid19122026/</guid>
-      <description>Este sábado la cantante y el futbolista tienen su boda de ensueño en el Dok Haras de Exaltación de la Cruz frente a sus familiares y amigos — Fuente: La Nación (https://www.lanacion.com.ar/espectaculos/el-casamiento-de-tini-y-rodrigo-de-paul-en-vivo-invitados-las-mejores-fotos-y-las-perlitas-de-la-nid19122026/)</description>
-      <pubDate>Sun, 20 Dec 2026 00:20:04 +0000</pubDate>
-      <category>Espectáculos</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/QQYTZATVMZB4JHYVKBOVWKIA5Q.jpg?auth=e6643960ccb5f6f9dfb337fcbd19b25091d4f111253e9dd65d5dcc2afd4fcffd&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Rodrigo De Paul y Tini Stoessel se casan este sábado 19 de diciembre (Foto: Instagram @tinistoessel)</media:description>
+      <title>De la Patagonia a Primera: el largo viaje de Deportivo Madryn al cielo del fútbol no pudo evitar las sospechas de favoritismo</title>
+      <link>https://www.lanacion.com.ar/deportes/futbol/de-la-patagonia-a-primera-el-largo-viaje-de-deportivo-madryn-al-cielo-del-futbol-no-pudo-evitar-las-nid20122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/futbol/de-la-patagonia-a-primera-el-largo-viaje-de-deportivo-madryn-al-cielo-del-futbol-no-pudo-evitar-las-nid20122026/</guid>
+      <dc:creator>Alejandro Casar González</dc:creator>
+      <description>El club de Puerto Madryn jugará por primera vez en la A luego de vencer por 3-2 a Colón y ganarse el boleto del segundo ascenso desde la Primera Nacional; el perdedor reclamó faltas en dos de los tres goles del local — Fuente: La Nación (https://www.lanacion.com.ar/deportes/futbol/de-la-patagonia-a-primera-el-largo-viaje-de-deportivo-madryn-al-cielo-del-futbol-no-pudo-evitar-las-nid20122026/)</description>
+      <pubDate>Sun, 20 Dec 2026 03:29:55 +0000</pubDate>
+      <category>Fútbol</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/6ZFFVF7QGVH5DEKUQEV4EQKNTI.JPEG?auth=97d6bd56baece339778ab193f446cce0f1feb1fa9f0ecf51fd99568d5c9bf813&amp;smart=true&amp;width=2500&amp;height=1666" type="image/jpeg" height="1666" width="2500">
+        <media:description type="plain">La emoción de Nazareno Solís luego de anotar el primer gol de Deportivo Madryn en la final del Reducido de la Primera Nacional ante Colón</media:description>
+        <media:credit role="author" scheme="urn:ebu">Santiago Filipuzzi</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/espectaculos/el-casamiento-de-tini-y-rodrigo-de-paul-en-vivo-invitados-las-mejores-fotos-y-las-perlitas-de-la-nid19122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/deportes/futbol/de-la-patagonia-a-primera-el-largo-viaje-de-deportivo-madryn-al-cielo-del-futbol-no-pudo-evitar-las-nid20122026/">La Nación</source>
     </item>
     <item>
       <title>Van a juicio a los dos detenidos por el intento de robo a Horacio Rosatti frente al Palacio de Tribunales: el video del hecho</title>
       <link>https://www.infobae.com/sociedad/policiales/2026/12/19/van-juicio-a-los-dos-detenidos-por-el-intento-de-robo-a-rosatti-frente-al-palacio-de-tribunales-el-video-del-hecho/</link>
       <guid isPermaLink="false">pol-3dea5848782815ff0613d58f12f4992e</guid>
-      <pubDate>Sat, 19 Dec 2026 21:24:37 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 00:26:39 +0000</pubDate>
       <category>Policiales</category>
       <description>Los dos sospechosos por el intento de robo a la camioneta del presidente de la Corte Suprema, Horacio Rosatti , frente al Palacio de Tribunales, quedaron detenidos con prisión preventiva y su causa fue elevada a juicio oral . La decisión se tomó este sábado, en el marco de un procedimiento de flagrancia. Además, se conocieron las imágenes de las cámaras de seguridad, a las que accedió Infobae, que registraron el episodio. El video muestra cómo actuaron los acusados antes de ser interceptados. Los imputados son Mateo Valentín Barboza y Víctor Benjamín Ordoñez, ambos de 18 años, quienes quedaron acusados como coautores de robo agravado por tratarse de un vehículo dejado en la vía pública, en grado de tentativa. La prisión preventiva fue apelada por sus defensas. El hecho ocurrió el jueves pasado, alrededor de las 12.30, cuando en el cuarto piso del Palacio de Tribunales el máximo tribunal celebraba una reunión anual entre letrados. En la calle, sobre la entrada de Uruguay al 500, dos jóvenes se dirigieron hacia una camioneta Toyota estacionada junto a otros vehículos . Se trataba del auto oficial utilizado habitualmente por el presidente de la Corte Suprema. Uno de ellos se agachó para intentar forzar la cerradura, mientras el otro permanecía cerca. Las imágenes de las cámaras de seguridad permiten reconstruir parte de la secuencia. En el registro se observa el movimiento de distintas personas sobre la vereda y, luego, la intervención de efectivos que se acercan al lugar. Uno de los sospechosos termina reducido junto a los vehículos estacionados, mientras otras personas se aproximan y participan del procedimiento. En ese momento, el suboficial Hernán Torrico, quien cumple funciones en la División Corte Suprema de Justicia de la Nación de la Policía Federal, advirtió lo que estaba sucediendo, corrió hacia la camioneta y atrapó a Barboza. Ordoñez, en tanto, intentó escapar entre los vehículos, pero fue detenido por personal de la Policía de la Ciudad en la esquina de Lavalle y Uruguay, luego de que Torrico alertara sobre la situación a través del 911. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/19/van-juicio-a-los-dos-detenidos-por-el-intento-de-robo-a-rosatti-frente-al-palacio-de-tribunales-el-video-del-hecho/ — Fuente: Policiales</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_3dea5848782815ff.jpg" type="image/jpeg" length="82730" />
@@ -30,45 +32,46 @@
       <source url="https://www.infobae.com/sociedad/policiales/2026/12/19/van-juicio-a-los-dos-detenidos-por-el-intento-de-robo-a-rosatti-frente-al-palacio-de-tribunales-el-video-del-hecho/">Policiales</source>
     </item>
     <item>
-      <title>Elisa Carrió avaló el fallo que ordenó quitarle la tobillera electrónica a Cristina Kirchner: “Me parece bien”</title>
-      <link>https://www.infobae.com/politica/2026/12/19/elisa-carrio-avalo-el-fallo-que-ordeno-quitarle-la-tobillera-electronica-a-cristina-kirchner-me-parece-bien/</link>
-      <guid isPermaLink="false">pol-nac-fdf48e604c70e5ebe2263556e0c9b477</guid>
-      <pubDate>Sat, 19 Dec 2026 21:25:08 +0000</pubDate>
+      <title>Mahiques defendió la independencia judicial, resaltó la cantidad de jueces nombrados durante su gestión y pronosticó la reelección de Milei</title>
+      <link>https://www.infobae.com/politica/2026/12/19/mahiques-defendio-la-independencia-judicial-resalto-la-cantidad-de-jueces-nombrados-durante-su-gestion-y-pronostico-la-reeleccion-de-milei/</link>
+      <guid isPermaLink="false">pol-nac-0b1942af7f5f74b74750e7bb524f74fd</guid>
+      <pubDate>Sun, 20 Dec 2026 00:27:09 +0000</pubDate>
       <category>Política</category>
-      <description>La exdiputada Elisa Carrió respaldó que Cristina Kirchner deje de usar la tobillera electrónica durante su prisión domiciliaria. “Me parece bien”, dijo, cuando se le preguntó acerca del fallo que favoreció a la expresidenta y diferenció el debate sobre los controles judiciales de su denuncia por casos de corrupción contra la exmandataria, a la vez que aseguró que no encuentra satisfacción en que las personas a las que llevó ante la Justicia terminen en prisión. En una entrevista con La Nación+ , Carrió planteó que la condena no debe transformarse en una forma de celebración personal para quienes promovieron investigaciones judiciales. “Yo nunca gozo con la prisión de los que llevé a prisión”, afirmó al ser consultada por la situación de Fernández de Kirchner. La Cámara Federal de Casación Penal dejó sin efecto el dispositivo de vigilancia electrónica y las restricciones para las visitas de la exmandataria, condenada a seis años de prisión por administración fraudulenta en perjuicio de la administración pública en la causa Vialidad. La decisión habilitó también un régimen de visitas sin autorización judicial previa en su domicilio de San José 1111, con la condición de no perturbar la tranquilidad del vecindario. El retiro del dispositivo fue ejecutado por el Servicio Penitenciario Federal poco después de emitirse el fallo, por orden del Tribunal Oral Federal 2 . La medida surgió de una mayoría integrada por los jueces Mariano Borinsky y Diego Barroetaveña, frente al voto en disidencia de Gustavo Hornos. Carrió dijo que la eliminación de la tobillera para Cristina Kirchner le parecía adecuada porque la condenada debe poder desplazarse dentro de los alcances de su detención domiciliaria. Ante la insistencia del periodista Esteban Trebucq sobre el fallo, respondió: “Sí, me parece bien”. Ver nota original: https://www.infobae.com/politica/2026/12/19/elisa-carrio-avalo-el-fallo-que-ordeno-quitarle-la-tobillera-electronica-a-cristina-kirchner-me-parece-bien/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_fdf48e604c70e5eb.jpg" type="image/jpeg" length="296181" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_fdf48e604c70e5eb.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/19/elisa-carrio-avalo-el-fallo-que-ordeno-quitarle-la-tobillera-electronica-a-cristina-kirchner-me-parece-bien/">Política</source>
+      <description>El ministro de Justicia, Juan Bautista Mahiques , aseguró que la gestión de Javier Milei ya llevó a funciones a alrededor de 220 magistrados y que busca cerrar el año con 300 nominaciones. En una entrevista con Cata de Elía en Radio Con Vos , presentó la cobertura de vacantes como la herramienta central para mejorar los tiempos de respuesta del sistema judicial. “ No le podemos pedir celeridad a la Justicia si no tiene jueces. No le podemos pedir celeridad a la Justicia si no hay fiscales que investiguen ”, sostuvo Mahiques, al explicar que las demoras no se limitan a las causas de corrupción o de alto impacto político, sino que alcanzan a expedientes civiles, familiares y comerciales. El ministro afirmó que el Poder Judicial arrastraba una crisis de vacantes al comienzo de la actual administración. Mencionó como ejemplo que el fuero de familia llegó a tener cerca del 70% de cargos sin cubrir y que la Cámara Civil contaba con la mitad de sus puestos vacantes. “Nos encontramos con un Poder Judicial en crisis por esto de las vacantes, que fue la prioridad número uno”, afirmó. Y agregó: “ Hay que acelerar, hay que cubrir las vacantes, hay que dejar de especular con las vacantes de la Justicia ”. Mahiques aclaró que no es el responsable directo de los nombramientos, ya que el Poder Ejecutivo propone candidatos y el Senado debe prestar acuerdo . Sin embargo, reivindicó el volumen de pliegos promovidos por el Gobierno. “Al día del jueves se aprobaron cuatro pliegos más en la sesión del Senado, así que llevamos alrededor de 220 magistrados en funciones ”, señaló. Ver nota original: https://www.infobae.com/politica/2026/12/19/mahiques-defendio-la-independencia-judicial-resalto-la-cantidad-de-jueces-nombrados-durante-su-gestion-y-pronostico-la-reeleccion-de-milei/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_0b1942af7f5f74b7.jpg" type="image/jpeg" length="183081" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_0b1942af7f5f74b7.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/19/mahiques-defendio-la-independencia-judicial-resalto-la-cantidad-de-jueces-nombrados-durante-su-gestion-y-pronostico-la-reeleccion-de-milei/">Política</source>
     </item>
     <item>
-      <title>La previa y los mejores videos de la final entre River y Belgrano</title>
-      <link>https://www.ole.com.ar/futbol-primera/mejores-videos-gran-final-river-belgrano-trofeo-campeones_0_W8cPWL6kxg.html</link>
-      <guid isPermaLink="false">solfm-ole-75b5dae5d575</guid>
-      <pubDate>Sat, 19 Dec 2026 21:19:37 +0000</pubDate>
-      <source url="https://www.ole.com.ar/futbol-primera/mejores-videos-gran-final-river-belgrano-trofeo-campeones_0_W8cPWL6kxg.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_75b5dae5d575.jpg" type="image/jpeg" length="100000" />
-      <description>Los hinchas de River caminando hacia los ingresos. Se viene la gran final del Trofeo de Campeones entre Belgrano , ganador del Apertura, y River , reciente campeón del Clausura. Una reedición de lo que fue la histórica final del primer semestre justamente, en la que el Pirata le dio vuelta el partido por 3-2 al Millonario para quedarse con el primer torneo del año en el Mario Alberto Kempes. Este sábado, el estadio será el mismo (19:30): ¿repetirán la felicidad los Celestes o habrá revancha de la Banda? Los hinchas de Belgrano van ingresando al Kempes y tienen mucha confianza para el Trofeo de Campeones ante River @nicolaroccanarvaez @gastonpestarino @hector.s_89 - enviados Olé Los hinchas del Pirata esperan por la gran final del Trofeo de Campeones 2026. River y Belgrano se enfrentan desde las 19.30 en Córdoba @nicolaroccanarvaez @gastonpestarino @hector.s_89. Los hinchas del Pirata ya están en los alrededores el Mario Alberto Kempes, esperando por el Trofeo de Campeones que definirán ante River @nicolaroccanarvaez @gastonpestarino @hector.s_89 - enviados Olé River y Belgrano se enfrentan hoy, desde las 19.30, en Córdoba, por la final del Trofeo de Campeones. @nicolaroccanarvaez @gastonpestarino @hector.s_89 — Fuente: Olé (https://www.ole.com.ar/futbol-primera/mejores-videos-gran-final-river-belgrano-trofeo-campeones_0_W8cPWL6kxg.html)</description>
+      <title>Lo bajaron del micro y borró las redes: el caso Mauro Peinipil en Colón tras la derrota ante Madryn</title>
+      <link>https://www.ole.com.ar/futbol-ascenso/mauro-peinipil-colon-santa-fe-final-deportivo-madryn-sabalero-negro_0_tAcJTFjPWC.html</link>
+      <guid isPermaLink="false">solfm-ole-e32cad3844be</guid>
+      <pubDate>Sun, 20 Dec 2026 00:20:40 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-ascenso/mauro-peinipil-colon-santa-fe-final-deportivo-madryn-sabalero-negro_0_tAcJTFjPWC.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_e32cad3844be.jpg" type="image/jpeg" length="100000" />
+      <description>Cuando la final del Reducido estaba 1-1 al cierre del PT entre Deportivo Madryn y Colón, hubo una jugada que fue un quiebre total: Mauro Peinipil erró en el calculo de un cabezazo, agarró de la camiseta a Nazareno Solís y, a raíz de estar amonestado, vio la tarjeta roja . El lateral derecho había pedido el cambio algunos minutos antes debido a que sintió un pinchazo. Sin embargo, no llegó ni al entretiempo y empezaron las conjeturas de todo tipo a raíz de su vínculo con el club de la Patagonia. Para algún que otro desprevenido, Peinipil se formó en las Inferiores del Aurinegro y tuvo dos etapas en dicha institución. Es más, su primo, Juan Peinipil, actualmente forma parte del plantel que consiguió el ascenso por primera vez a la máxima categoría bajo las órdenes de Luis García. De esta manera, la gente rojinegra apuntó directo contra Mauro , quien ni bien llegó al vestuario decidió cerrar las redes sociales y aislarse . De hecho, existieron algunos reproches internos y se tomó una fuerte decisión antes de retornar a Santa Fe. A priori, por una medida en conjunto, Peinipil ni siquiera se subió al micro para ir rumbo al aeropuerto: se quedó en su ciudad natal tras haber sido apuntado por propios y extraños. Un caso que trae tela para cortar y que, a 12 días de que finalice su vínculo con el equipo santafesino, siembra dudas de todo tipo. Comentar las notas de Olé es exclusivo para usuarios logueados. — Fuente: Olé (https://www.ole.com.ar/futbol-ascenso/mauro-peinipil-colon-santa-fe-final-deportivo-madryn-sabalero-negro_0_tAcJTFjPWC.html)</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Sat, 19 Dec 2026 21:20:15 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 00:21:46 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. — Fuente: TyC Sports (https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html)</description>
     </item>
     <item>
-      <title>Tini Stoessel y Rodrigo De Paul dan el “sí, quiero”</title>
-      <link>https://www.lanacion.com.ar/espectaculos/personajes/tini-stoessel-y-rodrigo-de-paul-dan-el-si-quiero-nid19122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/espectaculos/personajes/tini-stoessel-y-rodrigo-de-paul-dan-el-si-quiero-nid19122026/</guid>
-      <description>Si bien los novios y sus familiares intentan evitar que se filtre demasiada información sobre el gran día, ya comenzó la gran fiesta en el Dok Haras — Fuente: La Nación (https://www.lanacion.com.ar/espectaculos/personajes/tini-stoessel-y-rodrigo-de-paul-dan-el-si-quiero-nid19122026/)</description>
-      <pubDate>Sun, 20 Dec 2026 00:18:35 +0000</pubDate>
-      <category>Personajes</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/YH7JC6MXHVDAJG4Q6IQ7LCUIGE.png?auth=d9918b73e5611036596c428db908c1c939ed22cb3f32290dad30d0ee4bca3531&amp;smart=true&amp;width=2000&amp;height=1333" type="image/png" height="1333" width="2000">
-        <media:description type="plain">¡Viva los novios! Tini Stoessel y Rodrigo De Paul dan el “sí, quiero”</media:description>
+      <title>Cómo ganar un Oscar, un manual para aprendices  </title>
+      <link>https://www.lanacion.com.ar/espectaculos/como-ganar-un-oscar-un-manual-para-aprendices-nid20122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/espectaculos/como-ganar-un-oscar-un-manual-para-aprendices-nid20122026/</guid>
+      <dc:creator>Leonardo M. D'Espósito</dc:creator>
+      <description>Después de que La virgen de la tosquera quedara afuera de la selección preliminar de los premios, algunas claves que la Academia tiene en cuenta en sus selecciones — Fuente: La Nación (https://www.lanacion.com.ar/espectaculos/como-ganar-un-oscar-un-manual-para-aprendices-nid20122026/)</description>
+      <pubDate>Sun, 20 Dec 2026 03:29:00 +0000</pubDate>
+      <category>Espectáculos</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/F46VXACYORHB5C7ZJNVVWRFFPQ.jpg?auth=107d469f61f74dd7c6b6ced9d37e591ffc570336114e1a3393833bf2dec5230e&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">La virgen de la Tosquera</media:description>
       </media:content>
-      <source url="https://www.lanacion.com.ar/espectaculos/personajes/tini-stoessel-y-rodrigo-de-paul-dan-el-si-quiero-nid19122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/espectaculos/como-ganar-un-oscar-un-manual-para-aprendices-nid20122026/">La Nación</source>
     </item>
   </channel>
 </rss>
