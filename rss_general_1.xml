@@ -1,76 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Sun, 20 Dec 2026 18:43:14 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 21:40:11 +0000</lastBuildDate>
     <item>
-      <title>La ley que busca abolir el uso de guantes con descargas eléctricas del ICE en operativos contra inmigrantes</title>
-      <link>https://www.lanacion.com.ar/estados-unidos/migraciones/la-ley-que-busca-abolir-el-uso-de-guantes-con-descargas-electricas-del-ice-en-operativos-contra-nid20122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/estados-unidos/migraciones/la-ley-que-busca-abolir-el-uso-de-guantes-con-descargas-electricas-del-ice-en-operativos-contra-nid20122026/</guid>
-      <description>Dos proyectos de ley buscan prohibir los guantes con descargas eléctricas del ICE. Qué dicen, cuánto costó el contrato y qué pasa con la ley de California. — Fuente: La Nación (https://www.lanacion.com.ar/estados-unidos/migraciones/la-ley-que-busca-abolir-el-uso-de-guantes-con-descargas-electricas-del-ice-en-operativos-contra-nid20122026/)</description>
-      <pubDate>Sun, 20 Dec 2026 18:38:45 +0000</pubDate>
-      <category>Migraciones</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/CFCNKTECVRFBDNM33PXPZ4MLJM.png?auth=8baaf1631b8f27ed60716fb7872aa183b827451f84ed55407448e4bef2c7e372&amp;smart=true&amp;width=2000&amp;height=1333" type="image/png" height="1333" width="2000">
-        <media:description type="plain">El ICE ha destinado hasta US$20 millones a la compra de miles de guantes capaces de transmitir descargas eléctricas</media:description>
-        <media:credit role="author" scheme="urn:ebu">Fotomontaje realizado con IA (complianttechnologies)</media:credit>
+      <title>Arsenal 3 vs. Manchester United 2: el líder le ganó al último de la Premier League en un partidazo</title>
+      <link>https://www.lanacion.com.ar/deportes/futbol/arsenal-3-vs-manchester-united-2-el-lider-le-gano-al-ultimo-de-la-premier-league-en-un-partidazo-nid20122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/futbol/arsenal-3-vs-manchester-united-2-el-lider-le-gano-al-ultimo-de-la-premier-league-en-un-partidazo-nid20122026/</guid>
+      <description>Sigue apartado de la convocatoria Lisandro Martínez en Manchester United — Fuente: La Nación (https://www.lanacion.com.ar/deportes/futbol/arsenal-3-vs-manchester-united-2-el-lider-le-gano-al-ultimo-de-la-premier-league-en-un-partidazo-nid20122026/)</description>
+      <pubDate>Sun, 20 Dec 2026 21:37:04 +0000</pubDate>
+      <category>Fútbol</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/7YLZO2JAHRHLFENKXZLG2YZVP4.JPG?auth=a026a821ed4176404c0c9fd2814c90200ab86a539f4f2dc30f54bc8801fc6c20&amp;smart=true&amp;width=3300&amp;height=2200" type="image/jpeg" height="2200" width="3300">
+        <media:description type="plain">Mauricio Pochettino, DT de Manchester United, y otro partido adverso por la Premier League: fue derrota ante Arsenal 3-2</media:description>
+        <media:credit role="author" scheme="urn:ebu">ADRIAN DENNIS</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/estados-unidos/migraciones/la-ley-que-busca-abolir-el-uso-de-guantes-con-descargas-electricas-del-ice-en-operativos-contra-nid20122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/deportes/futbol/arsenal-3-vs-manchester-united-2-el-lider-le-gano-al-ultimo-de-la-premier-league-en-un-partidazo-nid20122026/">La Nación</source>
     </item>
     <item>
-      <title>El jefe de la banda narco Los Menores ingresó al régimen de alto riesgo del Servicio Penitenciario Federal</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/20/el-jefe-de-la-banda-narco-los-menores-ingreso-al-regimen-de-alto-riesgo-del-servicio-penitenciario-federal/</link>
-      <guid isPermaLink="false">pol-10aa9f78d8c30b4f68f8b60819d9cf99</guid>
-      <pubDate>Sun, 20 Dec 2026 15:32:56 +0000</pubDate>
+      <title>Conmoción en José C. Paz: un nene de 9 años murió electrocutado durante un festejo navideño</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/20/conmocion-en-jose-c-paz-un-nene-de-9-anos-murio-electrocutado-durante-un-festejo-navideno/</link>
+      <guid isPermaLink="false">pol-ebbdb973d5804a08a9911e7a2caf72f6</guid>
+      <pubDate>Sun, 20 Dec 2026 18:42:15 +0000</pubDate>
       <category>Policiales</category>
-      <description>Matías Ignacio Gazzani , señalado por la Justicia como líder de la organización criminal Los Menores , ingresó al régimen de alto riesgo del Servicio Penitenciario Federal (SPF) en el Complejo Penitenciario Federal I de Ezeiza , donde quedó alojado con controles reforzados sobre sus desplazamientos y sus comunicaciones. El acusado fue trasladado luego de su detención en la Ciudad de Buenos Aires, en el marco de una orden de captura internacional. Gazzani enfrenta imputaciones por narcotráfico, asociación ilícita y lavado de dinero. El arresto ocurrió el sábado 19 de diciembre, cerca de las 16, durante un operativo de la Central de Inteligencia y Operaciones Especiales de la Policía de Santa Fe. Los agentes lo localizaron en una vinoteca de la avenida Corrientes al 4400, en el barrio porteño de Almagro. La incorporación de Gazzani al régimen de alto riesgo supone un esquema de custodia especial dentro de la prisión federal. El alojamiento prevé mayores controles para sus movimientos internos, las visitas y las comunicaciones con el exterior. La medida apunta a reducir las posibilidades de que continúe vinculado con actividades de la organización desde la cárcel. La Justicia federal investiga la estructura de Los Menores por presuntas maniobras de tráfico de drogas, administración de dinero y operaciones para otorgar apariencia legal a bienes adquiridos con fondos de origen ilícito. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/20/el-jefe-de-la-banda-narco-los-menores-ingreso-al-regimen-de-alto-riesgo-del-servicio-penitenciario-federal/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_10aa9f78d8c30b4f.jpg" type="image/jpeg" length="26762" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_10aa9f78d8c30b4f.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/20/el-jefe-de-la-banda-narco-los-menores-ingreso-al-regimen-de-alto-riesgo-del-servicio-penitenciario-federal/">Policiales</source>
+      <description>Una jornada de festejos navideños terminó en tragedia este sábado en José C. Paz , donde un nene de 9 años murió tras recibir una descarga eléctrica durante un evento organizado por el municipio. La víctima fue identificada como Tiziano Vargas , quien jugaba al fútbol en el club San Pablo. El caso, caratulado como averiguación de causales de muerte , es investigado por el fiscal Alfredo Mallo, a cargo de la UFI N° 18 del Departamento Judicial de San Martín, quien aguarda los resultados de la autopsia que se realizará este domingo, según confirmaron fuentes judiciales a Infobae . El trágico episodio ocurrió en el corredor Butler, en inmediaciones del Hospital de la Mujer y el Niño Nelly Quiroga, donde el municipio había organizado una jornada recreativa denominada “Navidad en Familia” . La propuesta incluía shows musicales, actividades deportivas, murga, inflables, sorteos y un espectáculo de luces. Entre los artistas anunciados figuraban Mati y Los Gedes. Según informó el medio local SM Noticias , Tiziano habría recibido una descarga eléctrica al tocar una valla metálica ubicada frente al escenario . Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/20/conmocion-en-jose-c-paz-un-nene-de-9-anos-murio-electrocutado-durante-un-festejo-navideno/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_ebbdb973d5804a08.jpg" type="image/jpeg" length="82730" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_ebbdb973d5804a08.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/20/conmocion-en-jose-c-paz-un-nene-de-9-anos-murio-electrocutado-durante-un-festejo-navideno/">Policiales</source>
     </item>
     <item>
-      <title>Paro de la CGT: la Ciudad de Buenos Aires intimó a los gremios a garantizar servicios mínimos de colectivos, subtes y recolección de residuos</title>
-      <link>https://www.infobae.com/politica/2026/12/20/paro-de-la-cgt-la-ciudad-de-buenos-aires-intimo-a-los-gremios-a-garantizar-servicios-minimos-de-colectivos-subtes-y-recoleccion-de-residuos/</link>
-      <guid isPermaLink="false">pol-nac-12c3560776a7a1ead15a93c0c4bb79bb</guid>
-      <pubDate>Sun, 20 Dec 2026 15:33:26 +0000</pubDate>
+      <title>Ritondo descartó que Lacunza sea candidato del PRO y dijo que lo del exministro es “una aventura personal”</title>
+      <link>https://www.infobae.com/politica/2026/12/20/ritondo-descarto-que-lacunza-sea-candidato-del-pro-y-la-definio-como-una-aventura-personal/</link>
+      <guid isPermaLink="false">pol-nac-20517fb8fe2bb4bbe76f71d5f650d853</guid>
+      <pubDate>Sun, 20 Dec 2026 18:42:47 +0000</pubDate>
       <category>Política</category>
-      <description>En la antesala del paro convocado por la Confederación General del Trabajo (CGT) para este lunes 21 de diciembre, el Gobierno de la Ciudad de Buenos Aires intimó a los gremios y a las empresas prestadoras de servicios públicos a garantizar una cobertura mínima durante la jornada de protesta. La disposición establece que deberá funcionar al menos el 50% de cada línea de colectivos de jurisdicción porteña, Subte y Premetro , mientras que la recolección de residuos tendrá que mantener el 75% de su prestación habitual. La medida fue adoptada por la Subsecretaría de Trabajo y Empleo porteña, dependiente del Ministerio de Justicia, mediante la Resolución N.º 113/2026, firmada por el subsecretario Horacio Bueno. La decisión responde al anuncio de distintas organizaciones sindicales de adherir a la medida de fuerza impulsada por la central obrera. “Trabajamos para garantizar el derecho de los vecinos a trasladarse, llegar a sus lugares de trabajo y contar con los servicios necesarios. Una medida de fuerza no puede paralizar la Ciudad”, sostuvo Bueno. La disposición del Gobierno porteño fija distintos porcentajes de cobertura según el tipo de actividad. En el caso del transporte público, la exigencia alcanza a cada una de las líneas de colectivos que circulan exclusivamente dentro de los límites de la Ciudad de Buenos Aires, además de los servicios de Subte y Premetro. Ver nota original: https://www.infobae.com/politica/2026/12/20/paro-de-la-cgt-la-ciudad-de-buenos-aires-intimo-a-los-gremios-a-garantizar-servicios-minimos-de-colectivos-subtes-y-recoleccion-de-residuos/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_12c3560776a7a1ea.jpg" type="image/jpeg" length="183081" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_12c3560776a7a1ea.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/20/paro-de-la-cgt-la-ciudad-de-buenos-aires-intimo-a-los-gremios-a-garantizar-servicios-minimos-de-colectivos-subtes-y-recoleccion-de-residuos/">Política</source>
+      <description>El jefe del bloque de diputados del PRO, Cristian Ritondo , dejó abierta la puerta a una alianza entre el PRO y La Libertad Avanza (LLA) , pero descartó que Hernán Lacunza tenga hoy una candidatura oficial del partido. Sostuvo que las conversaciones entre los espacios deberán resolverse dentro de la estructura partidaria y no mediante proyectos individuales. “El partido funciona como una estructura orgánica donde las candidaturas tienen una validación, o es interna o lo que sea”, afirmó Ritondo. Y remarcó que no alcanza con que un dirigente exprese su voluntad de competir: “No es que hay, yo digo, ‘yo quiero ser candidato a presidente por el PRO’ y se le ocurrió a Ritondo. No, eso no existe”. En ese marco, el legislador se refirió a la postulación presidencial de Lacunza , exministro de Economía durante el gobierno de Mauricio Macri, y la definió como una decisión personal. “ No es el candidato del PRO. Hernán Lacunza se propuso ser candidato ”, dijo. También sostuvo que esa eventual postulación no tiene el acompañamiento de buena parte de la conducción del partido. “No es candidato mío, no es candidato de los gobernadores”, planteó, y añadió que “la mayoría de los hombres y mujeres que tenemos responsabilidad, presidimos el partido, no acompañamos esa candidatura”. Durante una entrevista con Radio Mitre , Ritondo vinculó el futuro de cualquier postulación propia con las negociaciones políticas que mantienen el expresidente Mauricio Macri , como titular del PRO, y Karina Milei , presidenta de LLA. “Si el PRO, como en las charlas que viene teniendo el presidente Macri con la presidenta del partido La Libertad Avanza, avanza en una construcción, no hay posibilidad ninguna de que Hernán Lacunza o cualquier otro tenga una aventura personal con la etiqueta del PRO”, aseguró. Ver nota original: https://www.infobae.com/politica/2026/12/20/ritondo-descarto-que-lacunza-sea-candidato-del-pro-y-la-definio-como-una-aventura-personal/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_20517fb8fe2bb4bb.jpg" type="image/jpeg" length="188542" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_20517fb8fe2bb4bb.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/20/ritondo-descarto-que-lacunza-sea-candidato-del-pro-y-la-definio-como-una-aventura-personal/">Política</source>
     </item>
     <item>
-      <title>Con Mastantuono otra vez como suplente, y con gol de Mateo Pellegrino, Fiorentina cayó 3-1 ante Bologna</title>
-      <link>https://www.ole.com.ar/futbol-internacional/italia/fiorentina-bologna-mateopellegrino-seriea_0_A0MhfKviKq.html</link>
-      <guid isPermaLink="false">solfm-ole-215f730a49a7</guid>
-      <pubDate>Sun, 20 Dec 2026 15:27:58 +0000</pubDate>
-      <source url="https://www.ole.com.ar/futbol-internacional/italia/fiorentina-bologna-mateopellegrino-seriea_0_A0MhfKviKq.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_215f730a49a7.jpg" type="image/jpeg" length="100000" />
-      <description>Pellegrino festeja su gol en la caída frente al Bologna. (Alessandro La Rocca/LaPresse via AP) Fiorentina no encuentra el rumbo en la Serie A . La Viola cayó 3-1 ante Bologna , sumó su 10ª derrota en lo que va de la temporada y quedó 17ª en el campeonato, acariciando los puestos de descenso. Mateo Pellegrino abrió el marcador para el local, mientras que Franco Mastantuono ingresó en el segundo tiempo, aunque no alcanzó para evitar la derrota. El delantero argentino fue protagonista en el arranque del encuentro. A los 12 minutos, el ex Vélez, Estudiantes y Platense apareció en el área y aprovechó un rebote para convertir el 1-0. Su séptimo gol en el certamen y un tanto que alimentaba la ilusión de volver a sumar de a tres. Sin embargo, Bologna reaccionó en el complemento y encontró rápidamente la igualdad. A los seis minutos de la segunda parte, Matteo Darmian puso el 1-1. Pero el panorama se complicó todavía más para la Fiorentina cuando Christ Inao Oulaï fue expulsado por doble amarilla. Con superioridad numérica, el conjunto visitante aprovechó el momento y dio vuelta el resultado. A los 20 minutos del segundo tiempo, Roberto Piccoli convirtió el 2-1 de penal. Ante la carencia de la Fiore en la creación de juego, Paolo Vanoli mandó a la cancha a Franco Mastantuono a 16 minutos del final . El ex River buscó darle otra dinámica al ataque pero, pese a su voluntad, poco pudo hacer para revertir la historia. A los 42', tras una pérdida del argentino, Jens Odgaard convirtió el 3-1 para el Bologna y sentenció el partido. — Fuente: Olé (https://www.ole.com.ar/futbol-internacional/italia/fiorentina-bologna-mateopellegrino-seriea_0_A0MhfKviKq.html)</description>
+      <title>Racing recuperó a un titular para encarar el 2027</title>
+      <link>https://www.ole.com.ar/racing/racing-di-cesare_0_GAHiV72H12.html</link>
+      <guid isPermaLink="false">solfm-ole-c0635fba87e0</guid>
+      <pubDate>Sun, 20 Dec 2026 18:36:37 +0000</pubDate>
+      <source url="https://www.ole.com.ar/racing/racing-di-cesare_0_GAHiV72H12.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_c0635fba87e0.jpg" type="image/jpeg" length="100000" />
+      <description>Racing este lunes comenzará a entrenarse en el predio de Ezeiza por primera vez. Foto Prensa Racing. Racing comenzó a preparar la temporada 2027 con una noticia positiva. Si bien todavía no pudo asumir Guillermo Barros Schelotto (espera desvincularse de Vélez), hubo una buena novedad alrededor de un titular: Marco Di Cesare . El marcador central comenzó la pretemporada con trabajos a la par del plantel gracias a que superó la fractura en el peroné de la pierna izquierda que sufrió hace más de cuatro meses. Y esto es significativo porque se trata de un futbolista de jerarquía de cara a un 2027 hacia el que se perfilará como integrante de la zaga junto a Gonzalo Escudero. Es decir, el juvenil Mateo Martínez le cedería su lugar e iría al banco de los suplentes. El central tuvo la lesión el 9 de agosto, en la derrota frente a Argentinos Juniors en La Paternal. Ya recuperado luego de la operación, el sábado volvió a entrenarse con normalidad en las labores aeróbicas en campo. Luego de este domingo libre para todos, el defensor retomará los ejercicios físicos junto al resto este lunes , cuando el grupo comience las actividades en el nuevo predio de Ezeiza por primera vez. Con el regreso de Di Cesare, Racing ya no tendría necesidad de reforzar ese puesto porque lo tendría cubierto también con Matías Pérez, más los mencionados Martínez y Escudero. Nazareno Colombo es otra de las piezas, aunque la intención del jugador y del club es una salida en este mercado de pases. La recuperación del defensor no fue la única novedad favorable en el regreso a los entrenamientos. Leandro Córdoba también dejó atrás el edema óseo en el pie izquierdo, percance que le impidió debutar con la camiseta de Racing durante el último semestre. El futbolista aprovechó el receso para avanzar con su puesta a punto y quedó en condiciones de reincorporarse a las tareas grupales . — Fuente: Olé (https://www.ole.com.ar/racing/racing-di-cesare_0_GAHiV72H12.html)</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Sun, 20 Dec 2026 15:28:36 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 18:37:30 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. — Fuente: TyC Sports (https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html)</description>
     </item>
     <item>
-      <title>Stan Wawrinka y su último revés: una despedida feliz, acompañado por Federer, Murray y Monfils </title>
-      <link>https://www.lanacion.com.ar/deportes/tenis/stan-wawrinka-y-su-ultimo-reves-una-despedida-feliz-acompanado-por-federer-murray-y-monfils-nid20122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/tenis/stan-wawrinka-y-su-ultimo-reves-una-despedida-feliz-acompanado-por-federer-murray-y-monfils-nid20122026/</guid>
-      <description>Tras casi 25 años de carrera, el tres veces campeón de Grand Slam tuvo un emotivo adiós en Ginebra — Fuente: La Nación (https://www.lanacion.com.ar/deportes/tenis/stan-wawrinka-y-su-ultimo-reves-una-despedida-feliz-acompanado-por-federer-murray-y-monfils-nid20122026/)</description>
-      <pubDate>Sun, 20 Dec 2026 18:34:09 +0000</pubDate>
-      <category>Tenis</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/ZWQJZLSHVVFVFOG5TVZK7UQ6N4.JPG?auth=1b8cbb1f3e5b7b01335f56b4104316c3379d0ee4198bb3dbf2901c42492f8202&amp;smart=true&amp;width=6000&amp;height=4000" type="image/jpeg" height="4000" width="6000">
-        <media:description type="plain">Sonrisas y emoción entre Roger Federer y Stan Wawrinka en Ginebra, durante la despedida de este último tras casi 25 años de carrera profesional </media:description>
-        <media:credit role="author" scheme="urn:ebu">Pierre Albouy</media:credit>
+      <title>La despedida de Carlos Tevez, en vivo: el minuto a minuto en la Bombonera</title>
+      <link>https://www.lanacion.com.ar/deportes/futbol/la-despedida-de-carlos-tevez-en-vivo-nid20122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/futbol/la-despedida-de-carlos-tevez-en-vivo-nid20122026/</guid>
+      <dc:creator>Augusto Sanz</dc:creator>
+      <description>El exfutbolista vivirá su homenaje en el club que lo formó y fue ídolo — Fuente: La Nación (https://www.lanacion.com.ar/deportes/futbol/la-despedida-de-carlos-tevez-en-vivo-nid20122026/)</description>
+      <pubDate>Sun, 20 Dec 2026 21:34:41 +0000</pubDate>
+      <category>Fútbol</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/2K7IRET2X5ACZK3K2SCJ4XVDKQ.png?auth=f32e0bef793e2aa7dc2ccfe797cbe9fd2ce7f047e29e68d7131d12fd08dbdbc1&amp;smart=true&amp;width=1057&amp;height=705" type="image/png" height="705" width="1057">
+        <media:description type="plain">Messi y Paredes en la Bombonera</media:description>
+        <media:credit role="author" scheme="urn:ebu">Captura</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/deportes/tenis/stan-wawrinka-y-su-ultimo-reves-una-despedida-feliz-acompanado-por-federer-murray-y-monfils-nid20122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/deportes/futbol/la-despedida-de-carlos-tevez-en-vivo-nid20122026/">La Nación</source>
     </item>
   </channel>
 </rss>
