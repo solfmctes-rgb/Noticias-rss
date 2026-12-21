@@ -1,60 +1,75 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>Sol FM 104.9 - ESPN</title>
+    <title>ESPN</title>
     <link>https://solfm.ar</link>
     <description>Noticias deportivas de ESPN para Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 15:40:27 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:22:11 +0000</lastBuildDate>
     <item>
-      <title>Insólito: el Barcelona zafó de una multa de 602 euros por Julián Álvarez</title>
-      <link>https://www.ole.com.ar/futbol-internacional/espana/julian-alvarez-barcelona-atletico-madrid-deco-diego-simeone_0_SMWctyp7vL.html</link>
-      <guid isPermaLink="false">solfm-espn-ac33bd9ad937</guid>
-      <pubDate>Mon, 21 Dec 2026 15:40:27 +0000</pubDate>
-      <source url="https://www.ole.com.ar/futbol-internacional/espana/julian-alvarez-barcelona-atletico-madrid-deco-diego-simeone_0_SMWctyp7vL.html">ESPN</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_ac33bd9ad937.jpg" type="image/jpeg" length="100000" />
-      <description>Una insólita resolución volvió a poner a Julián Álvarez en el centro de la escena del fútbol español. Este lunes se conoció que el Comité de Apelación de la Real Federación Española de Fútbol (RFEF) anuló la multa de 602 euros que había recibido el Barcelona por los contactos que mantuvo con el representante del delantero argentino , quien tiene contrato vigente con el Atlético de Madrid hasta junio del 2030. El conflicto entre ambos clubes comenzó el 30 de junio, cuando la dirigencia del Colchonero presentó una denuncia ante la RFEF y la FIFA . ¿El motivo? Los acercamientos del conjunto catalán al entorno del campeón del mundo durante el período protegido de su contrato. Mientras que el organismo internacional se declaró incompetente para intervenir, la Federación Española avanzó con la investigación . — Fuente: ESPN (https://www.ole.com.ar/futbol-internacional/espana/julian-alvarez-barcelona-atletico-madrid-deco-diego-simeone_0_SMWctyp7vL.html)</description>
-      <content:encoded>&lt;p&gt;Una insólita resolución volvió a poner a Julián Álvarez en el centro de la escena del fútbol español. Este lunes se conoció que el Comité de Apelación de la Real Federación Española de Fútbol (RFEF) anuló la multa de 602 euros que había recibido el Barcelona por los contactos que mantuvo con el representante del delantero argentino , quien tiene contrato vigente con el Atlético de Madrid hasta junio del 2030. El conflicto entre ambos clubes comenzó el 30 de junio, cuando la dirigencia del Colchonero presentó una denuncia ante la RFEF y la FIFA . ¿El motivo? Los acercamientos del conjunto catalán al entorno del campeón del mundo durante el período protegido de su contrato. Mientras que el organismo internacional se declaró incompetente para intervenir, la Federación Española avanzó con la investigación .&lt;/p&gt;</content:encoded>
+      <title>Es argentino y analiza rivales para Kiribati, una selección que volvió a jugar después de 15 años y busca ser reconocida por FIFA</title>
+      <link>https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html</link>
+      <guid isPermaLink="false">solfm-espn-9a1350ec8dbd</guid>
+      <pubDate>Mon, 21 Dec 2026 18:22:11 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html">ESPN</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_9a1350ec8dbd.jpg" type="image/jpeg" length="100000" />
+      <description>Miguel Posdeley y un desafío exótico en su carrera El fútbol no es simplemente un trabajo para el argentino, sino que también es una forma y un estilo de vida. Y si a eso le sumamos la pasión por conocer cómo se desarrolla este deporte en países exóticos, Miguel Posdeley es una de las personas que encaja perfectamente en esta descripción. Su entusiasmo por descubrir nuevas culturas lo llevó a aceptar una propuesta para trabajar en el cuerpo técnico de la selección de Kiribati como analista de rivales.
+
+Ver nota original: https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html</description>
+      <content:encoded>&lt;p&gt;Miguel Posdeley y un desafío exótico en su carrera El fútbol no es simplemente un trabajo para el argentino, sino que también es una forma y un estilo de vida. Y si a eso le sumamos la pasión por conocer cómo se desarrolla este deporte en países exóticos, Miguel Posdeley es una de las personas que encaja perfectamente en esta descripción. Su entusiasmo por descubrir nuevas culturas lo llevó a aceptar una propuesta para trabajar en el cuerpo técnico de la selección de Kiribati como analista de rivales.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ver nota original:&lt;/strong&gt; &lt;a href="https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html" target="_blank" rel="noopener noreferrer"&gt;https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html&lt;/a&gt;&lt;/p&gt;</content:encoded>
     </item>
     <item>
-      <title>Omar De Felippe disparó contra la dirigencia de Talleres tras ser despedido: "Se terminó el contrato de forma abrupta"</title>
-      <link>https://www.ole.com.ar/talleres/omar-felippe-talleres-despido-fassi_0_znii3XVU59.html</link>
-      <guid isPermaLink="false">solfm-espn-4f6d791c4bc8</guid>
-      <pubDate>Mon, 21 Dec 2026 15:40:27 +0000</pubDate>
-      <source url="https://www.ole.com.ar/talleres/omar-felippe-talleres-despido-fassi_0_znii3XVU59.html">ESPN</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_4f6d791c4bc8.jpg" type="image/jpeg" length="100000" />
-      <description>Solo dirigió nueve partidos, pero el presente deportivo hizo que Talleres lo despidiera antes de arrancar la pretemporada. Y tras su paso fugaz por Córdoba, Omar De Felippe apuntó a Andrés Fassi como el responsable de la decisión. Aunque fue un despido sorpresivo, el entrenador reconoció que tuvo el presentimiento de que podía ocurrir. " Algo vi venir ", confesó en diálogo con TyC Sports. Sin embargo, aclaró que no tan pronto: " No pensé que se iba a oficializar de esta manera tan rápida . Nosotros estamos atentos a todos los movimientos que hay en todos lados y nada, nos tocó. Qué va a hacer, es así esto". — Fuente: ESPN (https://www.ole.com.ar/talleres/omar-felippe-talleres-despido-fassi_0_znii3XVU59.html)</description>
-      <content:encoded>&lt;p&gt;Solo dirigió nueve partidos, pero el presente deportivo hizo que Talleres lo despidiera antes de arrancar la pretemporada. Y tras su paso fugaz por Córdoba, Omar De Felippe apuntó a Andrés Fassi como el responsable de la decisión. Aunque fue un despido sorpresivo, el entrenador reconoció que tuvo el presentimiento de que podía ocurrir. " Algo vi venir ", confesó en diálogo con TyC Sports. Sin embargo, aclaró que no tan pronto: " No pensé que se iba a oficializar de esta manera tan rápida . Nosotros estamos atentos a todos los movimientos que hay en todos lados y nada, nos tocó. Qué va a hacer, es así esto".&lt;/p&gt;</content:encoded>
+      <title>Barcelona va por el hermano de un crack del PSG</title>
+      <link>https://www.ole.com.ar/futbol-internacional/espana/kvaratskhelia-khvicha-tornike-barcelona-paris-saint-germain_0_xR9A4gCziY.html</link>
+      <guid isPermaLink="false">solfm-espn-50e9f11988c6</guid>
+      <pubDate>Mon, 21 Dec 2026 18:22:11 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-internacional/espana/kvaratskhelia-khvicha-tornike-barcelona-paris-saint-germain_0_xR9A4gCziY.html">ESPN</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_50e9f11988c6.jpg" type="image/jpeg" length="100000" />
+      <description>Barcelona ya piensa en el futuro y puso sus ojos en una de las grandes promesas del fútbol georgiano. Se trata de Tornike Kvaratskhelia , hermano menor de Khvicha , una de las figuras del París Saint Germain . Con apenas 16 años, el delantero del Dinamo de Tiflis despertó el interés de la dirigencia catalana, que pretende adelantarse a otros gigantes europeos en la carrera para quedarse con él. El conjunto blaugrana tendría previsto mantener contactos en enero de 2027 para conocer las condiciones de una eventual incorporación. Por el momento, no trascendieron cifras ni existe una oferta formal por el jugador. La intención sería evaluar las posibilidades de sumar al juvenil a futuro, antes de que su crecimiento futbolístico eleve su cotización y complique las negociaciones por su pase.
+
+Ver nota original: https://www.ole.com.ar/futbol-internacional/espana/kvaratskhelia-khvicha-tornike-barcelona-paris-saint-germain_0_xR9A4gCziY.html</description>
+      <content:encoded>&lt;p&gt;Barcelona ya piensa en el futuro y puso sus ojos en una de las grandes promesas del fútbol georgiano. Se trata de Tornike Kvaratskhelia , hermano menor de Khvicha , una de las figuras del París Saint Germain . Con apenas 16 años, el delantero del Dinamo de Tiflis despertó el interés de la dirigencia catalana, que pretende adelantarse a otros gigantes europeos en la carrera para quedarse con él. El conjunto blaugrana tendría previsto mantener contactos en enero de 2027 para conocer las condiciones de una eventual incorporación. Por el momento, no trascendieron cifras ni existe una oferta formal por el jugador. La intención sería evaluar las posibilidades de sumar al juvenil a futuro, antes de que su crecimiento futbolístico eleve su cotización y complique las negociaciones por su pase.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ver nota original:&lt;/strong&gt; &lt;a href="https://www.ole.com.ar/futbol-internacional/espana/kvaratskhelia-khvicha-tornike-barcelona-paris-saint-germain_0_xR9A4gCziY.html" target="_blank" rel="noopener noreferrer"&gt;https://www.ole.com.ar/futbol-internacional/espana/kvaratskhelia-khvicha-tornike-barcelona-paris-saint-germain_0_xR9A4gCziY.html&lt;/a&gt;&lt;/p&gt;</content:encoded>
     </item>
     <item>
-      <title>Mostaza Merlo, ídolo de Racing: "No tengo dudas de que los Mellizos Barros Schelotto van a andar bien"</title>
-      <link>https://www.ole.com.ar/racing/racing-mostaza-merlo-milito_0_fK5TcyvFil.html</link>
-      <guid isPermaLink="false">solfm-espn-131437b69b6b</guid>
-      <pubDate>Mon, 21 Dec 2026 15:40:27 +0000</pubDate>
-      <source url="https://www.ole.com.ar/racing/racing-mostaza-merlo-milito_0_fK5TcyvFil.html">ESPN</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_131437b69b6b.jpg" type="image/jpeg" length="100000" />
-      <description>Mostaza Merlo y Gustavo Barros Schelotto, en el Racing de 2001. A pocos días de que se cumplan 25 años de la histórica consagración de Racing en el Apertura 2001, Reinaldo Merlo se reencontró con varios de los protagonistas de aquella gesta a que puso fin a una sequía de 35 años sin títulos locales. Mostaza fue uno de los invitados al nuevo predio de Ezeiza, donde compartió una reunión con los futbolistas de aquel plantel. — Fuente: ESPN (https://www.ole.com.ar/racing/racing-mostaza-merlo-milito_0_fK5TcyvFil.html)</description>
-      <content:encoded>&lt;p&gt;Mostaza Merlo y Gustavo Barros Schelotto, en el Racing de 2001. A pocos días de que se cumplan 25 años de la histórica consagración de Racing en el Apertura 2001, Reinaldo Merlo se reencontró con varios de los protagonistas de aquella gesta a que puso fin a una sequía de 35 años sin títulos locales. Mostaza fue uno de los invitados al nuevo predio de Ezeiza, donde compartió una reunión con los futbolistas de aquel plantel.&lt;/p&gt;</content:encoded>
+      <title>Cumbre en Independiente: Álvarez se reunió con Nakis y Agüero</title>
+      <link>https://www.ole.com.ar/independiente/independiente-alvarez-nakis-aguero_0_cHoWSZOJ1K.html</link>
+      <guid isPermaLink="false">solfm-espn-aef8c0531934</guid>
+      <pubDate>Mon, 21 Dec 2026 18:22:11 +0000</pubDate>
+      <source url="https://www.ole.com.ar/independiente/independiente-alvarez-nakis-aguero_0_cHoWSZOJ1K.html">ESPN</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_aef8c0531934.jpg" type="image/jpeg" length="100000" />
+      <description>Gustavo Álvarez, junto a Agüero, Nakis y Albil. (Foto: Prensa Independiente) Independiente no tiene tiempo que perder. La dirigencia lo sabe. Y Gustavo Álvarez también. Poco después de haber sido confirmado de manera oficial , el entrenador se reunió este lunes por la mañana junto al presidente Luciano Nakis , el asesor Sergio Agüero y el director deportivo Damián Albil , los referentes que tiene hoy el fútbol profesional del club .
+
+Ver nota original: https://www.ole.com.ar/independiente/independiente-alvarez-nakis-aguero_0_cHoWSZOJ1K.html</description>
+      <content:encoded>&lt;p&gt;Gustavo Álvarez, junto a Agüero, Nakis y Albil. (Foto: Prensa Independiente) Independiente no tiene tiempo que perder. La dirigencia lo sabe. Y Gustavo Álvarez también. Poco después de haber sido confirmado de manera oficial , el entrenador se reunió este lunes por la mañana junto al presidente Luciano Nakis , el asesor Sergio Agüero y el director deportivo Damián Albil , los referentes que tiene hoy el fútbol profesional del club .&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ver nota original:&lt;/strong&gt; &lt;a href="https://www.ole.com.ar/independiente/independiente-alvarez-nakis-aguero_0_cHoWSZOJ1K.html" target="_blank" rel="noopener noreferrer"&gt;https://www.ole.com.ar/independiente/independiente-alvarez-nakis-aguero_0_cHoWSZOJ1K.html&lt;/a&gt;&lt;/p&gt;</content:encoded>
     </item>
     <item>
-      <title>Talleres va por otro regreso: Kudelka, el principal candidato para reemplazar a De Felippe</title>
-      <link>https://www.ole.com.ar/futbol-primera/talleres-otro-regreso-kudelka-principal-candidato-reemplazar-de-felippe_0_SydsBLksqn.html</link>
-      <guid isPermaLink="false">solfm-espn-a8fa543293ed</guid>
-      <pubDate>Mon, 21 Dec 2026 15:40:27 +0000</pubDate>
-      <source url="https://www.ole.com.ar/futbol-primera/talleres-otro-regreso-kudelka-principal-candidato-reemplazar-de-felippe_0_SydsBLksqn.html">ESPN</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_a8fa543293ed.jpg" type="image/jpeg" length="100000" />
-      <description>Frank Darío Kudelka, cerca de volver a Talleres. El operativo regresos no se detiene en Talleres . Después de anunciar la vuelta de Cristian Pavón , la dirigencia de la T tomó otra decisión importante, le puso punto final al ciclo de Omar De Felippe , quien había asumido en septiembre, y comenzó a trabajar en la búsqueda de su reemplazante. En ese escenario, un nombre aparece por encima del resto, Frank Darío Kudelka . — Fuente: ESPN (https://www.ole.com.ar/futbol-primera/talleres-otro-regreso-kudelka-principal-candidato-reemplazar-de-felippe_0_SydsBLksqn.html)</description>
-      <content:encoded>&lt;p&gt;Frank Darío Kudelka, cerca de volver a Talleres. El operativo regresos no se detiene en Talleres . Después de anunciar la vuelta de Cristian Pavón , la dirigencia de la T tomó otra decisión importante, le puso punto final al ciclo de Omar De Felippe , quien había asumido en septiembre, y comenzó a trabajar en la búsqueda de su reemplazante. En ese escenario, un nombre aparece por encima del resto, Frank Darío Kudelka .&lt;/p&gt;</content:encoded>
+      <title>La respuesta de Paredes a la prensa brasileña sobre el pase de Neymar a Boca</title>
+      <link>https://www.ole.com.ar/boca-juniors/respuesta-paredes-prensa-brasilena-pase-neymar-boca_0_ygGjbWJzG1.html</link>
+      <guid isPermaLink="false">solfm-espn-eee63b756497</guid>
+      <pubDate>Mon, 21 Dec 2026 18:22:11 +0000</pubDate>
+      <source url="https://www.ole.com.ar/boca-juniors/respuesta-paredes-prensa-brasilena-pase-neymar-boca_0_ygGjbWJzG1.html">ESPN</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_eee63b756497.jpg" type="image/jpeg" length="100000" />
+      <description>La posibilidad de ver a Neymar con la camiseta de Boca siempre genera ilusión. Y si hay alguien que puede alimentar ese sueño desde adentro es Leandro Paredes , amigo del brasileño desde los tiempos en los que compartieron vestuario en el Paris Saint-Germain. En la despedida de Carlos Tevez en la Bombonera, el capitán xeneize fue consultado por la prensa brasileña sobre la chance de que Ney llegue al club y dejó una respuesta que mezcló realismo, admiración y un deseo que no esconde.
+
+Ver nota original: https://www.ole.com.ar/boca-juniors/respuesta-paredes-prensa-brasilena-pase-neymar-boca_0_ygGjbWJzG1.html</description>
+      <content:encoded>&lt;p&gt;La posibilidad de ver a Neymar con la camiseta de Boca siempre genera ilusión. Y si hay alguien que puede alimentar ese sueño desde adentro es Leandro Paredes , amigo del brasileño desde los tiempos en los que compartieron vestuario en el Paris Saint-Germain. En la despedida de Carlos Tevez en la Bombonera, el capitán xeneize fue consultado por la prensa brasileña sobre la chance de que Ney llegue al club y dejó una respuesta que mezcló realismo, admiración y un deseo que no esconde.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ver nota original:&lt;/strong&gt; &lt;a href="https://www.ole.com.ar/boca-juniors/respuesta-paredes-prensa-brasilena-pase-neymar-boca_0_ygGjbWJzG1.html" target="_blank" rel="noopener noreferrer"&gt;https://www.ole.com.ar/boca-juniors/respuesta-paredes-prensa-brasilena-pase-neymar-boca_0_ygGjbWJzG1.html&lt;/a&gt;&lt;/p&gt;</content:encoded>
     </item>
     <item>
-      <title>El uno por uno de las particulares pretemporadas de los 30 equipos de la Liga Profesional</title>
-      <link>https://www.ole.com.ar/futbol-primera/pretemporada-2027-liga-profesional_0_TOOFnL1Uck.html</link>
-      <guid isPermaLink="false">solfm-espn-9a4dac04a63d</guid>
-      <pubDate>Mon, 21 Dec 2026 15:40:27 +0000</pubDate>
-      <source url="https://www.ole.com.ar/futbol-primera/pretemporada-2027-liga-profesional_0_TOOFnL1Uck.html">ESPN</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_9a4dac04a63d.jpg" type="image/jpeg" length="100000" />
-      <description>Las pretemporadas de cada uno de los 30 equipos de Primera. El fútbol argentino, vaya novedad, tiene un calendario muy particular con equipos que van a estar casi tres meses sin jugar porque la fase regular del último torneo terminó el fin de semana del 8 de noviembre y el Apertura 2027 comenzará el 22 de enero. Por eso hay pretemporadas conformadas para todos los gustos ... — Fuente: ESPN (https://www.ole.com.ar/futbol-primera/pretemporada-2027-liga-profesional_0_TOOFnL1Uck.html)</description>
-      <content:encoded>&lt;p&gt;Las pretemporadas de cada uno de los 30 equipos de Primera. El fútbol argentino, vaya novedad, tiene un calendario muy particular con equipos que van a estar casi tres meses sin jugar porque la fase regular del último torneo terminó el fin de semana del 8 de noviembre y el Apertura 2027 comenzará el 22 de enero. Por eso hay pretemporadas conformadas para todos los gustos ...&lt;/p&gt;</content:encoded>
+      <title>Alayes, sobre el panorama de Estudiantes: la continuidad del Cacique Medina, las figuras que quiere retener y los posibles refuerzos</title>
+      <link>https://www.ole.com.ar/estudiantes/agustin-alayes-estudiantes-plata-dijo-continuidad-cacique-medina-refuerzos-figuras-eros-mancuso-pucho-castro-dijo_0_oz6Buo6xSJ.html</link>
+      <guid isPermaLink="false">solfm-espn-5c6bf1417533</guid>
+      <pubDate>Mon, 21 Dec 2026 18:22:11 +0000</pubDate>
+      <source url="https://www.ole.com.ar/estudiantes/agustin-alayes-estudiantes-plata-dijo-continuidad-cacique-medina-refuerzos-figuras-eros-mancuso-pucho-castro-dijo_0_oz6Buo6xSJ.html">ESPN</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_5c6bf1417533.jpg" type="image/jpeg" length="100000" />
+      <description>La temporada 2026 llegó a su fin, dando lugar a la planificación del nuevo año en los clubes del fútbol argentino . Uno de ellos es Estudiantes : tras acariciar la gloria en la Libertadores, el Pincha busca mantenerse competitivo en 2027. Y así lo expresó Agustín Alayes , manager del club. En diálogo con Eco Deportivo, el dirigente del Pincha dio precisiones acerca de varios temas relacionados al armado del cuadro de La Plata para el año entrante. Uno de ellos fue la continuidad de Alexander Medina . "La renovación del Cacique está casi 100% resuelta, es lo que queremos y lo que quiere él" , manifestó.
+
+Ver nota original: https://www.ole.com.ar/estudiantes/agustin-alayes-estudiantes-plata-dijo-continuidad-cacique-medina-refuerzos-figuras-eros-mancuso-pucho-castro-dijo_0_oz6Buo6xSJ.html</description>
+      <content:encoded>&lt;p&gt;La temporada 2026 llegó a su fin, dando lugar a la planificación del nuevo año en los clubes del fútbol argentino . Uno de ellos es Estudiantes : tras acariciar la gloria en la Libertadores, el Pincha busca mantenerse competitivo en 2027. Y así lo expresó Agustín Alayes , manager del club. En diálogo con Eco Deportivo, el dirigente del Pincha dio precisiones acerca de varios temas relacionados al armado del cuadro de La Plata para el año entrante. Uno de ellos fue la continuidad de Alexander Medina . "La renovación del Cacique está casi 100% resuelta, es lo que queremos y lo que quiere él" , manifestó.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ver nota original:&lt;/strong&gt; &lt;a href="https://www.ole.com.ar/estudiantes/agustin-alayes-estudiantes-plata-dijo-continuidad-cacique-medina-refuerzos-figuras-eros-mancuso-pucho-castro-dijo_0_oz6Buo6xSJ.html" target="_blank" rel="noopener noreferrer"&gt;https://www.ole.com.ar/estudiantes/agustin-alayes-estudiantes-plata-dijo-continuidad-cacique-medina-refuerzos-figuras-eros-mancuso-pucho-castro-dijo_0_oz6Buo6xSJ.html&lt;/a&gt;&lt;/p&gt;</content:encoded>
     </item>
   </channel>
 </rss>

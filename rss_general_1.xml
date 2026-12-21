@@ -1,76 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 15:45:01 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 18:26:38 +0000</lastBuildDate>
     <item>
-      <title>Gustavo Saposnik, neurólogo:“Para que una persona modifique una conducta, no alcanza con mostrarle que existe una alternativa mejor” </title>
-      <link>https://www.lanacion.com.ar/salud/gustavo-saposnik-neurologopara-que-una-persona-modifique-una-conducta-no-alcanza-con-mostrarle-que-nid16122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/salud/gustavo-saposnik-neurologopara-que-una-persona-modifique-una-conducta-no-alcanza-con-mostrarle-que-nid16122026/</guid>
-      <dc:creator>Dolores Pasman</dc:creator>
-      <description>La neurociencia permite comprender los mecanismos que intervienen cuando elegimos; por qué postergamos decisiones que pueden mejorar nuestra salud, cómo influye la incertidumbre y qué desafíos plantea la inteligencia artificial — Fuente: La Nación (https://www.lanacion.com.ar/salud/gustavo-saposnik-neurologopara-que-una-persona-modifique-una-conducta-no-alcanza-con-mostrarle-que-nid16122026/)</description>
-      <pubDate>Mon, 21 Dec 2026 15:38:28 +0000</pubDate>
-      <category>Salud</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/FM5KMPSYQZDAXN4N2HUCATZAWE.jpg?auth=efeb098f5f75d440b09719a4fa3d7f898bace79570846869cbc88a35c11a4933&amp;smart=true&amp;width=5198&amp;height=3465" type="image/jpeg" height="3465" width="5198">
-        <media:description type="plain">El neurólogo Gustavo Saposnik estudia los mecanismos que intervienen en la toma de decisiones </media:description>
-        <media:credit role="author" scheme="urn:ebu">Rodrigo Néspolo</media:credit>
+      <title>El “infarto navideño” es real: cómo evitar problemas cardíacos en las fiestas</title>
+      <link>https://www.lanacion.com.ar/sociedad/el-infarto-navideno-es-real-como-evitar-problemas-cardiacos-en-las-fiestas-nid21122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/el-infarto-navideno-es-real-como-evitar-problemas-cardiacos-en-las-fiestas-nid21122026/</guid>
+      <description>Por qué aumenta el riesgo de problemas cardíacos durante las fiestas; no hace falta ser un Grinch para cuidar el corazón en diciembre — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/el-infarto-navideno-es-real-como-evitar-problemas-cardiacos-en-las-fiestas-nid21122026/)</description>
+      <pubDate>Mon, 21 Dec 2026 18:21:11 +0000</pubDate>
+      <category>Sociedad</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/BVFUPARPEFBWNCXPWSODBATCDY.png?auth=c308fcac5f5ddbe2b1416c2f4ed08da5a416d91276c0544d7e4afb31c1bb78d6&amp;smart=true&amp;width=606&amp;height=482" type="image/png" height="482" width="606">
+        <media:description type="plain">Si salís de vacaciones, llevá dosis adicionales para cubrir cualquier retraso en el viaje</media:description>
       </media:content>
-      <source url="https://www.lanacion.com.ar/salud/gustavo-saposnik-neurologopara-que-una-persona-modifique-una-conducta-no-alcanza-con-mostrarle-que-nid16122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/sociedad/el-infarto-navideno-es-real-como-evitar-problemas-cardiacos-en-las-fiestas-nid21122026/">La Nación</source>
+    </item>
+    <item>
+      <title>Robaba a pacientes en consultorios médicos de CABA y fue detenido por un increíble descuido</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/21/robaba-a-pacientes-en-consultorios-medicos-de-caba-y-fue-detenido-por-un-increible-descuido/</link>
+      <guid isPermaLink="false">pol-67702f7181bb1bf4425bb25dd10e22f0</guid>
+      <pubDate>Mon, 21 Dec 2026 15:44:03 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Un hombre peruano de 71 años fue detenido el pasado miércoles acusado de robarle a pacientes que aguardaban para ser atendidos en distintos consultorios médicos de la ciudad de Buenos Aires. El arresto ocurrió frente a un hotel ubicado en el barrio porteño de Constitución , donde se hospedaba el sospechoso. Según confiaron fuentes policiales a Infobae , el imputado, identificado como Carlos del Carmen Bravo Lacotera , fue detenido cerca de las 13:40 en el hotel “ABC”, situado sobre la calle Santiago del Estero al 1600. De acuerdo con la investigación encabezada por personal de la División Investigaciones Comunales 2 (DIC 2) de la Policía de la Ciudad , Lacotera también había sido relacionado con otros episodios de características similares, entre ellos un hurto ocurrido en mayo dentro del Sanatorio Otamendi. El hecho que derivó en la captura del sospechoso se registró un día antes de su detención, alrededor de las 20:30, en el Centro de Atención Oftalmológica Julio Manzitti, situado en avenida Callao 1059, en el barrio de Recoleta . La víctima, una diplomática española que trabaja como oficial de inversiones en el Banco Mundial, denunció el robo de un maletín negro marca Tumi, una computadora portátil Dell y una cartera que contenía documentación y tarjetas de crédito. También informó la sustracción de cerca de $100.000 en efectivo , llaves y un AirTag, el dispositivo de rastreo de la marca Apple. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/21/robaba-a-pacientes-en-consultorios-medicos-de-caba-y-fue-detenido-por-un-increible-descuido/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_67702f7181bb1bf4.jpg" type="image/jpeg" length="26762" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_67702f7181bb1bf4.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/21/robaba-a-pacientes-en-consultorios-medicos-de-caba-y-fue-detenido-por-un-increible-descuido/">Policiales</source>
+    </item>
+    <item>
+      <title>Paro de la CGT, en vivo: “Vamos a llevar la conflictividad hasta las últimas instancias”, adelantó Jorge Sola</title>
+      <link>https://www.infobae.com/politica/2026/12/21/paro-de-la-cgt-en-vivo-las-ultimas-noticias-de-hoy-21-de-diciembre-minuto-a-minuto/</link>
+      <guid isPermaLink="false">pol-nac-8a1589d4578657a818c96ffd1e3cfe19</guid>
+      <pubDate>Mon, 21 Dec 2026 15:44:33 +0000</pubDate>
+      <category>Política</category>
+      <description>La Confederación General del Trabajo (CGT) realiza este lunes su última medida de fuerza del año contra el gobierno de Javier Milei , aunque la convocatoria expone diferencias entre los gremios del transporte y cuestionamientos sobre la representatividad de la principal central obrera del país. El cese de actividades durará cuatro horas , entre las 10 y las 14, y no afectará a la totalidad de los servicios. A tres días de Nochebuena, la CGT resolvió combinar el paro con asambleas en los lugares de trabajo bajo la consigna “La salud, el salario y el trabajo no pueden esperar” . La conducción sindical busca expresar el malestar de los trabajadores por la situación económica y las reformas laborales impulsadas desde el 10 de diciembre de 2023, además de captar el respaldo de sectores medios históricamente alejados del sindicalismo. Durante el paro nacional de cuatro horas de la CGT, los subtes funcionan con un esquema escalonado de interrupciones. De 11 a 12 pararon las líneas D y H, que ya reestablecieron sus respectivos servicios. En cambio, desde las 12 hasta las 13, las líneas que están suspendidas son la B y la C. En una hora y hasta las 14, los metrodelegados suspenderán los servicios del Premetro y, de 14 a 15, el último turno será de la Línea A. El cosecretario general de la Confederación General del Trabajo (CGT) , Jorge Sola , afirmó que el paro con asambleas entre las 10 y las 14 forma parte de un “plan de acción continuo” frente a las políticas del gobierno de Javier Milei. En una entrevista con Radio 10 , sostuvo que la medida busca expresar el rechazo a la situación económica y abrir un diálogo con las bases sobre “la pérdida de empleo, la pérdida de poder adquisitivo” y las dificultades en las obras sociales. Ante las críticas por la duración de la protesta, Sola rechazó los planteos de un paro por tiempo indeterminado y sostuvo que la central obrera mantiene una estrategia propia. “Nosotros tenemos un criterio que es táctico y estratégico, que es el de llevar la protesta hasta que los problemas fueran solucionados” , afirmó. Además, remarcó que la CGT no pretende reemplazar a la dirigencia política: “Tratar de poner sobre la CGT la posibilidad de un cambio político de un gobierno que fue electo democráticamente, a veces me parece fuera de medida”. Ver nota original: https://www.infobae.com/politica/2026/12/21/paro-de-la-cgt-en-vivo-las-ultimas-noticias-de-hoy-21-de-diciembre-minuto-a-minuto/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_8a1589d4578657a8.jpg" type="image/jpeg" length="115721" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_8a1589d4578657a8.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/21/paro-de-la-cgt-en-vivo-las-ultimas-noticias-de-hoy-21-de-diciembre-minuto-a-minuto/">Política</source>
+    </item>
+    <item>
+      <title>Insólito: el Barcelona zafó de una multa de 602 euros por Julián Álvarez</title>
+      <link>https://www.ole.com.ar/futbol-internacional/espana/julian-alvarez-barcelona-atletico-madrid-deco-diego-simeone_0_SMWctyp7vL.html</link>
+      <guid isPermaLink="false">solfm-ole-ac33bd9ad937</guid>
+      <pubDate>Mon, 21 Dec 2026 15:37:41 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-internacional/espana/julian-alvarez-barcelona-atletico-madrid-deco-diego-simeone_0_SMWctyp7vL.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_ac33bd9ad937.jpg" type="image/jpeg" length="100000" />
+      <description>Una insólita resolución volvió a poner a Julián Álvarez en el centro de la escena del fútbol español. Este lunes se conoció que el Comité de Apelación de la Real Federación Española de Fútbol (RFEF) anuló la multa de 602 euros que había recibido el Barcelona por los contactos que mantuvo con el representante del delantero argentino , quien tiene contrato vigente con el Atlético de Madrid hasta junio del 2030. El conflicto entre ambos clubes comenzó el 30 de junio, cuando la dirigencia del Colchonero presentó una denuncia ante la RFEF y la FIFA . ¿El motivo? Los acercamientos del conjunto catalán al entorno del campeón del mundo durante el período protegido de su contrato. Mientras que el organismo internacional se declaró incompetente para intervenir, la Federación Española avanzó con la investigación . El Comité de Disciplina dio por acreditada una conversación entre Fernando Hidalgo, representante de la Araña, y Deco, director deportivo del Culé, el 15 de mayo de 2026. Sin embargo, la primera comunicación por escrito entre las instituciones recién se produjo el 28 de ese mismo mes. Es decir, trece días después del intercambio entre el agente del delantero cordobés y el dirigente portugués. Otro de los puntos que se analizaron durante la investigación fue la supuesta autorización que tenía Hidalgo para negociar una posible salida del delantero. Si bien el representante aseguró que contaba con ese permiso, el organismo no encontró pruebas suficientes para respaldar su versión . A fines de octubre, las autoridades federativas determinaron que el accionar del equipo catalán no reunía las condiciones necesarias para constituir una infracción grave , tal como establece el artículo 93 del Código Disciplinario. Por ese motivo, aplicaron el artículo 133, que contempla las faltas leves por incumplimientos reglamentarios, y fijaron una sanción económica de apenas 602 euros . Tras conocer el fallo, la institución Blaugrana presentó un recurso ante el Comité de Apelación . La defensa del club puso el foco en los plazos que establece el reglamento: las infracciones leves prescriben al mes . Y ese detalle resultó clave para el desenlace del expediente, ya que entre los contactos que motivaron la denuncia y el inicio del procedimiento transcurrieron más de 30 días. — Fuente: Olé (https://www.ole.com.ar/futbol-internacional/espana/julian-alvarez-barcelona-atletico-madrid-deco-diego-simeone_0_SMWctyp7vL.html)</description>
+    </item>
+    <item>
+      <title>Presos reacondicionaron 24 computadoras y las donaron a escuelas de tres provincias</title>
+      <link>https://www.lanacion.com.ar/seguridad/presos-reacondicionaron-24-computadoras-y-las-donaron-a-escuelas-de-tres-provincias-nid21122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/seguridad/presos-reacondicionaron-24-computadoras-y-las-donaron-a-escuelas-de-tres-provincias-nid21122026/</guid>
+      <description>Los equipos fueron restaurados por personas privadas de libertad que participaron de cursos de operador y reparación de PC, en el marco del programa Segunda Oportunidad — Fuente: La Nación (https://www.lanacion.com.ar/seguridad/presos-reacondicionaron-24-computadoras-y-las-donaron-a-escuelas-de-tres-provincias-nid21122026/)</description>
+      <pubDate>Mon, 21 Dec 2026 18:20:58 +0000</pubDate>
+      <category>Seguridad</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/KSLC6TAUOFC5BGT4TI6GHWNUIY.jpg?auth=b699c4d57a94fc85f966f42c4275566322fee6fd8fcadff7964c57c6904bdeb1&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">Las máquinas fueron reacondicionadas por internos que asisten a las capacitaciones de Operador de PC y Reparador de PC dentro de la Unidad, en el marco del programa Segunda Oportunidad</media:description>
+        <media:credit role="author" scheme="urn:ebu">Prensa Servicio Penitenciario Bonaerense</media:credit>
+      </media:content>
+      <source url="https://www.lanacion.com.ar/seguridad/presos-reacondicionaron-24-computadoras-y-las-donaron-a-escuelas-de-tres-provincias-nid21122026/">La Nación</source>
     </item>
     <item>
       <title>Choque fatal entre un patrullero y una moto delivery en Parque Chacabuco: un muerto</title>
       <link>https://www.infobae.com/sociedad/policiales/2026/12/21/choque-fatal-entre-un-patrullero-y-una-moto-delivery-en-parque-chacabuco-un-muerto/</link>
       <guid isPermaLink="false">pol-476f9814c13450dcf91b86906c6e2f0a</guid>
-      <pubDate>Mon, 21 Dec 2026 12:48:15 +0000</pubDate>
+      <pubDate>Mon, 21 Dec 2026 15:44:08 +0000</pubDate>
       <category>Policiales</category>
       <description>Un repartidor de 36 años murió este lunes tras chocar con un patrullero de la Policía de la Ciudad en el barrio porteño de Parque Chacabuco . El siniestro ocurrió cerca de las 3:30 en el cruce de la avenida Asamblea y José María Moreno. La motocicleta en la que circulaba la víctima impactó contra el móvil policial por causas que aún se investigan. Según confirmaron fuentes policiales a Infobae , el móvil acudía a prestar colaboración a un procedimiento policial, hasta que sucedió la colisión. El conductor de la motocicleta quedó tendido en la calzada asfáltica y el SAME constató su fallecimiento. Los dos agentes que viajaban en el patrullero fueron asistidos luego del episodio, tras sufrir una crisis de ansiedad y fueron trasladados al Hospital Piñeiro también por politraumatismos . Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/21/choque-fatal-entre-un-patrullero-y-una-moto-delivery-en-parque-chacabuco-un-muerto/ — Fuente: Policiales</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_476f9814c13450dc.jpg" type="image/jpeg" length="82730" />
       <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_476f9814c13450dc.jpg" medium="image" type="image/jpeg" />
       <source url="https://www.infobae.com/sociedad/policiales/2026/12/21/choque-fatal-entre-un-patrullero-y-una-moto-delivery-en-parque-chacabuco-un-muerto/">Policiales</source>
-    </item>
-    <item>
-      <title>En la previa del paro, la CGT reclamó una mesa de diálogo con el Gobierno y empresarios</title>
-      <link>https://www.infobae.com/politica/2026/12/21/en-la-previa-del-paro-la-cgt-reclamo-una-mesa-con-el-gobierno-y-empresarios/</link>
-      <guid isPermaLink="false">pol-nac-17a011bf584b13e0ee01f64fe58bf499</guid>
-      <pubDate>Mon, 21 Dec 2026 12:48:45 +0000</pubDate>
-      <category>Política</category>
-      <description>El cosecretario general de la Confederación General del Trabajo (CGT) , Cristian Jerónimo , defendió el paro de cuatro horas convocado para este lunes y sostuvo que la medida busca expresar el deterioro del empleo y los salarios. En una entrevista con Radio Mitre , afirmó que una protesta por sí sola no resolverá los problemas y reclamó una mesa de negociación con el Gobierno y los empresarios. La central obrera convocó a un cese de actividades entre las 10 y las 14, con asambleas en los lugares de trabajo y sin una movilización central. La jornada se produce en medio de diferencias dentro del sindicalismo sobre el alcance de la protesta: la Unión Tranviarios Automotor (UTA) no se sumó a la medida y la Asociación Trabajadores del Estado (ATE) llamó a un paro de 24 horas. El dirigente cuestionó el diagnóstico económico del Gobierno de Javier Milei y sostuvo que la situación social empeora. «Lo que se ve todos los días es cómo se siguen perdiendo puestos de trabajo, cómo siguen cerrando empresas», declaró durante la entrevista con Eduardo Feinmann. Jerónimo afirmó que el Ejecutivo debe escuchar a los distintos sectores y valoró como una «excepción» la convocatoria prevista para el 29 de diciembre con la ministra de Capital Humano, Sandra Pettovello . «Dialogar no significa ceder», señaló, y planteó la necesidad de consolidar un ámbito de trabajo para abordar los problemas de la producción, el transporte y el comercio. Para el cosecretario de la CGT , ese espacio debe reunir al Gobierno, las cámaras empresarias y las organizaciones sindicales. «Por más medidas que hagamos, si no existe una mesa donde podamos sentarnos y resolver los problemas», no habrá una salida, sostuvo. Ver nota original: https://www.infobae.com/politica/2026/12/21/en-la-previa-del-paro-la-cgt-reclamo-una-mesa-con-el-gobierno-y-empresarios/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_17a011bf584b13e0.jpg" type="image/jpeg" length="99601" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_17a011bf584b13e0.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/21/en-la-previa-del-paro-la-cgt-reclamo-una-mesa-con-el-gobierno-y-empresarios/">Política</source>
-    </item>
-    <item>
-      <title>River, hoy EN VIVO: las vacaciones del plantel, los festejos por los dos títulos y últimas noticias del lunes 21 de diciembre</title>
-      <link>https://www.ole.com.ar/river-plate/river-plate-ultimas-noticias-vivo-lunes-21-diciembre-vacaciones-festejos-titulo-mercado-pases_0_ZOaVutHPj7.html</link>
-      <guid isPermaLink="false">solfm-ole-a12172b34ec2</guid>
-      <pubDate>Mon, 21 Dec 2026 12:43:07 +0000</pubDate>
-      <source url="https://www.ole.com.ar/river-plate/river-plate-ultimas-noticias-vivo-lunes-21-diciembre-vacaciones-festejos-titulo-mercado-pases_0_ZOaVutHPj7.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_a12172b34ec2.jpg" type="image/jpeg" length="100000" />
-      <description>Los festejos de River en el Kempes (Fernando de la Orden). Luego de haber conseguido dos títulos en una semana, el plantel de River inició unas merecidas vacaciones que se extenderán hasta la primera semana de enero, cuando sea el momento de arrancar la pretemporada en el predio de Cantilo: resta confirmar si será el lunes 4, como estaba estipulado inicialmente en los planes, o unos días después, si es que Ponzio considera darles un poco más de descanso a sus dirigidos. Acá, todas las noticias del Millonario del lunes 21 de diciembre... La temporada 2026 del fútbol argentino llegó a su fin. El triunfo de River sobre Belgrano en el Trofeo de Campeones cerró la temporada en Primera División (y este domingo terminó con las últimas finales del Ascenso) y ahora todos los focos apuntan al 2027. Por eso, este martes se llevará a cabo el sorteo de la Liga Profesional, de la Copa Argentina y del resto de categorías, donde se definirá el fixture completo del próximo año. Leer más. El triunfo de River ante Belgrano por 4-0 le dio el Trofeo de Campeones al equipo de Núñez y además abrió un nuevo mundo de Superclásicos: de manera oficial, habrá dos duelos más entre el Millonario y Boca. Ya que con este campeonato, los dirigidos por Leonardo Ponzio disputarán ante los de Rodolfo Arruabarrena la Supercopa Argentina y la Supercopa Internacional. Leer más. Entre tantísimas fotos que hay en sus perfiles de redes sociales, hay varias en las que aparecen juntos. Una, cuando a mediados de 2025 Nicolás Otamendi fue homenajeado por Claudio Tapia por sus 140 partidos en la Selección. Otra, cuando se saludaron en el predio de Ezeiza, en un día de entrenamiento común y corriente. Y la última, amistosa, con afecto y abrazo entre los dos, el 20 de julio, cuando la Selección volvía de perder la final contra España. Es decir, apenas cinco meses atrás sonreían después de haber convivido durante el Mundial. Leer más. — Fuente: Olé (https://www.ole.com.ar/river-plate/river-plate-ultimas-noticias-vivo-lunes-21-diciembre-vacaciones-festejos-titulo-mercado-pases_0_ZOaVutHPj7.html)</description>
-    </item>
-    <item>
-      <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
-      <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
-      <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Mon, 21 Dec 2026 12:43:44 +0000</pubDate>
-      <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
-      <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. — Fuente: TyC Sports (https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html)</description>
-    </item>
-    <item>
-      <title>Una niña de 13 años desafió al régimen iraní y se metió en una cancha de fútbol sin usar hiyab</title>
-      <link>https://www.lanacion.com.ar/el-mundo/una-nina-de-13-anos-desafio-al-regimen-irani-y-se-metio-en-una-cancha-de-futbol-sin-usar-hiyab-nid21122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/el-mundo/una-nina-de-13-anos-desafio-al-regimen-irani-y-se-metio-en-una-cancha-de-futbol-sin-usar-hiyab-nid21122026/</guid>
-      <description>El episodio ocurrió durante un partido del equipo local Esteghlal; las mujeres que se encontraban en el lugar la aplaudieron y pidieron que no fuera detenida — Fuente: La Nación (https://www.lanacion.com.ar/el-mundo/una-nina-de-13-anos-desafio-al-regimen-irani-y-se-metio-en-una-cancha-de-futbol-sin-usar-hiyab-nid21122026/)</description>
-      <pubDate>Mon, 21 Dec 2026 15:36:42 +0000</pubDate>
-      <category>El Mundo</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/QQALFT4KE5B7HLRLTEHFSLIDUM.jpg?auth=95e15480b613c48c67963a42f4d2688df3ea1347ceb8c14281db04c4b6b59d46&amp;smart=true&amp;width=1360&amp;height=910" type="image/jpeg" height="910" width="1360">
-        <media:description type="plain">Arefeh Azimi, la niña iraní de 13 años que saltó a un campo de fútbol para abrazar a su jugador favorito</media:description>
-      </media:content>
-      <source url="https://www.lanacion.com.ar/el-mundo/una-nina-de-13-anos-desafio-al-regimen-irani-y-se-metio-en-una-cancha-de-futbol-sin-usar-hiyab-nid21122026/">La Nación</source>
     </item>
   </channel>
 </rss>
