@@ -1,51 +1,50 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 18:37:22 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 21:36:20 +0000</lastBuildDate>
     <item>
-      <title>Jessica Watkins, comandante de la NASA: “Es increíble y un poco irónico pensar que es un viaje tan corto para llegar hasta aquí”</title>
-      <link>https://www.lanacion.com.ar/ciencia/jessica-watkins-comandante-de-la-nasa-es-increible-y-un-poco-ironico-pensar-que-es-un-viaje-tan-nid21122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/ciencia/jessica-watkins-comandante-de-la-nasa-es-increible-y-un-poco-ironico-pensar-que-es-un-viaje-tan-nid21122026/</guid>
-      <description>Jessica Watkins, comandante de la misión Crew-13 de NASA y SpaceX, agradeció a los equipos en tierra y reflexionó sobre su experiencia en el espacio — Fuente: La Nación (https://www.lanacion.com.ar/ciencia/jessica-watkins-comandante-de-la-nasa-es-increible-y-un-poco-ironico-pensar-que-es-un-viaje-tan-nid21122026/)</description>
-      <pubDate>Mon, 21 Dec 2026 18:32:55 +0000</pubDate>
-      <category>Ciencia</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/PBWZDTFPQRH4VA2LU3E5IO6RZA.jpg?auth=46d5ac40c8a6f0645f970ca664fc5af9aaff8d174ef1c2e3af381d74d5498938&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Tras la llegada de la tripulación Crew-13 a la Estación Espacial Internacional (EEI) Jessica Watkins celebró el éxito de su trayecto </media:description>
-        <media:credit role="author" scheme="urn:ebu">X/@astro_watkins</media:credit>
+      <title>Impacto en Chicago: la soja empezó la semana con importantes subas y ganó más de US$8</title>
+      <link>https://www.lanacion.com.ar/economia/campo/vuela-en-chicago-la-soja-empezo-la-semana-con-importantes-subas-nid21122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/economia/campo/vuela-en-chicago-la-soja-empezo-la-semana-con-importantes-subas-nid21122026/</guid>
+      <description>Problemas climáticos en Brasil y un adelanto de exportaciones de Estados Unidos presionaron sobre el mercado internacional — Fuente: La Nación (https://www.lanacion.com.ar/economia/campo/vuela-en-chicago-la-soja-empezo-la-semana-con-importantes-subas-nid21122026/)</description>
+      <pubDate>Mon, 21 Dec 2026 21:26:13 +0000</pubDate>
+      <category>Campo</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/4XCUFILEXBGKNBVJWSLHOVNAWM.jpg?auth=aa811d91cb0886a87c74e6047358688e0a237b0d024fffb4c170fc01b279fcfe&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">El estado de Mato Grosso y el centro este del país vecino sigue sufriendo una situación de déficit hídrico, con pronósticos climáticos poco alentadores</media:description>
       </media:content>
-      <source url="https://www.lanacion.com.ar/ciencia/jessica-watkins-comandante-de-la-nasa-es-increible-y-un-poco-ironico-pensar-que-es-un-viaje-tan-nid21122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/economia/campo/vuela-en-chicago-la-soja-empezo-la-semana-con-importantes-subas-nid21122026/">La Nación</source>
     </item>
     <item>
-      <title>Extraditaron a Lider Camgoz, el temible mafioso turco que estaba preso en Ezeiza y se cosió la boca en protesta</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/21/extraditaron-a-lider-camgoz-el-temible-mafioso-turco-que-estaba-preso-en-ezeiza-y-se-cosio-la-boca-en-protesta/</link>
-      <guid isPermaLink="false">pol-8a88613bfc76dd7a380b4b05cdcc55b1</guid>
-      <pubDate>Mon, 21 Dec 2026 18:25:42 +0000</pubDate>
+      <title>Imputaron al administrador del grupo de Telegram que difundía fotos íntimas en San Juan: las restricciones que deberá cumplir</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/21/imputaron-al-administrador-del-grupo-de-telegram-que-difundia-fotos-intimas-en-san-juan-las-restricciones-que-debera-cumplir/</link>
+      <guid isPermaLink="false">pol-e25138f8d916a3ee7336fc12ac036ad6</guid>
+      <pubDate>Mon, 21 Dec 2026 18:36:27 +0000</pubDate>
       <category>Policiales</category>
-      <description>Este viernes último, Lider Camgoz, una de las figuras más temibles e intrigantes del crimen global que pasaron por las cárceles argentinas, fue finalmente deportado a Turquía , su país de origen, tras permanecer seis años preso en la Argentina. Mafioso, un auténtico pesado, Camgoz era la mano derecha del igualmente temible Serkan Kurtulus , quien años atrás reveló a Infobae que miembros del AKP de Recep Erdogan, el oficialismo turco, intentaron contratarlo para cometer homicidios políticos . Camgoz había sido capturado junto a Kurtulus en Puerto Madero en julio de 2020 por el área de Interpol de la PFA . Ambos habían entrado al país desde Colombia, con pasaportes falsos. Aquí, pasaban sus días en un departamento de una torre de lujo , tomando sol en el balcón, mientras el país entraba en el caos de la pandemia del coronavirus. Tras sus arrestos, ambos terminaron en una celda del penal de Ezeiza . El viernes último, Camgoz sonrió por última vez para una foto en Argentina, rodeado por los detectives de la Dirección General de Cooperación Internacional de la Federal . Rodeado de policías, abordó un vuelo desde el aeropuerto de Ezeiza a Estambul, con escala en San Pablo, Brasil. Horas más tarde, aterrizaba en su país . Camgoz, de 40 años de edad, deberá responder ante la Justicia de su país por “la presunta constitución y administración de una organización criminal armada, homicidio agravado por premeditación , tentativa de homicidio agravado y robos agravados”, asegura una alta fuente oficial vinculada al caso. No son los únicos delitos. La 8ª Corte Criminal de Karsikaya, por ejemplo, lo buscaba por transporte de éxtasis , en un caso que data de 2018. Su ficha roja de Interpol incluye sus alias de guerra, como “Hasan Karaca”. Tanto Camgoz como Kurtulus lucharon para no regresar a Turquía. Intentaron ser refugiados en la Argentina, con expedientes tramitados en la CONARE , la Comisión Nacional para los Refugiados, sin éxito . Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/21/extraditaron-a-lider-camgoz-el-temible-mafioso-turco-que-estaba-preso-en-ezeiza-y-se-cosio-la-boca-en-protesta/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_8a88613bfc76dd7a.jpg" type="image/jpeg" length="50451" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_8a88613bfc76dd7a.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/21/extraditaron-a-lider-camgoz-el-temible-mafioso-turco-que-estaba-preso-en-ezeiza-y-se-cosio-la-boca-en-protesta/">Policiales</source>
+      <description>A poco más de dos semanas de que saliera a la luz el caso del grupo de Telegram en el que se compartían imágenes íntimas de mujeres sanjuaninas sin su consentimiento, la Justicia provincial avanzó con la primera imputación. Se trata de Luis Héctor Pereira , de 39 años, señalado como el presunto administrador del grupo denominado “El que no aporta se va” . El hombre está acusado del delito de facilitación de material de abuso sexual infantil en calidad de autor. La investigación penal preparatoria fue formalizada este lunes durante una audiencia ante el juez de Garantías Juan Gabriel Meglioli , en la que intervino el equipo de la fiscal Ingrid Schott y del ayudante fiscal Federico Pereyra , de la Unidad Fiscal de Abordaje de Niños, Niñas y Adolescentes Víctimas (ANIVI). Según informó el Ministerio Público Fiscal de San Juan, la acusación contra Pereira se sustenta en cuatro denuncias que forman parte de las más de 70 presentaciones que recibió el Centro de Abordaje de Violencia Intrafamiliar y de Género (CAVIG) desde que se conoció el caso, el pasado 4 de diciembre. De acuerdo con la hipótesis de la Fiscalía, Pereira, mediante la administración y el mantenimiento del grupo, habría facilitado de manera consciente y voluntaria la circulación de material de abuso y explotación sexual infantil y el acceso de los integrantes a ese contenido. Uno de los principales obstáculos que enfrentaron los investigadores desde el comienzo de la causa fue la obtención de evidencia digital que permitiera identificar a quienes estaban detrás del grupo de Telegram. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/21/imputaron-al-administrador-del-grupo-de-telegram-que-difundia-fotos-intimas-en-san-juan-las-restricciones-que-debera-cumplir/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_e25138f8d916a3ee.jpg" type="image/jpeg" length="132739" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_e25138f8d916a3ee.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/21/imputaron-al-administrador-del-grupo-de-telegram-que-difundia-fotos-intimas-en-san-juan-las-restricciones-que-debera-cumplir/">Policiales</source>
     </item>
     <item>
-      <title>Javier Milei reunirá hoy a todos los legisladores en Olivos y mañana encabezará un brindis con su Gabinete para cerrar el 2026</title>
-      <link>https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/</link>
-      <guid isPermaLink="false">pol-nac-b768969ccb1b6432bc369e362dd53ea1</guid>
-      <pubDate>Mon, 21 Dec 2026 18:26:12 +0000</pubDate>
+      <title>El Gobierno minimizó la convocatoria al paro y cuestionó la representatividad de la CGT</title>
+      <link>https://www.infobae.com/politica/2026/12/21/el-gobierno-minimizo-la-convocatoria-al-paro-y-cuestiono-la-representatividad-de-la-cgt/</link>
+      <guid isPermaLink="false">pol-nac-e2cbbdac0324decdfffcdbde15dd78fd</guid>
+      <pubDate>Mon, 21 Dec 2026 18:36:56 +0000</pubDate>
       <category>Política</category>
-      <description>Luego de una serie de triunfos en el Congreso, con la inflación a la baja y de conseguir el apoyo financiero por parte de los Estados Unidos , el presidente Javier Milei cerrará el año con dos actividades de fuerte relevancia política: este lunes reunirá a todos los diputados y senadores de La Libertad Avanza en la Quinta de Olivos y el martes hará lo propio con el Gabinete en la Casa Rosada , para agradecerles personalmente por el trabajo realizado a lo largo de los 12 meses y hacer un balance de la administración antes de encarar la campaña rumbo a la reelección. Según pudo confirmar Infobae , los dos encuentros se terminaron de gestar en estos días y buscarán fortalecer el vínculo dentro del espacio en la previa de los últimos objetivos que tiene el oficialismo por delante y antes de que el líder libertario comience formalmente la pelea por su segundo mandato. El primero de esos compromisos, en realidad, había sido una idea de Karina Milei , que pensó en juntar a todos los legisladores nacionales del bloque de cara a las sesiones en las que se votarán el Presupuesto, el acuerdo comercial con EEUU y el Súper RIGI, entre otras iniciativas. Originalmente, la secretaria general los había convocado para una cena en un local de sushi ubicado en Villa Urquiza, donde suele reunirlos, pero en estas horas la invitación se trasladó a la Quinta de Olivos, porque el Presidente también quería estar. Además de los hermanos, de la velada también participarán el vicejefe de Gabinete, Ignacio Devitt , que maneja el vínculo entre el Poder Ejecutivo y los parlamentarios, y el subsecretario de Gestión Institucional, Eduardo “Lule” Menem . Ver nota original: https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_b768969ccb1b6432.jpg" type="image/jpeg" length="70931" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_b768969ccb1b6432.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/21/despues-de-grabar-la-cadena-nacional-javier-milei-reunira-a-todo-el-gabinete-en-la-casa-rosada/">Política</source>
+      <description>“Es más tema la entrevista con Pedro que el paro”, ironizó ante Infobae una fuente oficial respecto a la medida de fuerza temporal convocada por la Confederación General del Trabajo (CGT) , que se extenderá de 10 a 14. Bajo la consigna “La salud, el salario y el trabajo no pueden esperar” , la central combinó una jornada de paro con asambleas en los lugares de trabajo en rechazo a la situación económica y la reforma laboral. En Casa Rosada le bajaron el precio a la convocatoria y cuestionaron la representatividad de la central, que reclama la apertura de una mesa de diálogo con el Gobierno y el sector empresario. “La convocatoria fracasó. Sólo van a hacer ruido en Aeroparque, pero vamos a dictar la conciliación obligatoria ”, precisaron desde el oficialismo. La central definió un paro acotado , de cuatro horas, que no afectará a todos los servicios. Sin embargo, anticipó acciones en rutas y plazas de todo el país. En coincidencia con el inicio de la medida, en la administración libertaria relativizaron su impacto y remarcaron que no hay clima de protesta social. En los últimos días, destacaron el balance de la gestión y los triunfos legislativos de diciembre, un mes que, desde el 2001, ligan a la alta conflictividad social. “No se enteró nadie de que hay paro. Además, es de cuatro horas. Raro. No hay clima de paro. La vida transita con normalidad ”, sintetizó un integrante de la mesa política. Ver nota original: https://www.infobae.com/politica/2026/12/21/el-gobierno-minimizo-la-convocatoria-al-paro-y-cuestiono-la-representatividad-de-la-cgt/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_e2cbbdac0324decd.jpg" type="image/jpeg" length="64454" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_e2cbbdac0324decd.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/21/el-gobierno-minimizo-la-convocatoria-al-paro-y-cuestiono-la-representatividad-de-la-cgt/">Política</source>
     </item>
     <item>
       <title>Es argentino y analiza rivales para Kiribati, una selección que volvió a jugar después de 15 años y busca ser reconocida por FIFA</title>
       <link>https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html</link>
       <guid isPermaLink="false">solfm-ole-9a1350ec8dbd</guid>
-      <pubDate>Mon, 21 Dec 2026 18:20:30 +0000</pubDate>
+      <pubDate>Mon, 21 Dec 2026 18:31:08 +0000</pubDate>
       <source url="https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html">Olé</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_9a1350ec8dbd.jpg" type="image/jpeg" length="100000" />
       <description>Miguel Posdeley y un desafío exótico en su carrera El fútbol no es simplemente un trabajo para el argentino, sino que también es una forma y un estilo de vida. Y si a eso le sumamos la pasión por conocer cómo se desarrolla este deporte en países exóticos, Miguel Posdeley es una de las personas que encaja perfectamente en esta descripción. Su entusiasmo por descubrir nuevas culturas lo llevó a aceptar una propuesta para trabajar en el cuerpo técnico de la selección de Kiribati como analista de rivales. Para entender el desafío que asumió, es importante saber sobre la historia de la región en el ámbito futbolístico. Luego de los Juegos del Pacífico 2011, dejó de competir por falta de recursos económicos y problemas de infraestructura. Recién en octubre de 2026 volvió a jugar un partido, cuando disputó un torneo junto a la Sub 17 de Fiyi y algunos equipos locales: se consagró campeón y logró su primer triunfo 47 años después de su debut. Actualmente, es un miembro asociado de la Confederación de Fútbol de Oceanía y busca alcanzar el estatus pleno para luego ser reconocido por FIFA (hoy integra la Confederación de Asociaciones Independientes de Fútbol —CONIFA—) , con el objetivo de disputar las Eliminatorias y soñar con jugar un Mundial. En medio de ese panorama apareció Posdeley, que nació en Buenos Aires y hace ocho años que vive en Nueva Zelanda junto a su pareja e hijo. El argentino envió su CV a Inglaterra para ser parte de las juveniles de un club inglés como analista, pero el destino le tenía preparado algo diferente. Matt Webb , quien colabora como embajador voluntario de la Federación de Fútbol de las Islas Kiribati, se interesó en su trabajo y le ofreció incorporarse a Te Eitei (nombre del ave nacional que funciona como apodo de la selección) porque su perfil encajaba a la perfección. En una charla con Olé, el analista explicó cuál fue su motivación para aceptar la propuesta y dio detalles sobre cómo prepara los partidos y qué herramientas utiliza para brindarles información a los jugadores y al entrenador. Además, contó cómo se vive el fútbol en un país donde se juega en una cancha de arena de coral compactada y extraída del arrecife. Ver nota original: https://www.ole.com.ar/futbol-internacional/posdeley-kiribati-auckland-fifa-ofc-nueva-zelanda-analista_0_geJE0ypmer.html — Fuente: Olé</description>
@@ -54,23 +53,23 @@
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Mon, 21 Dec 2026 18:21:10 +0000</pubDate>
+      <pubDate>Mon, 21 Dec 2026 18:32:02 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. Ver nota original: https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html — Fuente: TyC Sports</description>
     </item>
     <item>
-      <title>andres-calamaro-movistar-arena-2027-fecha-entradas-preventa</title>
-      <link>https://www.lanacion.com.ar/que-sale/andres-calamaro-movistar-arena-2027-fecha-entradas-preventa-nid21122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/que-sale/andres-calamaro-movistar-arena-2027-fecha-entradas-preventa-nid21122026/</guid>
-      <description>El músico dará inicio a su gira Bien Servido 2027 en la capital porteña; cuándo comienza la preventa, qué beneficios bancarios habrá y desde qué día será la venta general — Fuente: La Nación (https://www.lanacion.com.ar/que-sale/andres-calamaro-movistar-arena-2027-fecha-entradas-preventa-nid21122026/)</description>
-      <pubDate>Mon, 21 Dec 2026 18:32:23 +0000</pubDate>
-      <category>Qué sale?</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/VPS4RPOOURHSVPTODWCTW3L6VQ.JPG?auth=070461192dc5376320efb93603b04ffd28ab689a376f43b37d2671956c6c7406&amp;smart=true&amp;width=2000&amp;height=1334" type="image/jpeg" height="1334" width="2000">
-        <media:description type="plain">Andrés Calamaro en concierto en el Movistar Arena, el 25 de Noviembre de 2025</media:description>
-        <media:credit role="author" scheme="urn:ebu">Gonzalo Colini</media:credit>
+      <title>Mirtha Legrand hoy: a qué hora ver su despedida y qué hábitos diarios la acercan a los 100 años</title>
+      <link>https://www.lanacion.com.ar/salud/vida_sana/mirtha-legrand-hoy-a-que-hora-ver-su-despedida-y-que-habitos-diarios-la-acercan-a-los-100-anos-nid21122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/salud/vida_sana/mirtha-legrand-hoy-a-que-hora-ver-su-despedida-y-que-habitos-diarios-la-acercan-a-los-100-anos-nid21122026/</guid>
+      <dc:creator>Victoria Vera Ziccardi</dc:creator>
+      <description>Tras varios meses alejada de la televisión por problemas de salud, la diva se despide esta noche de su público; cuáles son los hábitos que la sostuvieron todo este tiempo — Fuente: La Nación (https://www.lanacion.com.ar/salud/vida_sana/mirtha-legrand-hoy-a-que-hora-ver-su-despedida-y-que-habitos-diarios-la-acercan-a-los-100-anos-nid21122026/)</description>
+      <pubDate>Mon, 21 Dec 2026 21:24:26 +0000</pubDate>
+      <category>Vida Sana</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/66GEUGC4INBZPPYBR3NZOQOSEU.jpeg?auth=ce0613a7a82100edb43b03bc92516eb789229ec1283c610c148440762eeeec1f&amp;smart=true&amp;width=6000&amp;height=4000" type="image/jpeg" height="4000" width="6000">
+        <media:description type="plain">Se revelaron las primeras imágenes de Mirtha Legrand, en su último programa</media:description>
       </media:content>
-      <source url="https://www.lanacion.com.ar/que-sale/andres-calamaro-movistar-arena-2027-fecha-entradas-preventa-nid21122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/salud/vida_sana/mirtha-legrand-hoy-a-que-hora-ver-su-despedida-y-que-habitos-diarios-la-acercan-a-los-100-anos-nid21122026/">La Nación</source>
     </item>
   </channel>
 </rss>
