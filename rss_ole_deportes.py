@@ -2,7 +2,6 @@ import base64
 import hashlib
 import os
 import re
-import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
@@ -319,7 +318,8 @@ def escribir_rss(
 ) -> None:
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = titulo_canal
+    # Solo el nombre del medio para que solfm.ar no imprima "Sol FM 104.9 - ..."
+    ET.SubElement(channel, "title").text = fuente_nombre
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = (
         f"Noticias deportivas de {fuente_nombre} para Sol FM 104.9."
@@ -350,17 +350,22 @@ def escribir_rss(
             )
 
         firma_html = (
-            f'<p><strong>Fuente:</strong> {fuente_nombre} — '
-            f'<a href="{n["link"]}" target="_blank" rel="noopener noreferrer">Ver nota original</a></p>'
+            f'<p><strong>Ver nota original:</strong> '
+            f'<a href="{n["link"]}" target="_blank" rel="noopener noreferrer">{n["link"]}</a></p>'
         )
         cuerpo_html = f"{cuerpo_html}\n{firma_html}"
 
         resumen_plano = re.sub(r"\s+", " ", n["resumen"]).strip()
+        # Formato explícito tipo Infobae para que se vea el enlace aunque el PHP no lea <link>
         ET.SubElement(item, "description").text = (
-            f"{resumen_plano} — Fuente: {fuente_nombre} ({n['link']})"
+            f"{resumen_plano}\n\nVer nota original: {n['link']}"
         )
         content_el = ET.SubElement(item, f"{{{NS_CONTENT}}}encoded")
-        content_el.text = cuerpo_html if resumen_largo else f"<p>{resumen_plano}</p>"
+        content_el.text = (
+            cuerpo_html
+            if resumen_largo
+            else f"<p>{resumen_plano}</p>\n{firma_html}"
+        )
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
@@ -507,7 +512,7 @@ def procesar_medio(clave: str, cfg: dict) -> None:
 
     escribir_rss(
         archivo,
-        f"Sol FM 104.9 - {fuente_nombre}",
+        fuente_nombre,
         fuente_nombre,
         notas_listas,
         resumen_largo=resumen_largo,
