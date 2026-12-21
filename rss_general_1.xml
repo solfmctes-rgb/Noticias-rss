@@ -1,40 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Mon, 21 Dec 2026 03:52:13 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 07:03:14 +0000</lastBuildDate>
     <item>
-      <title>Javier Milei y sus medidas, en vivo: “Hay que tener una personalidad de titanio para hacer las cosas que corresponden”, dijo el Presidente</title>
-      <link>https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-hay-que-tener-una-personalidad-de-titanio-para-hacer-las-cosas-nid21122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-hay-que-tener-una-personalidad-de-titanio-para-hacer-las-cosas-nid21122026/</guid>
-      <description>El minuto a minuto de las decisiones del jefe de Estado, las reacciones de la oposición y las declaraciones de los funcionarios — Fuente: La Nación (https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-hay-que-tener-una-personalidad-de-titanio-para-hacer-las-cosas-nid21122026/)</description>
-      <pubDate>Mon, 21 Dec 2026 03:41:05 +0000</pubDate>
-      <category>Política</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/X6ROOE2KCJGSTOKWHXHQ4VL2S4.JPG?auth=4489efe528252a23f0dd5fac8c8d2058bacf811a5dcef71192aa436681329e92&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Javier Milei y sus medidas, en vivo: “Hay que tener una personalidad de titanio para hacer las cosas que corresponden”, dijo el Presidente</media:description>
-        <media:credit role="author" scheme="urn:ebu">CHANDAN KHANNA</media:credit>
+      <title>Daniel López Rosetti comparte sus claves para desconectarse del trabajo y recuperar la calma en diciembre</title>
+      <link>https://www.lanacion.com.ar/sociedad/daniel-lopez-rosetti-comparte-sus-claves-para-desconectarse-del-trabajo-y-recuperar-la-calma-en-nid18122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/daniel-lopez-rosetti-comparte-sus-claves-para-desconectarse-del-trabajo-y-recuperar-la-calma-en-nid18122026/</guid>
+      <description>El médico explicó en LN+ por qué reconocer lo que sentimos es fundamental para construir bienestar; destacó el autoconocimiento, la importancia de bajar el ritmo cotidiano y la necesidad de reservar tiempo para uno mismo — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/daniel-lopez-rosetti-comparte-sus-claves-para-desconectarse-del-trabajo-y-recuperar-la-calma-en-nid18122026/)</description>
+      <pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+      <category>Sociedad</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/ZWK2GHMSGBCJ5MHSFZSNHRGSZU.png?auth=f3f7ffe31c2122f63e28b8e1cff393e430ab9d75c267edeb94e9cc8187385475&amp;smart=true&amp;width=2000&amp;height=1333" type="image/png" height="1333" width="2000">
+        <media:description type="plain">Daniel López Rosetti </media:description>
       </media:content>
-      <source url="https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-hay-que-tener-una-personalidad-de-titanio-para-hacer-las-cosas-nid21122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/sociedad/daniel-lopez-rosetti-comparte-sus-claves-para-desconectarse-del-trabajo-y-recuperar-la-calma-en-nid18122026/">La Nación</source>
     </item>
     <item>
-      <title>Conmoción en José C. Paz: un nene de 9 años murió electrocutado durante un festejo navideño</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/20/conmocion-en-jose-c-paz-un-nene-de-9-anos-murio-electrocutado-durante-un-festejo-navideno/</link>
-      <guid isPermaLink="false">pol-ebbdb973d5804a08a9911e7a2caf72f6</guid>
-      <pubDate>Mon, 21 Dec 2026 00:45:32 +0000</pubDate>
+      <title>Los fundamentos de la condena a “Pity” Álvarez: las razones del arresto domiciliario y la posibilidad de volver a los escenarios</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/21/los-fundamentos-de-la-condena-a-pity-alvarez-las-razones-del-arresto-domiciliario-y-la-posibilidad-de-volver-a-los-escenarios/</link>
+      <guid isPermaLink="false">pol-adbd50f20a673bcd65f5742790d60d88</guid>
+      <pubDate>Mon, 21 Dec 2026 03:51:16 +0000</pubDate>
       <category>Policiales</category>
-      <description>Una jornada de festejos navideños terminó en tragedia este sábado en José C. Paz , donde un nene de 9 años murió tras recibir una descarga eléctrica durante un evento organizado por el municipio. La víctima fue identificada como Tiziano Vargas , quien jugaba al fútbol en el club San Pablo. El caso, caratulado como averiguación de causales de muerte , es investigado por el fiscal Alfredo Mallo, a cargo de la UFI N° 18 del Departamento Judicial de San Martín, quien aguarda los resultados de la autopsia que se realizará este domingo, según confirmaron fuentes judiciales a Infobae . El trágico episodio ocurrió en el corredor Butler, en inmediaciones del Hospital de la Mujer y el Niño Nelly Quiroga, donde el municipio había organizado una jornada recreativa denominada “Navidad en Familia” . La propuesta incluía shows musicales, actividades deportivas, murga, inflables, sorteos y un espectáculo de luces. Entre los artistas anunciados figuraban Mati y Los Gedes. Según informó el medio local SM Noticias , Tiziano habría recibido una descarga eléctrica al tocar una valla metálica ubicada frente al escenario . Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/20/conmocion-en-jose-c-paz-un-nene-de-9-anos-murio-electrocutado-durante-un-festejo-navideno/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_ebbdb973d5804a08.jpg" type="image/jpeg" length="82730" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_ebbdb973d5804a08.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/20/conmocion-en-jose-c-paz-un-nene-de-9-anos-murio-electrocutado-durante-un-festejo-navideno/">Policiales</source>
+      <description>A un mes del veredicto contra “Pity” Álvarez por el asesinato de Cristian “El Gringo” Díaz , el Tribunal Oral en lo Criminal y Correccional N° 29 difundió los fundamentos de la sentencia. En un fallo de 126 páginas, al que tuvo acceso Infobae , los jueces explicaron por qué le impusieron al músico una pena de 12 años de prisión , consideraron que enviarlo a una cárcel sería “una medida desproporcionada” y dejaron abierta la posibilidad de que vuelva a los escenarios. El voto de Gustavo Goerner , presidente del tribunal, al que adhirieron en lo sustancial sus colegas Juan María Ramos Padilla y Hugo Navarro , también contiene fuertes cuestionamientos a la actuación de los abogados del cantante y un análisis de los episodios que marcaron los tres meses de debate, entre ellos, el consumo de cocaína que se detectó tras su declaración ante los jueces . Uno de los principales interrogantes que dejó el veredicto del 20 de noviembre fue por qué los magistrados optaron por el arresto domiciliario , tal como había solicitado la querella, en lugar de disponer el traslado de Álvarez a una unidad penitenciaria cuando finalizara su internación psiquiátrica, como pretendía la Fiscalía. Goerner consideró que, si bien la magnitud de la pena constituye un elemento relevante al evaluar el peligro de fuga, el dictado de una condena que todavía no está firme no permite “presumir automáticamente la existencia de riesgos procesales” . Entre las circunstancias que ponderó, mencionó que el músico se presentó voluntariamente ante la Policía después del homicidio, cuenta con arraigo y contención familiar y cumplió con las obligaciones que le fueron impuestas durante la tramitación de la causa. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/21/los-fundamentos-de-la-condena-a-pity-alvarez-las-razones-del-arresto-domiciliario-y-la-posibilidad-de-volver-a-los-escenarios/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_adbd50f20a673bcd.jpg" type="image/jpeg" length="26762" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_adbd50f20a673bcd.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/21/los-fundamentos-de-la-condena-a-pity-alvarez-las-razones-del-arresto-domiciliario-y-la-posibilidad-de-volver-a-los-escenarios/">Policiales</source>
     </item>
     <item>
       <title>Círculo rojo: gestiones reservadas para CFK, récord de pliegos y conexiones detrás de la política judicial</title>
       <link>https://www.infobae.com/politica/2026/12/20/circulo-rojo-gestiones-reservadas-para-cfk-record-de-pliegos-y-conexiones-detras-de-la-politica-judicial/</link>
       <guid isPermaLink="false">pol-nac-ec4952ed38217093cca3904e7b0f1799</guid>
-      <pubDate>Mon, 21 Dec 2026 00:46:02 +0000</pubDate>
+      <pubDate>Mon, 21 Dec 2026 03:51:46 +0000</pubDate>
       <category>Política</category>
       <description>El martes 8, cuando salió al balcón y mostró, en un gesto inusual, la tobillera electrónica a la militancia que coreaba su nombre y la pedía como candidata a presidenta, Cristina Kirchner ya conocía los avances de las gestiones que dirigentes y operadores judiciales habían iniciado hacía varias semanas para liberarse de ese dispositivo y flexibilizar las condiciones de su arresto domiciliario. Era cuestión de tiempo. La ex presidenta estaba fastidiada ya, por ejemplo, de que sus secretarios le avisaran que había que terminar las reuniones por las limitaciones horarias. “Le quedan cinco minutos” , interrumpía a veces Mariano Cabral para no quitarle tiempo al siguiente encuentro y cumplir con las directivas judiciales. Sus abogados Carlos Beraldi y Ary Llernovoy habían solicitado otra vez la extracción de la tobillera, la eliminación de la autorización judicial previa al régimen de visitas y la posibilidad de recibir personas libremente en su departamento, pero el juez Rodrigo Giménez Uriburu , del Tribunal Oral Federal 2 (TOF2), rechazó los planteos en el marco de la causa Vialidad. Para ese momento, las gestiones estaban sin embargo muy avanzadas. El jueves 17, la Cámara Federal de Casación ordenó quitarle la tobillera y dejó sin efecto las limitaciones a las visitas en San José 1111, una decisión que tendrá un evidente impacto en la centralidad política de la ex presidenta, y que exhibe un cambio sustancial en la estrategia judicial que desplegó en los últimos años , a todas luces poco exitosa. Ese viraje fue el que determinó en buena medida la resolución de la sala IV de la Cámara de Casación, firmada por Mariano Borinsky y Diego Barroetaveña -la disidencia fue de su presidente, Gustavo Hornos -, y una rápida reacción del TOF2, que resolvió con celeridad el cumplimiento de las nuevas medidas tras las restricciones impuestas en noviembre del año pasado después de la visita de nueve economistas que motivaron las limitaciones a la prisión domiciliaria. De manera sigilosa, un grupo de dirigentes trabajó semanalmente para suavizar la opinión de los jueces que luego presentaban formalmente los abogados oficiales de CFK. Entre ellos Juan Martín Mena , ministro de Justicia bonaerense, que encabezó en los últimos años la gestoría judicial de la ex presidenta y que tiene buena recepción en sectores de la Justicia; el auditor Juan Manuel Olmos , que se transformó en estos tiempos en un dirigente cercano a ella, y el diputado Guillermo Michel . Por algo este último fue elegido, en un acuerdo del peronismo que tuvo el aval explícito de Cristina Kirchner, para ocupar una de las bancas por la Cámara baja en el Consejo de la Magistratura. Ver nota original: https://www.infobae.com/politica/2026/12/20/circulo-rojo-gestiones-reservadas-para-cfk-record-de-pliegos-y-conexiones-detras-de-la-politica-judicial/ — Fuente: Política</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_ec4952ed38217093.jpg" type="image/jpeg" length="115721" />
@@ -42,36 +41,35 @@
       <source url="https://www.infobae.com/politica/2026/12/20/circulo-rojo-gestiones-reservadas-para-cfk-record-de-pliegos-y-conexiones-detras-de-la-politica-judicial/">Política</source>
     </item>
     <item>
-      <title>Riquelme no jugó en la despedida de Tevez pero lo vio desde el palco</title>
-      <link>https://www.ole.com.ar/boca-juniors/riquelme-jugo-despedida-tevez-vio-palco_0_Z650n6K2Qd.html</link>
-      <guid isPermaLink="false">solfm-ole-fbf9a11b0804</guid>
-      <pubDate>Mon, 21 Dec 2026 00:39:46 +0000</pubDate>
-      <source url="https://www.ole.com.ar/boca-juniors/riquelme-jugo-despedida-tevez-vio-palco_0_Z650n6K2Qd.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_fbf9a11b0804.jpg" type="image/jpeg" length="100000" />
-      <description>Lo invitaron y las ganas de reencontrarse con viejos compañeros estaba, pero esta vez no hubo botines negros ni lugar en el centro del campo. Juan Román Riquelme fue uno de los grandes ausentes futbolísticos de la despedida de Carlos Tevez . El presidente de Boca no pudo jugar por la operación de rodilla que tuvo tiempo atrás y las molestias que todavía arrastra. Así, le tocó vivir la fiesta desde un lugar bastante más habitual: el palco de la Bombonera. Carlitos quería tenerlo entre los protagonistas. La invitación estaba hecha, pero Román ya le había advertido que no estaba en condiciones físicas de jugar . Y también había dejado en claro cuál era su postura: “Carlos tiene que disfrutar, es su noche”. Una manera de correrse del centro de la escena y dejarle todo el protagonismo al Apache . De todas maneras, Riquelme tuvo su propio recorrido por la Bombonera . Vestido con camisa azul para la ocasión, entró a los dos vestuarios y saludó uno por uno a los jugadores y exjugadores que participaron de la despedida. Abrazos, algunas palabras y el reencuentro con varios de los nombres que compartió cancha para hacer historia en el Xeneize, Después sí, se instaló en el palco . Desde allí, mate en mano, siguió el partido como suele hacerlo cada vez que juega Boca. Sin bajar al césped ni participar del encuentro , pero atento a una fiesta que reunió a buena parte de las figuras que marcaron una época en el club. La última vez que Román se había puesto los botines para jugar en la Bombonera había sido justamente en su propia despedida. Esta vez, Tevez quería tenerlo como compañero por un rato. No pudo ser. La rodilla le ganó al deseo de Carlitos de compartir delantera con Palermo y Riquelme . Comentar las notas de Olé es exclusivo para usuarios logueados. — Fuente: Olé (https://www.ole.com.ar/boca-juniors/riquelme-jugo-despedida-tevez-vio-palco_0_Z650n6K2Qd.html)</description>
+      <title>La despedida de Tevez: emoción y partidazo con Carlitos y Messi como figuras</title>
+      <link>https://www.ole.com.ar/boca-juniors/despedida-carlos-tevez-boca-vivo-ver-hora-equipos-invitados-estrellas-messi-riquelme_0_zlkVMD3O5T.html</link>
+      <guid isPermaLink="false">solfm-ole-2f72e2cfbac3</guid>
+      <pubDate>Mon, 21 Dec 2026 03:44:44 +0000</pubDate>
+      <source url="https://www.ole.com.ar/boca-juniors/despedida-carlos-tevez-boca-vivo-ver-hora-equipos-invitados-estrellas-messi-riquelme_0_zlkVMD3O5T.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_2f72e2cfbac3.jpg" type="image/jpeg" length="100000" />
+      <description>Carlos Tevez con la camiseta de Boca 1981, la que uso Maradona (EFE). Carlos Tevez volvió a llenar la Bombonera sin un partido oficial de por medio. Como aquella tarde de julio de 2015, cuando regresó de Europa en la plenitud de su carrera y una multitud fue a recibirlo. Once años después, el pueblo de Boca volvió a colmar su casa, esta vez para despedirlo. Aquella vez para celebrar que había elegido volver. Esta vez para agradecerle que nunca hubiera dejado de pertenecer. Y en ambas, por la misma razón: el amor incondicional por uno de los grandes ídolos de la historia del club. Como en las despedidas de Diego Maradona en 2001 y Juan Román Riquelme en 2023, la Bombonera volvió a ser el epicentro de una revolución futbolística . Minada de estrellas de distintas generaciones y latitudes, con Lionel Messi a la cabeza. El pibe de Fuerte Apache que había conquistado el mundo consiguió que el mundo viniera a despedirlo a su casa. El túnel de la Bombonera fue una máquina del tiempo. Por allí desfilaron los protagonistas de una jornada inolvidable. Las ovaciones a Bianchi y Palermo, a Paredes y Merentiel, a Messi. Hasta que llegó el momento más esperado. Carlitos recorrió una vez más ese camino que tantas veces lo había llevado a la felicidad. Esta vez, acompañado por toda su familia . Esta vez, la última como futbolista. Y la Bombonera explotó. El Apache fue ovacionado por toda La Bombonera al ingresar al terreno de juego para su partido homenaje @cami.corrales @catasarra @melinasutera El “Dale Boooooo” retumbó con una fuerza conmovedora. Y entre tantas banderas sobresalieron las de Diego y Don Segundo, dos de las personas que marcaron para siempre la vida del Apache. Dos ausencias inmensas que estuvieron más presentes que nunca. — Fuente: Olé (https://www.ole.com.ar/boca-juniors/despedida-carlos-tevez-boca-vivo-ver-hora-equipos-invitados-estrellas-messi-riquelme_0_zlkVMD3O5T.html)</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Mon, 21 Dec 2026 00:40:40 +0000</pubDate>
+      <pubDate>Mon, 21 Dec 2026 03:46:03 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. — Fuente: TyC Sports (https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html)</description>
     </item>
     <item>
-      <title>Cada animal cuenta: el proyecto clave para una especie que la caza furtiva y la deforestación empujaron al borde de la extinción</title>
-      <link>https://www.lanacion.com.ar/sociedad/cada-animal-cuenta-el-proyecto-clave-para-una-especie-que-la-caza-furtiva-y-la-deforestacion-nid20122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/cada-animal-cuenta-el-proyecto-clave-para-una-especie-que-la-caza-furtiva-y-la-deforestacion-nid20122026/</guid>
-      <dc:creator>Isabel de Estrada</dc:creator>
-      <description>El Plan de Suplementación de Tapires de Jujuy une al gobierno provincial con la Fundación Franz Weber, Rewilding Argentina, el Ecoparque porteño y una reserva privada — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/cada-animal-cuenta-el-proyecto-clave-para-una-especie-que-la-caza-furtiva-y-la-deforestacion-nid20122026/)</description>
-      <pubDate>Mon, 21 Dec 2026 03:33:45 +0000</pubDate>
+      <title>Qué aporta la filosofía a las decisiones y preguntas de todos los días, en la mirada de Darío Sztajnszrajber</title>
+      <link>https://www.lanacion.com.ar/sociedad/que-aporta-la-filosofia-a-las-decisiones-y-preguntas-de-todos-los-dias-en-la-mirada-de-dario-nid18122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/que-aporta-la-filosofia-a-las-decisiones-y-preguntas-de-todos-los-dias-en-la-mirada-de-dario-nid18122026/</guid>
+      <description>En diálogo con LA NACION, el filósofo analizó la utilidad de la disciplina en la vida cotidiana; sostuvo que el pensamiento crítico permite escapar de la lógica de la rentabilidad constante — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/que-aporta-la-filosofia-a-las-decisiones-y-preguntas-de-todos-los-dias-en-la-mirada-de-dario-nid18122026/)</description>
+      <pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
       <category>Sociedad</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/4FVF7AZJSVDFLA5JJMJT7XV6KQ.jpg?auth=09b4acbcaefa63a614fbb2a5bf177d3d11da8b9067c1b8a7e7f0951c7bc85530&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Collares especiales, con GPS y radiotelemetría VHF, permiten seguirlos las 24 horas</media:description>
-        <media:credit role="author" scheme="urn:ebu">Fundación Franz Weber. Florencia Petra</media:credit>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/JIJAHMZ255F6DN5QJTGFFPBEDI.JPG?auth=4f949375991c11f0bbf1773990d41b1e29b2d930d2bb786418efc162ab108e6e&amp;smart=true&amp;width=1997&amp;height=1333" type="image/jpeg" height="1333" width="1997">
+        <media:description type="plain">Darío Sztajnszrajber, filósofo, ensayista, docente y divulgador argentino</media:description>
+        <media:credit role="author" scheme="urn:ebu">Fabián Marelli</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/sociedad/cada-animal-cuenta-el-proyecto-clave-para-una-especie-que-la-caza-furtiva-y-la-deforestacion-nid20122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/sociedad/que-aporta-la-filosofia-a-las-decisiones-y-preguntas-de-todos-los-dias-en-la-mirada-de-dario-nid18122026/">La Nación</source>
     </item>
   </channel>
 </rss>
