@@ -1,72 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Tue, 22 Dec 2026 03:46:18 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 06:52:43 +0000</lastBuildDate>
     <item>
-      <title>Casa con protección patrimonial: qué se puede reformar y qué no antes de comprarla</title>
-      <link>https://www.lanacion.com.ar/propiedades/casa-con-proteccion-patrimonial-que-se-puede-reformar-y-que-no-antes-de-comprarla-nid22122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/propiedades/casa-con-proteccion-patrimonial-que-se-puede-reformar-y-que-no-antes-de-comprarla-nid22122026/</guid>
-      <description>Verificar la catalogación, las posibilidades de intervención y los plazos de aprobación permite determinar si la propiedad realmente se adapta al uso y a la inversión que tiene previstos el comprador. — Fuente: La Nación (https://www.lanacion.com.ar/propiedades/casa-con-proteccion-patrimonial-que-se-puede-reformar-y-que-no-antes-de-comprarla-nid22122026/)</description>
-      <pubDate>Tue, 22 Dec 2026 03:20:00 +0000</pubDate>
-      <category>Propiedades</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/YWUCXTIUU5AARBHVQ7GO3DJE4A.JPG?auth=7eaadcdd54d6e0386003afcc9b547993ae79208a4565f94bed9407ee80c506f5&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">El Castillito de Floresta, en calle Dolores 438; es una vivienda privada, catalogada con protección patrimonial.</media:description>
-        <media:credit role="author" scheme="urn:ebu">Hernán Zenteno</media:credit>
-      </media:content>
-      <source url="https://www.lanacion.com.ar/propiedades/casa-con-proteccion-patrimonial-que-se-puede-reformar-y-que-no-antes-de-comprarla-nid22122026/">La Nación</source>
-    </item>
-    <item>
-      <title>Una salida a comprar cerveza que terminó en tragedia: la reconstrucción del salvaje crimen en El Bolsón</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/22/una-salida-a-comprar-cerveza-que-termino-en-tragedia-la-reconstruccion-del-salvaje-crimen-en-el-bolson/</link>
-      <guid isPermaLink="false">pol-32826386ef40002cf7f0d4c5b97f1080</guid>
-      <pubDate>Tue, 22 Dec 2026 00:38:18 +0000</pubDate>
-      <category>Policiales</category>
-      <description>Cuando César Ariel Acevedo cayó inconsciente en medio de la calle tras recibir una golpiza , uno de sus hijos, de apenas 12 años, intentó auxiliarlo junto a una vecina. Mientras trataban de ayudarlo, uno de los agresores regresó al lugar en un automóvil y atropelló al hombre . El nene y la mujer también fueron embestidos y resultaron heridos. Acevedo murió esa misma noche en el hospital de El Bolsón . La secuencia fue reconstruida en las últimas horas por Gabriel Acevedo , el hijo mayor de la víctima, y coincide, en buena parte, con la acusación que presentó este lunes la Fiscalía ante la Justicia de Río Negro . Por el caso hay tres hombres imputados , aunque solo uno de ellos quedó en prisión preventiva. Todo ocurrió el sábado pasado en el barrio Terminal, ubicado en el sector oeste de la localidad cordillerana, cerca del río Quemquemtreu. Acevedo, de 44 años, había salido de su casa con la intención de comprar una cerveza en la despensa Piltri , un comercio al que concurría habitualmente, según contó su familia. Lo acompañaban sus hijos de 8 y 12 años, su nieto de 5 y un sobrino. En las inmediaciones del comercio había un grupo de hombres que tomaban alcohol. “Desde la tarde andaban prepoteando y camorreando a la gente que pasaba, hasta que cerca de las nueve de la noche le tocó a mi papá” , relató Gabriel en diálogo con TN . El origen de la discusión todavía no está del todo claro. En un primer comunicado, el Gobierno de Río Negro informó que Acevedo habría increpado a otro hombre con un arma blanca. Sin embargo, ese episodio no fue mencionado en la reconstrucción del ataque que difundió posteriormente el Ministerio Público Fiscal. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/22/una-salida-a-comprar-cerveza-que-termino-en-tragedia-la-reconstruccion-del-salvaje-crimen-en-el-bolson/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_32826386ef40002c.jpg" type="image/jpeg" length="132739" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_32826386ef40002c.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/22/una-salida-a-comprar-cerveza-que-termino-en-tragedia-la-reconstruccion-del-salvaje-crimen-en-el-bolson/">Policiales</source>
-    </item>
-    <item>
-      <title>La PIA insiste con un nuevo recurso de queja para reclamar la reapertura de la causa $LIBRA</title>
-      <link>https://www.infobae.com/politica/2026/12/21/la-pia-insiste-con-un-nuevo-recurso-de-queja-para-reclamar-la-reapertura-de-la-causa-libra/</link>
-      <guid isPermaLink="false">pol-nac-9f119466a0ee7d60162ae8c2a1a55f9c</guid>
-      <pubDate>Tue, 22 Dec 2026 00:38:50 +0000</pubDate>
+      <title>Fisuras en el sistema Milei</title>
+      <link>https://www.lanacion.com.ar/politica/fisuras-en-el-sistema-milei-nid22122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/politica/fisuras-en-el-sistema-milei-nid22122026/</guid>
+      <dc:creator>Carlos Pagni</dc:creator>
+      <description>Problemas de aceptación social del programa; crisis en el Mercosur y Lula da señales de inflexibilidad; China, al rescate de Caputo; los planteos del FMI; cambios de autoridades en la DGI; el vínculo entre Auguadra y Lázaro Báez; el control de la SIDE — Fuente: La Nación (https://www.lanacion.com.ar/politica/fisuras-en-el-sistema-milei-nid22122026/)</description>
+      <pubDate>Tue, 22 Dec 2026 06:43:46 +0000</pubDate>
       <category>Política</category>
-      <description>La Procuraduría de Investigaciones Administrativas (PIA) interpuso un recurso de queja ante la Cámara Federal porteña para que revise el rechazo a su intervención en la causa por el criptoactivo $LIBRA . La medida busca que se reconozca su facultad para cuestionar los sobreseimientos de Javier Milei , su hermana Karina Milei , Mauricio Novelli , Manuel Terrones Godoy , Hayden Mark Davis y otros seis imputados. El planteo, firmado por el fiscal Sergio Rodríguez , sostiene que excluir a la procuraduría especializada obstaculiza el esclarecimiento de posibles delitos vinculados con funcionarios públicos. Además, la PIA cuestionó que el tribunal hubiera resuelto otro recurso relacionado con el expediente antes de que venciera el plazo legal para presentar esta queja. Según precisó, aquella resolución indicó que la procuraduría no había presentado una queja contra el rechazo de su intervención. En la nueva presentación, la PIA sostuvo que esa afirmación fue prematura, ya que aún se encontraba vigente el plazo para recurrir la decisión del juzgado. Para Rodríguez, esa situación impidió que los dos planteos fueran tratados de manera conjunta o simultánea. La procuraduría buscaba que la Cámara analizara tanto su facultad para impugnar los sobreseimientos como su potestad de asumir el ejercicio de la acción penal. Ver nota original: https://www.infobae.com/politica/2026/12/21/la-pia-insiste-con-un-nuevo-recurso-de-queja-para-reclamar-la-reapertura-de-la-causa-libra/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_9f119466a0ee7d60.jpg" type="image/jpeg" length="82287" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_9f119466a0ee7d60.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/21/la-pia-insiste-con-un-nuevo-recurso-de-queja-para-reclamar-la-reapertura-de-la-causa-libra/">Política</source>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/XWEKDGXGKNHQZNNQVKRS3Y2LDE.jpg?auth=f4d815e0b00e47def39a12cded7cd05dc30d0dd03abb81d646ab0a4a132f74de&amp;smart=true&amp;width=2000&amp;height=1335" type="image/jpeg" height="1335" width="2000">
+        <media:description type="plain">Fisuras en el sistema Milei</media:description>
+        <media:credit role="author" scheme="urn:ebu">MANDEL NGAN</media:credit>
+      </media:content>
+      <source url="https://www.lanacion.com.ar/politica/fisuras-en-el-sistema-milei-nid22122026/">La Nación</source>
     </item>
     <item>
-      <title>Justicia por Diego: se conoce el veredicto en el juicio por la muerte de Maradona</title>
-      <link>https://www.ole.com.ar/informacion-general/conoce-veredicto-juicio-muerte-diego-armando-maradona-imputados-lectura-falloppenas-condena-luque-cosachov-forlini_0_13PgWeeD7L.html</link>
-      <guid isPermaLink="false">solfm-ole-aca5ec0411b7</guid>
-      <pubDate>Tue, 22 Dec 2026 00:32:47 +0000</pubDate>
-      <source url="https://www.ole.com.ar/informacion-general/conoce-veredicto-juicio-muerte-diego-armando-maradona-imputados-lectura-falloppenas-condena-luque-cosachov-forlini_0_13PgWeeD7L.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_aca5ec0411b7.jpg" type="image/jpeg" length="100000" />
-      <description>Juicio por la muerte de Maradona: se conoce el veredicto sobre los seis imputados. Llegó la hora de la verdad y la justicia . Después de ocho meses, más de 50 audiencias, el testimonio de más de 70 testigos, dos meses de deliberación y seis años de impunidad, este martes 22 de diciembre se conocerá el veredicto en el juicio por la muerte de Diego Armando Maradona . Hay seis imputados en el banquillo. En una audiencia pautada para las 12 del mediodía en el Tribunal Oral en lo Criminal N°7 de San Isidro, los jueces Alberto Gaig, Alberto Ortolani y Pablo Rolón darán la lectura del fallo sobre el comportamiento de los profesionales de la salud que llegaron a debate y fueron acusados como responsables del fallecimiento del Diez, ocurrido el 25 de noviembre de 2020. Como ocurrió durante los alegatos de apertura y cierre, la audiencia será transmitida en vivo por el canal de YouTube de la Suprema Corte de Justicia de la provincia de Buenos Aires. Los imputados son el neurocirujano y ex médico personal, Leopoldo Luque ; la psiquiatra Agustina Cosachov , la jefa de Cuidados Domiciliarios de Swiss, Medical Nancy Edith Forlini , el psicólogo Carlos Díaz , el coordinador de Enfermería, Mariano Perroni , y el enfermero Ricardo Omar Almirón . Para los seis acusados, los fiscales Patricio Ferrari y Cosme Iribarren pidieron penas de cumplimiento efectivo: 12 años de prisión por homicidio simple con dolo eventual para Luque ; diez años por el mismo delito para Forlini y ocho para Cosachov , por la misma figura. El delito de dolo eventual prevé penas de entre ocho y 25 años de prisión. Ver nota original: https://www.ole.com.ar/informacion-general/conoce-veredicto-juicio-muerte-diego-armando-maradona-imputados-lectura-falloppenas-condena-luque-cosachov-forlini_0_13PgWeeD7L.html — Fuente: Olé</description>
+      <title>Hoy se conoce el veredicto por la muerte de Maradona: quiénes son los acusados y qué penas podrían recibir</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/22/hoy-se-conoce-el-veredicto-por-la-muerte-de-maradona-quienes-son-los-acusados-y-que-penas-podrian-recibir/</link>
+      <guid isPermaLink="false">pol-627d71da2b2260f1f7e84cf3be62c031</guid>
+      <pubDate>Tue, 22 Dec 2026 03:45:20 +0000</pubDate>
+      <category>Policiales</category>
+      <description>Leopoldo Luque, Agustina Cosachov, Nancy Forlini, Carlos Díaz, Mariano Perroni y Ricardo Almirón . Ellos son los seis profesionales de la salud que este martes podrían ser condenados por su responsabilidad en la muerte de Diego Armando Maradona , ocurrida el 25 de noviembre de 2020. La decisión está en manos de los jueces del Tribunal Oral en lo Criminal N° 7 de San Isidro quienes, este martes a las 12 del mediodía, darán a conocer su veredicto tras un juicio oral que se extendió por más de seis meses. Leopoldo Luque es, sin dudas, el más conocido de los imputados. Durante años se lo vio en televisión junto al Diez, que lo presentaba como su amigo y médico personal . Si bien es neurocirujano , con el astro del fútbol cumplía una función más abarcativa: lo ayudaba con gestiones médicas y se ocupaba de hacerle distintos estudios . Entre el 11 y el 25 de noviembre de 2020 —el período investigado— él dijo haber dado un paso al costado y no haber ocupado el rol de “médico de cabecera” . Para la fiscalía, sin embargo, fue responsable de desatender a Maradona en sus últimos días sabiendo que eso podría llevarlo a la muerte. Luque fue acusado de homicidio simple con dolo eventual . Los fiscales pidieron 12 años de prisión con inhabilitación por 10 años para ejercer la medicina. Los abogados querellantes, en su mayoría, acompañaron el pedido, a excepción de los letrados Fernando Burlando y Mario Baudry, que pidieron 15 y 16 años de cárcel respectivamente para el neurocirujano. Frente a los pedidos de condena de los acusadores, la defensa del neurocirujano, encabezada por Francisco Oneto, solicitó su absolución o, de manera subsidiaria, que se le imponga la pena mínima por homicidio culposo , sin detención ni inhabilitación profesional. “No condenen a un inocente para honrar un ídolo”, dijo el abogado al finalizar su alegato. Agustina Cosachov , la psiquiatra de Maradona, es otro de los nombres más famosos de esta causa. Se la conoció públicamente como la mano derecha de Luque porque durante mucho tiempo trabajaron en equipo. La diferencia es que, en los últimos 15 días del Diez, Cosachov intentó organizar la internación domiciliaria donde ocurrió la muerte y controlar lo que ocurría puertas adentro. No lo logró. Y lo que la complicó, según la Fiscalía, fue que conocía las serias fallas que presentaba el dispositivo de atención . Por eso, los fiscales Cosme Iribarren y Patricio Ferrari la acusaron de conocer que la muerte era un escenario posible y no hacer nada al respecto. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/22/hoy-se-conoce-el-veredicto-por-la-muerte-de-maradona-quienes-son-los-acusados-y-que-penas-podrian-recibir/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_627d71da2b2260f1.jpg" type="image/jpeg" length="88712" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_627d71da2b2260f1.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/22/hoy-se-conoce-el-veredicto-por-la-muerte-de-maradona-quienes-son-los-acusados-y-que-penas-podrian-recibir/">Policiales</source>
+    </item>
+    <item>
+      <title>Milei se reunió con los diputados y senadores de LLA: el pedido para buscar la reelección y el brindis de Karina</title>
+      <link>https://www.infobae.com/politica/2026/12/21/milei-se-reune-con-los-diputados-y-senadores-de-la-libertad-avanza-antes-de-la-ultima-sesion-del-ano/</link>
+      <guid isPermaLink="false">pol-nac-cf2938e0521161180e934d8845a9aa22</guid>
+      <pubDate>Tue, 22 Dec 2026 03:45:51 +0000</pubDate>
+      <category>Política</category>
+      <description>A horas de grabar la cadena nacional en la que hará un repaso de la gestión y en la previa de la discusión en el Congreso de proyectos que el Gobierno considera claves, el presidente Javier Milei se reunió con los diputados y senadores de La Libertad Avanza en la Quinta de Olivos, en un encuentro que buscó ordenar al bloque oficialista antes de las últimas sesiones del año. El mandatario nacional conversó distendidamente con varios de ellos y pidió que redoblen los esfuerzos para conseguir la reelección, mientras que Karina Milei les volvió a agradecer por todos los triunfos parlamentarios. La invitación formal comenzó a llegar recién este lunes, pese a que la actividad se venía planificando desde hace varios días dentro de la cúpula libertaria, por lo que algunos de los legisladores no van a poder asistir. Según explicaron a Infobae algunas de las personas convocadas, la demora en la confirmación del evento generó inconvenientes logísticos, especialmente entre los senadores que todavía estaban en sus provincias y no pudieron organizar el viaje a Buenos Aires con la antelación suficiente. Las autoridades nacionales reconocen que no todos podrán asistir, aunque esperan una buena concurrencia , ya que una parte importante de los representantes nacionales ya se encontraba en la Capital Federal por las sesiones previstas para mañana en ambos recintos. Ver nota original: https://www.infobae.com/politica/2026/12/21/milei-se-reune-con-los-diputados-y-senadores-de-la-libertad-avanza-antes-de-la-ultima-sesion-del-ano/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_cf2938e052116118.jpg" type="image/jpeg" length="115721" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_cf2938e052116118.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/21/milei-se-reune-con-los-diputados-y-senadores-de-la-libertad-avanza-antes-de-la-ultima-sesion-del-ano/">Política</source>
+    </item>
+    <item>
+      <title>Juan Manuel Azconzábal fue oficializado como técnico de Central Córdoba junto a tres refuerzos</title>
+      <link>https://www.ole.com.ar/central-cordoba-santiago-del-estero/juan-manuel-azconzabal-confirmado-entrenador-presentacion-refuerzos-martinez-noguera-maldonado_0_qh9aoRIHVB.html</link>
+      <guid isPermaLink="false">solfm-ole-02d0c4bfb511</guid>
+      <pubDate>Tue, 22 Dec 2026 03:39:35 +0000</pubDate>
+      <source url="https://www.ole.com.ar/central-cordoba-santiago-del-estero/juan-manuel-azconzabal-confirmado-entrenador-presentacion-refuerzos-martinez-noguera-maldonado_0_qh9aoRIHVB.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_02d0c4bfb511.jpg" type="image/jpeg" length="100000" />
+      <description>Juan Manuel Azconzábal, nuevo entrenador de Central Córdoba de Santiago del Estero para el 2027. El mapa de los técnicos de la Primera División sigue tomando forma.. Y este lunes, a horas del sorteo de calendario de partidos para el 2027, Central Córdoba de Santiago del Estero oficializó a su entrenador: Juan Manuel Azconzábal . El Vasco, de 52 años, vuelve a dirigir un club de la Liga Profesional depués de su paso por Atlético Tucumán en 2022. Desde entonces, se la pasó entre el exterior y el ascenso argentino: Binacional de Perú, O’Higgins de Chile, Chacarita Juniors y Gimnasia y Tiro de Salta , del que se acaba de desvincular. Además, el Ferroviario confirmó tres incorporaciones : Mauricio Caramelo Martínez , mediocampista que llega libre desde Sarmiento de Junín y firmó hasta diciembre de 2028; Fabián Noguera , defensor central proveniente de Newell’s Old Boys, quien acordó su vínculo hasta fines de 2027; y Mateo Maldonado , mediocampista que llega a préstamo desde Argentinos Juniors hasta diciembre del próximo año. De esta manera, el conjunto santiagueño empieza a darle forma a su nuevo proyecto futbolístico, con Azconzábal al mando y tres caras nuevas para afrontar los desafíos de la próxima temporada. 🖤🤍 ¡SE ARMA! Central Córdoba comienza a conformar su plantel de cara a la temporada 2027 Juan Manuel Azconzábal asume Director Técnico. Mauricio Martínez - Mediocampista Central Fabián Noguera - Defensor Central Mateo Maldonado - Mediocampista Carrilero pic.twitter.com/EYjutncLtW Ver nota original: https://www.ole.com.ar/central-cordoba-santiago-del-estero/juan-manuel-azconzabal-confirmado-entrenador-presentacion-refuerzos-martinez-noguera-maldonado_0_qh9aoRIHVB.html — Fuente: Olé</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Tue, 22 Dec 2026 00:33:18 +0000</pubDate>
+      <pubDate>Tue, 22 Dec 2026 03:40:28 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. Ver nota original: https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html — Fuente: TyC Sports</description>
     </item>
     <item>
-      <title>Central confirmó la renovación de Jorge Almirón</title>
-      <link>https://www.ole.com.ar/rosario-central/rosario-central-jorge-almiron-angel-di-maria_0_tGUzzrrLtU.html</link>
-      <guid isPermaLink="false">solfm-espn-145a26222e77</guid>
-      <pubDate>Tue, 22 Dec 2026 00:34:41 +0000</pubDate>
-      <source url="https://www.ole.com.ar/rosario-central/rosario-central-jorge-almiron-angel-di-maria_0_tGUzzrrLtU.html">ESPN</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/espn_145a26222e77.jpg" type="image/jpeg" length="100000" />
-      <description>Almirón se queda en Rosario Central. Foto: REUTERS/Agustin Marcarian La paz llegó a Arroyito luego de una tensa semana por las dudas sobre la continuidad de Jorge Almirón . La caída en la final del Torneo Clausura ante River (por penales) había puesto en duda la estadía del entrenador en Rosario Central. Su contrato se vencía en diciembre de este año y la tensión era palpable en los pasillos de Arroyo Seco. Ver nota original: https://www.ole.com.ar/rosario-central/rosario-central-jorge-almiron-angel-di-maria_0_tGUzzrrLtU.html — Fuente: ESPN</description>
+      <title>Javier Milei y sus medidas, en vivo: “Nunca negamos que hay un sector que no la está pasando bien”, dijo el Presidente</title>
+      <link>https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-nunca-negamos-que-hay-un-sector-que-no-la-esta-pasando-bien-dijo-nid22122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-nunca-negamos-que-hay-un-sector-que-no-la-esta-pasando-bien-dijo-nid22122026/</guid>
+      <description>El minuto a minuto de las decisiones del jefe de Estado, las reacciones de la oposición y las declaraciones de los funcionarios — Fuente: La Nación (https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-nunca-negamos-que-hay-un-sector-que-no-la-esta-pasando-bien-dijo-nid22122026/)</description>
+      <pubDate>Tue, 22 Dec 2026 06:41:09 +0000</pubDate>
+      <category>Política</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/HWWKOQTJGJAGRO3U2ENT46QS7Q.JPG?auth=0389355046e4801d575eb209cf3b6c15beac7ecb7fc39cd53ac4bea7f63a7e6c&amp;smart=true&amp;width=2000&amp;height=1334" type="image/jpeg" height="1334" width="2000">
+        <media:description type="plain">Javier Milei y sus medidas, en vivo: “Nunca negamos que hay un sector que no la está pasando bien”, dijo el Presidente</media:description>
+        <media:credit role="author" scheme="urn:ebu">Valeria Rotman</media:credit>
+      </media:content>
+      <source url="https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-nunca-negamos-que-hay-un-sector-que-no-la-esta-pasando-bien-dijo-nid22122026/">La Nación</source>
     </item>
   </channel>
 </rss>
