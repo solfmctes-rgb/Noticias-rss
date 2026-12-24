@@ -1,40 +1,40 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:47:06 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 06:50:54 +0000</lastBuildDate>
     <item>
-      <title>La familia de Areco que hace el mejor alfajor del mundo y les dijo que no a inversores y franquicias</title>
-      <link>https://www.lanacion.com.ar/revista-lugares/la-familia-de-areco-que-hace-el-mejor-alfajor-del-mundo-y-les-dijo-que-no-a-inversores-y-franquicias-nid24122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/revista-lugares/la-familia-de-areco-que-hace-el-mejor-alfajor-del-mundo-y-les-dijo-que-no-a-inversores-y-franquicias-nid24122026/</guid>
-      <dc:creator>Franco Spinetta</dc:creator>
-      <description>Es una de las marcas más reconocibles del turismo bonaerense y en 2025 una guía internacional la puso primera en el mundo. Le ofrecieron inversiones y franquicias. Pero la familia Gabba hizo otra cuenta. — Fuente: La Nación (https://www.lanacion.com.ar/revista-lugares/la-familia-de-areco-que-hace-el-mejor-alfajor-del-mundo-y-les-dijo-que-no-a-inversores-y-franquicias-nid24122026/)</description>
-      <pubDate>Thu, 24 Dec 2026 03:15:00 +0000</pubDate>
-      <category>Revista Lugares</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/ZDDU5RNDFZFZVLPHAGQI7PV45Y.jpg?auth=9535281531c1f1d8fd509c40e75b3f000ee62e6aad19901e7a21a282b7e53a90&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Teresa Fanelli y Carlos Gabba, la pareja que creó hace 38 años la chocolatería Olla de Cobre en San Antonio de Areco</media:description>
+      <title>El Uscis aprobó menos de 4000 pedidos de green card de 74.397 en el año fiscal 2026 y la cifra de asilos tiene algo que ver</title>
+      <link>https://www.lanacion.com.ar/estados-unidos/migraciones/el-uscis-aprobo-menos-de-4000-pedidos-de-green-card-de-74397-en-el-ano-fiscal-2026-y-la-cifra-de-nid22122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/estados-unidos/migraciones/el-uscis-aprobo-menos-de-4000-pedidos-de-green-card-de-74397-en-el-ano-fiscal-2026-y-la-cifra-de-nid22122026/</guid>
+      <description>El Uscis aprobó menos de 4000 solicitudes de green card de un total de 74.397 en 2026. Conoce las cifras de asilo y los trámites migratorios pendientes — Fuente: La Nación (https://www.lanacion.com.ar/estados-unidos/migraciones/el-uscis-aprobo-menos-de-4000-pedidos-de-green-card-de-74397-en-el-ano-fiscal-2026-y-la-cifra-de-nid22122026/)</description>
+      <pubDate>Thu, 24 Dec 2026 06:29:00 +0000</pubDate>
+      <category>Migraciones</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/PKOF5ZRTKJGS7PAZMA5RBDX3GA.jpg?auth=1c3eae20cf6a4bdf77c996a6df8fd49ab6be2b63c87bb34a8dbaba747079ecf5&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">El Uscis recibió 74.397 formularios I-485 de refugiados, aprobó 3759, denegó 304 y cerró el año con 157.518 casos pendientes</media:description>
+        <media:credit role="author" scheme="urn:ebu">Imagen generada con IA</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/revista-lugares/la-familia-de-areco-que-hace-el-mejor-alfajor-del-mundo-y-les-dijo-que-no-a-inversores-y-franquicias-nid24122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/estados-unidos/migraciones/el-uscis-aprobo-menos-de-4000-pedidos-de-green-card-de-74397-en-el-ano-fiscal-2026-y-la-cifra-de-nid22122026/">La Nación</source>
     </item>
     <item>
-      <title>Una patente robada activó una persecución que terminó con dos detenidos armados y con chalecos policiales en Ituzaingó</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/23/una-patente-robada-activo-una-persecucion-que-termino-con-dos-detenidos-armados-y-con-chalecos-policiales-en-ituzaingo/</link>
-      <guid isPermaLink="false">pol-d03967bab1bd7d11336cbeb530d8b0b9</guid>
-      <pubDate>Thu, 24 Dec 2026 00:37:28 +0000</pubDate>
+      <title>Un hombre fue denunciado por abuso, lo absolvieron y reabrieron la causa años después: las pericias confirmaban el ataque</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/24/un-hombre-fue-denunciado-por-abuso-lo-absolvieron-y-reabrieron-la-causa-anos-despues-las-pericias-confirmaban-el-ataque/</link>
+      <guid isPermaLink="false">pol-741337598d135cacf1ba08e6ae90a438</guid>
+      <pubDate>Thu, 24 Dec 2026 03:46:09 +0000</pubDate>
       <category>Policiales</category>
-      <description>Una alerta por una patente denunciada como robada derivó este miércoles en una persecución de unas 30 cuadras , la detención de dos hombres y el secuestro de tres armas, municiones, chalecos con la inscripción “Policía”, un inhibidor de señal y herramientas para abrir vehículos en Ituzaingó . El episodio comenzó cuando agentes del Comando de Patrullas de dicha jurisdicción bonaerense recibieron desde el Centro de Operaciones Municipal la advertencia sobre el desplazamiento de una Volkswagen Taos gris que circulaba con una chapa patente sustraída. La alerta había sido solicitada por la Estación de Policía Departamental de Seguridad local. Rápidamente, los efectivos montaron un operativo cerrojo y siguieron a la camioneta durante unos tres kilómetros. El vehículo finalmente fue interceptado en la colectora del Acceso Oeste y Pueyrredón, donde arrestaron a los dos ocupantes: Jonathan Leonel Topa , de 41 años , oriundo de Pontevedra, y Juan José Blasi , de 47 , con domicilio registrado en Libertad. La persecución dejó dos patrulleros dañados tras una colisión , aunque los policías no sufrieron heridas. Dentro de la Volkswagen Taos encontraron una pistola Beretta calibre 9 milímetros con la numeración suprimida, tres cargadores extendidos y dos cargadores convencionales. También secuestraron una pistola Glock 17 calibre 9 milímetros, un revólver calibre .38 y 163 proyectiles de 9 milímetros . Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/23/una-patente-robada-activo-una-persecucion-que-termino-con-dos-detenidos-armados-y-con-chalecos-policiales-en-ituzaingo/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_d03967bab1bd7d11.jpg" type="image/jpeg" length="14873" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_d03967bab1bd7d11.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/23/una-patente-robada-activo-una-persecucion-que-termino-con-dos-detenidos-armados-y-con-chalecos-policiales-en-ituzaingo/">Policiales</source>
+      <description>Casi cuatro años después de la absolución de un acusado por abuso sexual y hurto en Playa Magagna , la Corte Suprema ordenó revisar el caso. El máximo tribunal anuló la decisión de la justicia de Chubut que había rechazado el recurso de la fiscalía y ordenó dictar un nuevo fallo . La causa se inició por un episodio ocurrido durante la madrugada del 29 de marzo de 2021 . De acuerdo con la acusación fiscal, la mujer y el imputado habían salido de un local nocturno de Trelew y viajaron juntos hasta una vivienda ubicada en el sector Los Cangrejales, en Playa Magagna. Siempre según el planteo de la fiscalía, dentro de la casa el acusado ejerció violencia física sobre la mujer , la sometió sexualmente contra su voluntad y luego le sustrajo $6.000 . La denunciante consiguió escapar del lugar y pidió ayuda a una persona que se encontraba en la calle. Al advertir su estado, esa persona la trasladó de inmediato hasta el puesto policial del balneario, donde se activó la intervención inicial por la denuncia. Luego, la víctima fue asistida en el Hospital Santa Teresita de Rawson bajo el protocolo previsto para situaciones de abuso sexual. Los profesionales del Cuerpo Médico Forense realizaron los estudios correspondientes y constataron lesiones en el cuerpo y en la zona genital. Las conclusiones periciales incorporadas a la causa indicaron que las lesiones eran compatibles con una agresión física reciente . Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/24/un-hombre-fue-denunciado-por-abuso-lo-absolvieron-y-reabrieron-la-causa-anos-despues-las-pericias-confirmaban-el-ataque/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_741337598d135cac.jpg" type="image/jpeg" length="14873" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_741337598d135cac.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/24/un-hombre-fue-denunciado-por-abuso-lo-absolvieron-y-reabrieron-la-causa-anos-despues-las-pericias-confirmaban-el-ataque/">Policiales</source>
     </item>
     <item>
       <title>Pedro Rosemblat habló tras la entrevista: “No nos propusimos resolver lo que el peronismo no puede, que es ganarle a Milei”</title>
       <link>https://www.infobae.com/politica/2026/12/24/pedro-rosemblat-hablo-tras-la-entrevista-no-nos-propusimos-resolver-lo-que-el-peronismo-no-puede-que-es-ganarle-a-milei/</link>
       <guid isPermaLink="false">pol-nac-4f29358cef2c32a84da55bccd61ecfdb</guid>
-      <pubDate>Thu, 24 Dec 2026 00:37:59 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 03:46:39 +0000</pubDate>
       <category>Política</category>
       <description>Pedro Rosemblat realizó un balance en el que defendió su trabajo y el de su canal de streaming Gelatina luego de entrevistar al presidente Javier Milei en la Casa Rosada. Lo hizo minutos después de la transmisión en vivo que llegó a tener casi 800 mil personas mirando en directo y más de 4 millones de visualizaciones apenas unas horas después de finalizada la emisión. Allí afirmó que el objetivo no era resolver “ lo que la política y el peronismo no logran resolver, que es ganarle a Milei ”, sino formular preguntas que habitualmente no se le hacen al mandatario. El conductor sostuvo que el equipo quedó conforme con el resultado y que la respuesta de su comunidad fue su principal parámetro para evaluar el encuentro. El diálogo con Milei se extendió durante más de dos horas y abordó temas como la situación de los jubilados, los casos LIBRA y ANDIS, la cuestión de las Islas Malvinas y las críticas presidenciales a la cantante Lali Espósito. El intercambio terminó de manera áspera, cuando Rosemblat le reprochó al jefe de Estado sus cuestionamientos a la artista. “Nos criticaron por cómo hicimos la entrevista antes de que la entrevista sucediera”, planteó Rosemblat al repasar las reacciones previas al encuentro. El conductor cuestionó a colegas que pusieron en duda su capacidad para realizar la conversación y dijo que algunos se dedicaron a indicarle cómo debía desarrollar su trabajo. Rosemblat señaló que parte de esas objeciones se produjo antes de que existiera un resultado para analizar. “Ya había mucha gente que había determinado si la entrevista había sido buena o mala antes de que suceda”, afirmó, y consideró que esa predisposición volvía difícil modificar opiniones ya consolidadas. El conductor explicó que el criterio central de Gelatina no fue la reacción de quienes ya estaban posicionados frente a la entrevista, sino la respuesta de quienes siguen el proyecto. “La comunidad está manifestando que se sintió representada y ese es nuestro termómetro”, expresó. Ver nota original: https://www.infobae.com/politica/2026/12/24/pedro-rosemblat-hablo-tras-la-entrevista-no-nos-propusimos-resolver-lo-que-el-peronismo-no-puede-que-es-ganarle-a-milei/ — Fuente: Política</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_4f29358cef2c32a8.jpg" type="image/jpeg" length="188542" />
@@ -42,35 +42,35 @@
       <source url="https://www.infobae.com/politica/2026/12/24/pedro-rosemblat-hablo-tras-la-entrevista-no-nos-propusimos-resolver-lo-que-el-peronismo-no-puede-que-es-ganarle-a-milei/">Política</source>
     </item>
     <item>
-      <title>El micrófono de Tevez en su despedida: chicanas, bromas y un particular pedido por Palermo</title>
-      <link>https://www.ole.com.ar/boca-juniors/imagenes-ineditas-despedida-carlos-tevez_0_ZB3xeG9X78.html</link>
-      <guid isPermaLink="false">solfm-ole-2ccc1afb9329</guid>
-      <pubDate>Thu, 24 Dec 2026 00:32:16 +0000</pubDate>
-      <source url="https://www.ole.com.ar/boca-juniors/imagenes-ineditas-despedida-carlos-tevez_0_ZB3xeG9X78.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_2ccc1afb9329.jpg" type="image/jpeg" length="100000" />
-      <description>Carlos Tevez, con la camiseta de Maradona, en su despedida del fútbol este domingo. (AP). La despedida de Carlos Tevez en La Bombonera sigue dejando perlitas. A días del encuentro que reunió a grandes figuras del fútbol mundial, en SportCenter (ESPN) difundieron imágenes inéditas de la intimidad del homenaje gracias al micrófono que llevó el Apache durante todo el evento. Bromas, chicanas, indicaciones futbolísticas y hasta pedidos especiales al árbitro fueron parte del divertido material. Desde los saludos con los protagonistas hasta las conversaciones en pleno partido, Carlitos se mostró distendido y dejó varias frases imperdibles. Aunque, fiel a su espíritu competitivo, también estuvo pendiente del nivel de sus rivales. Ante la consulta de Martín Palermo sobre la firmeza de los defensores del equipo contrario, el Apache respondió: “Son ásperos, boludo, encima les encanta jugar”. Uno de los momentos más particulares se dio cuando Tevez pidió que le cobraran un penal a Palermo para que el máximo goleador de la historia de Boca pudiera patear frente a La 12. “Cobrale un penal a Martín, enfrente de la hinchada”, insistió Carlitos . Incluso estuvo pendiente del reloj para que terminara el primer tiempo: “A los 40 cortalo, loco. ¿Cuánto va? ¿39? Cortalo, boludo”. ESPN también mostró las imágenes del micrófono que llevó el francés, ex compañero de Tevez en Manchester United y Juventus. Fascinado con el ambiente de la Bombonera y el aliento de los hinchas xeneizes, Evra confesó que hubo algo que le quedó pendiente en su exitosa carrera: jugar en Boca. Y, como si fuera poco, ¡con la camiseta número 10! Comentar las notas de Olé es exclusivo para usuarios logueados. Ver nota original: https://www.ole.com.ar/boca-juniors/imagenes-ineditas-despedida-carlos-tevez_0_ZB3xeG9X78.html — Fuente: Olé</description>
+      <title>Ferrari habló de su salida de Central y su llegada a River para trabajar con Ponzio: "Hubo desinformación que me dolió, se dijeron pavadas"</title>
+      <link>https://www.ole.com.ar/river-plate/paulo-ferrari-hablo-salida-central-llegada-river-trabajar-ponzio_0_DbWUiEhjwt.html</link>
+      <guid isPermaLink="false">solfm-ole-9a89b54d36e1</guid>
+      <pubDate>Thu, 24 Dec 2026 03:41:04 +0000</pubDate>
+      <source url="https://www.ole.com.ar/river-plate/paulo-ferrari-hablo-salida-central-llegada-river-trabajar-ponzio_0_DbWUiEhjwt.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_9a89b54d36e1.jpg" type="image/jpeg" length="100000" />
+      <description>Paulo Ferrari, ex coordinador de inferiores de Rosario Central. (Prensa: Rosario Central) Paulo Ferrari dejó su cargo de coordinador de inferiores de Rosario Central para sumarse al cuerpo técnico de Leonardo Ponzio en River . Una decisión que no cayó bien en el mundo canalla pero de la que el propio Loncho habló este miércoles, decepcionado porque aseguró que "se dijeron pavadas" . "Hubo desinformación que me dolió, se dijeron pavadas. Yo a la decisión de no continuar en el club se la comuniqué a Gonzalo (Belloso) a fines de noviembre. Le dije que quería seguir otro camino, ligado más al fútbol profesional . Gonzalo me entendió y quedamos en no decir nada porque el club se estaba jugando cosas imporantes", expresó en principio Ferrari, en diálogo con Radio 2 Rosario. Y ahí fue que contó cómo llegó la chance de sumarse al CT de Ponzio , además de detallar las "informaciones" que le llamaron la atención respecto a su salida del Canalla: "El pasado domingo me llama Leo (Ponzio), con quien fui compañero durante muchísimo tiempo, y me dice que estaba rearmando el cuerpo técnico, y que si me interesaba trabajar con él ". "Yo le dije que primero me dejara hablar con Gonzalo (Belloso), pese a que ya no tenía nada que ver con Central. Me reuní con Gonzalo y él me deseó lo mejor. Luego en las redes empezaron a salir un montón de informaciones que me empezaron a llamar la atención. Yo hice todo bien y comuniqué todo con casi dos meses de anticipación ", agregó. " Me duele que se le informe mal a la gente de Central porque yo soy hincha del club. Nací acá y estuve en momentos muy complicados del club remándola. Además se viene de cuatro años muy buenos de trabajo. Acá es imposible pensar cualquier otra cosa", añadió. Ver nota original: https://www.ole.com.ar/river-plate/paulo-ferrari-hablo-salida-central-llegada-river-trabajar-ponzio_0_DbWUiEhjwt.html — Fuente: Olé</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Thu, 24 Dec 2026 00:32:53 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 03:41:45 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. Ver nota original: https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html — Fuente: TyC Sports</description>
     </item>
     <item>
-      <title>La agenda de la TV del jueves: el programa de Lavecchia y los especiales de los Mundiales</title>
-      <link>https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-del-jueves-el-programa-de-lavecchia-y-los-especiales-de-los-mundiales-nid23122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-del-jueves-el-programa-de-lavecchia-y-los-especiales-de-los-mundiales-nid23122026/</guid>
-      <description>La actividad deportiva en la continuidad de la semana, disponible a través de las pantallas — Fuente: La Nación (https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-del-jueves-el-programa-de-lavecchia-y-los-especiales-de-los-mundiales-nid23122026/)</description>
-      <pubDate>Thu, 24 Dec 2026 03:15:00 +0000</pubDate>
-      <category>Fútbol</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/ERHD3JXXCNDJLBNRPHAEXCD76A.jpg?auth=bc32b2f4e758ca4a586ce053e8fb80b4985fb738c663aec150007d74d058fd0f&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Argentina - Inglaterra, uno de los duelos más emocionantes que tuvo el Mundial 2026</media:description>
-        <media:credit role="author" scheme="urn:ebu">Rebecca Blackwell</media:credit>
+      <title>El alcalde de Río de Janeiro aprobó el cobro de una “tasa turística” que empezará a regir este verano: qué valor tendrá</title>
+      <link>https://www.lanacion.com.ar/el-mundo/el-alcalde-de-rio-de-janeiro-aprobo-el-cobro-de-una-tasa-turistica-que-empezara-a-regir-este-verano-nid24122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/el-mundo/el-alcalde-de-rio-de-janeiro-aprobo-el-cobro-de-una-tasa-turistica-que-empezara-a-regir-este-verano-nid24122026/</guid>
+      <description>La ley establece un cargo de 20 reales por día para los turistas residentes en el extranjero; los visitantes de otros estados brasileños pagarán la mitad de esa cifra — Fuente: La Nación (https://www.lanacion.com.ar/el-mundo/el-alcalde-de-rio-de-janeiro-aprobo-el-cobro-de-una-tasa-turistica-que-empezara-a-regir-este-verano-nid24122026/)</description>
+      <pubDate>Thu, 24 Dec 2026 06:20:41 +0000</pubDate>
+      <category>El Mundo</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/K4RBPPLV2ZEFTKK3YZGHHD44HE.jpg?auth=2b950412567ba56f5b32c5ede5c95f1b97ea8d43c70aca75b5d36e6f559f1d9b&amp;smart=true&amp;width=5760&amp;height=3840" type="image/jpeg" height="3840" width="5760">
+        <media:description type="plain">La ciudad carioca es un destino muy elegido por los argentinos</media:description>
+        <media:credit role="author" scheme="urn:ebu">Mariana Eliano</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/deportes/futbol/la-agenda-de-la-tv-del-jueves-el-programa-de-lavecchia-y-los-especiales-de-los-mundiales-nid23122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/el-mundo/el-alcalde-de-rio-de-janeiro-aprobo-el-cobro-de-una-tasa-turistica-que-empezara-a-regir-este-verano-nid24122026/">La Nación</source>
     </item>
   </channel>
 </rss>
