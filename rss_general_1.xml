@@ -1,76 +1,77 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:37:02 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 03:38:24 +0000</lastBuildDate>
     <item>
-      <title>Pilar Sordo describe el diálogo interno como una vía para fortalecer la estabilidad emocional y da herramientas    </title>
-      <link>https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/</guid>
-      <description>La especialista analizó en una entrevista con LA NACION la transformación de la conducta humana frente a las experiencias de vida y el poder del lenguaje — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/)</description>
-      <pubDate>Sat, 26 Dec 2026 00:17:00 +0000</pubDate>
-      <category>Sociedad</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/3UHTVNMS4NAD3I5DLVHURXH3BM.jpg?auth=4473e74315467a259e902420f53a0dc3e2163b2bfd4c03f86c58ba3ffd9204c4&amp;smart=true&amp;width=6000&amp;height=4000" type="image/jpeg" height="4000" width="6000">
-        <media:description type="plain">Pilar Sordo</media:description>
-        <media:credit role="author" scheme="urn:ebu">Rodrigo Nespolo</media:credit>
+      <title>El debut de Edith Hermida en Vale y los cambios en Continental y Mitre</title>
+      <link>https://www.lanacion.com.ar/espectaculos/radio/el-debut-de-edith-hermida-en-vale-y-los-cambios-en-continental-y-mitre-nid26122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/espectaculos/radio/el-debut-de-edith-hermida-en-vale-y-los-cambios-en-continental-y-mitre-nid26122026/</guid>
+      <dc:creator>Pablo Montagna</dc:creator>
+      <description>La emisora de Alpha Media suma a la conductora en plena mudanza a Colegiales, la AM 590 reacomoda horarios tras la salida de Laura Di Marco y Mitre renueva la mañana de los domingos con bajas y nuevos arribos. — Fuente: La Nación (https://www.lanacion.com.ar/espectaculos/radio/el-debut-de-edith-hermida-en-vale-y-los-cambios-en-continental-y-mitre-nid26122026/)</description>
+      <pubDate>Sat, 26 Dec 2026 03:20:00 +0000</pubDate>
+      <category>Radio</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/OAEHSHWEQFGUJHJK47U4RV35UM.JPG?auth=2f570e22b5246a1c12284904508ae8a0cdeec35dfd0937f5dabbad5967391e5d&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">La conductora y locutora Edith Hermida</media:description>
+        <media:credit role="author" scheme="urn:ebu">Gerardo Viercovich</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/espectaculos/radio/el-debut-de-edith-hermida-en-vale-y-los-cambios-en-continental-y-mitre-nid26122026/">La Nación</source>
     </item>
     <item>
-      <title>Villa Gesell: discutió con su amiga por un hombre, le cortó la cara con una copa de vidrio y la detuvieron</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/25/villa-gesell-discutio-con-su-amiga-por-un-hombre-le-corto-la-cara-con-una-copa-de-vidrio-y-la-detuvieron/</link>
-      <guid isPermaLink="false">pol-d9f8f99d4c638750cd9cc3d4d154dcea</guid>
-      <pubDate>Fri, 25 Dec 2026 21:30:54 +0000</pubDate>
+      <title>Se agravó la salud de Pity Álvarez: lo trasladaron a un centro de alta complejidad</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/25/se-agravo-la-salud-de-pity-alvarez-lo-trasladaron-a-un-centro-de-alta-complejidad/</link>
+      <guid isPermaLink="false">pol-65674e4c65d701736d8becd07ad63f99</guid>
+      <pubDate>Sat, 26 Dec 2026 00:36:05 +0000</pubDate>
       <category>Policiales</category>
-      <description>Lo que había comenzado como una salida entre amigos para celebrar la Navidad terminó con una violenta pelea en Villa Gesell: dos amigas se agredieron físicamente tras discutir en un bar por un hombre. Una de ellas le provocó un corte en el rostro a la otra con una copa de vidrio y quedó detenida. El episodio comenzó en Sutton 212, un resto-bar ubicado sobre Paseo 105 al 212, en la esquina de Avenida 2. Allí, las dos mujeres se habían reunido con otro grupo de amigos para tomar algo durante la noche del 24 de diciembre. Sin embargo, con el correr de las horas y después de consumir bebidas alcohólicas, la situación se tensó por una cuestión sentimental. Según indicaron fuentes policiales a Infobae , el motivo del enfrentamiento habría sido un hombre con el que una de ellas mantenía un vínculo. La discusión fue subiendo de tono hasta que pasó de los reproches a las agresiones físicas. En ese contexto, una de las mujeres tomó una copa de cristal y golpeó a su amiga en la cara, provocándole una herida en el rostro. La agresión ocurrió alrededor de las 4.30 de la madrugada del jueves 25 de diciembre. La presunta autora del ataque fue identificada como C.M.C., de 32 años , mientras que la víctima es M.C., de 30. A raíz de un llamado al centro de monitoreo de Villa Gesell, efectivos policiales intervinieron en el episodio y procedieron a la aprehensión de la agresora. La mujer quedó a disposición de la Justicia, mientras que la víctima recibió asistencia por las lesiones sufridas. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/25/villa-gesell-discutio-con-su-amiga-por-un-hombre-le-corto-la-cara-con-una-copa-de-vidrio-y-la-detuvieron/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_d9f8f99d4c638750.jpg" type="image/jpeg" length="26762" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_d9f8f99d4c638750.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/25/villa-gesell-discutio-con-su-amiga-por-un-hombre-le-corto-la-cara-con-una-copa-de-vidrio-y-la-detuvieron/">Policiales</source>
+      <description>La salud de Cristian “Pity” Álvarez se agravó y debió ser trasladado a un centro médico de mayor complejidad , según informaron este viernes sus abogados a través de un comunicado. El exlíder de Viejas Locas e Intoxicados había sido llevado de urgencia al Hospital Tornú luego de sufrir una descompensación y, ante el empeoramiento de su cuadro, fue derivado al Instituto Médico de Alta Complejidad (IMAC) , ubicado en el barrio porteño de Almagro . “En el día de la fecha, como consecuencia de un agravamiento de su estado de salud, debió ser trasladado nuevamente, en esta oportunidad al Instituto Médico de Alta Complejidad (IMAC)”, señalaron desde el Estudio Jurídico Baños &amp; Asociados y el estudio del abogado Sebastián Queijeiro , quienes ejercen su defensa. En el mismo documento, los letrados precisaron que el primer episodio ocurrió durante la noche del miércoles 23 al jueves 24 de diciembre . En ese momento, Álvarez fue trasladado al Hospital Tornú para recibir atención médica. “Expresamos nuestra profunda preocupación por el estado de salud de nuestro asistido y nos encontramos a la espera de los correspondientes partes médicos oficiales” , agregaron. En el escrito aclararon que, por el momento, esa es toda la información que están en condiciones de brindar oficialmente. La noticia se conoce después de que este jueves trascendiera que el músico había sido internado de urgencia en el Hospital Tornú tras atravesar un episodio de salud mental . La nueva comunicación de sus abogados confirmó que había sufrido una descompensación y que, posteriormente, su estado se agravó, aunque no brindaron precisiones sobre el diagnóstico ni sobre los motivos médicos que determinaron el segundo traslado. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/25/se-agravo-la-salud-de-pity-alvarez-lo-trasladaron-a-un-centro-de-alta-complejidad/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_65674e4c65d70173.jpg" type="image/jpeg" length="26762" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_65674e4c65d70173.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/25/se-agravo-la-salud-de-pity-alvarez-lo-trasladaron-a-un-centro-de-alta-complejidad/">Policiales</source>
     </item>
     <item>
-      <title>Ambientalistas advierten que la ley de mercado de carbono que aprobó el Congreso carece de garantías suficientes</title>
-      <link>https://www.infobae.com/politica/2026/12/25/ambientalistas-advierten-que-la-ley-de-mercado-de-carbono-que-aprobo-el-congreso-carece-de-garantias-suficientes/</link>
-      <guid isPermaLink="false">pol-nac-dc1e0ff453d2552ce99c3c03a489c852</guid>
-      <pubDate>Fri, 25 Dec 2026 21:31:25 +0000</pubDate>
+      <title>Otras dos provincias anunciaron que no tendrán PASO locales en 2027</title>
+      <link>https://www.infobae.com/politica/2026/12/26/otras-dos-provincias-anunciaron-que-no-tendran-paso-locales-en-2027/</link>
+      <guid isPermaLink="false">pol-nac-42ccc9ffdeafb1c7ab1443bb14d70aee</guid>
+      <pubDate>Sat, 26 Dec 2026 00:36:35 +0000</pubDate>
       <category>Política</category>
-      <description>El Círculo de Políticas Ambientales (CPA) y la Fundación Ambiente y Recursos Naturales (FARN) advirtieron que la reciente sanción de la ley que crea un Marco Regulatorio para los Mercados de Carbono carece de garantías de integridad ambiental y puede derivar en que la Argentina ceda a otros países reducciones de emisiones que necesita para cumplir sus propias metas climáticas. La norma obtuvo media sanción en el Senado y luego fue aprobada por la Cámara de Diputados sin instancias de debate técnico ni participación de la sociedad civil. Los mercados de carbono permiten comercializar créditos generados por la reducción o absorción de emisiones de gases de efecto invernadero . El Acuerdo de París establece reglas para evitar que una misma reducción se contabilice dos veces, de modo que una regulación con falencias puede comprometer los compromisos climáticos asumidos por el país. La sanción definitiva se produjo tras un trámite parlamentario que las organizaciones calificaron de deficitario en materia de discusión técnica y participación ciudadana. En el Senado, tres proyectos con enfoques distintos confluyeron en un dictamen conjunto que, según señalaron, careció de un análisis suficiente y concentró la participación en sectores económicos interesados en el desarrollo de estos mercados. Posteriormente, en la Cámara de Diputados, la iniciativa obtuvo dictamen de mayoría en una reunión de apenas una hora , pese a los cuestionamientos planteados por legisladores de distintos bloques y a los pedidos formales de ampliar el debate. Desde el CPA advirtieron que uno de los principales riesgos de la norma radica en que la Argentina termine facilitando el cumplimiento de las metas climáticas de otros países a costa de sus propios esfuerzos de mitigación. Cuando un país transfiere créditos de carbono para que otro Estado los utilice en sus compromisos bajo el Acuerdo de París, esas reducciones dejan de estar disponibles para contabilizarse en las metas nacionales. Ver nota original: https://www.infobae.com/politica/2026/12/25/ambientalistas-advierten-que-la-ley-de-mercado-de-carbono-que-aprobo-el-congreso-carece-de-garantias-suficientes/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_dc1e0ff453d2552c.jpg" type="image/jpeg" length="183081" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_dc1e0ff453d2552c.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/25/ambientalistas-advierten-que-la-ley-de-mercado-de-carbono-que-aprobo-el-congreso-carece-de-garantias-suficientes/">Política</source>
+      <description>Ya son cuatro las provincias no tendrán PASO en las elecciones de 2027, en sintonía con lo que ocurrirá a nivel nacional. Esta semana las provincias de Mendoza y Santa Cruz se sumaron a Entre Ríos y Chaco , que ya habían resuelto prescindir de las primarias el próximo año. En Mendoza, la suspensión tendrá alcance limitado al siguiente turno electoral. En Santa Cruz, en cambio, las primarias quedaron excluidas del nuevo Código Electoral provincial a partir de un veto parcial del gobernador Claudio Vidal . Las decisiones implican que las fuerzas políticas de esos distritos deberán elegir sus candidatos por vías internas, acuerdos partidarios o listas que competirán directamente en la elección general. La diferencia central es que Mendoza dejó en pausa el mecanismo para 2027, mientras Santa Cruz eliminó su incorporación normativa. La Cámara de Diputados de Mendoza convirtió en ley la suspensión de las Primarias, Abiertas, Simultáneas y Obligatorias durante una sesión este miércoles. El Senado provincial había dado media sanción el día anterior. El proyecto había sido impulsado por legisladores del oficialismo y contó con el respaldo del gobernador Alfredo Cornejo . El trámite concluyó con un tratamiento sobre tablas en la Cámara baja. Ver nota original: https://www.infobae.com/politica/2026/12/26/otras-dos-provincias-anunciaron-que-no-tendran-paso-locales-en-2027/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_42ccc9ffdeafb1c7.jpg" type="image/jpeg" length="70931" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_42ccc9ffdeafb1c7.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/26/otras-dos-provincias-anunciaron-que-no-tendran-paso-locales-en-2027/">Política</source>
     </item>
     <item>
-      <title>Los personajes de Disney jugaron un partido real de NBA: ¿de qué se trata?</title>
-      <link>https://www.ole.com.ar/basquet/personajes-disney-nba-partido-spurs-knicks-dunk-halls_0_JAEdoS0t18.html</link>
-      <guid isPermaLink="false">solfm-ole-1823a4bfb518</guid>
-      <pubDate>Fri, 25 Dec 2026 21:25:50 +0000</pubDate>
-      <source url="https://www.ole.com.ar/basquet/personajes-disney-nba-partido-spurs-knicks-dunk-halls_0_JAEdoS0t18.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_1823a4bfb518.jpg" type="image/jpeg" length="100000" />
-      <description>Mickey Mouse tirando de tres en el Dunk the Halls, partido de NBA con ambientación de Disney. Como pasa con la Premier League, que tiene el famoso Boxing Day (el día después de Navidad), uno de los eventos más esperados del deporte en estas fechas es el Christmas Day de la NBA. Y para este año, hubo una iniciativa adicional que divirtió al público y fue megaviral en las redes sociales: la versión Disney del duelo entre San Antonio Spurs y New York Knicks , ganado por los texanos por 93-91. Dunk the Halls , nombre que se le asignó a este evento, es una transmisión alternativa. En síntesis, lo que hacen los jugadores en la cancha real se ve reflejado de otra manera, con los personajes de Disney imitando a la perfección sus movimientos. MICKEY MOUSE 4-POINT PLAY 🔥🔥🔥 Wemby’s dagger in the Dunk the Halls alt-cast is even better 😂 pic.twitter.com/vTDSQNmTj0 De este modo, cuando Victor Wembanyama tira desde lejos, lo que se ve es a Mickey Mouse levantándose desde la línea de tres y embocando al rival. Y cuando algún jugador cancherea, como pasó en este mismo partido, lo que aparece es Goofy gesticulando contra los adversarios. Una genialidad. Hablando de genialidades, no puede omitirse la parte técnica, porque para conseguir esto hay toda una ingeniería por detrás: cámaras y sensores de seguimiento óptico registran dónde están los jugadores y la pelota en cada segundo del partido real, y el motor Beyond Sports de Sony toma esos datos y arma versiones animadas de los basquetbolistas. Ver nota original: https://www.ole.com.ar/basquet/personajes-disney-nba-partido-spurs-knicks-dunk-halls_0_JAEdoS0t18.html — Fuente: Olé</description>
+      <title>Eden Hazard se comparó con Cristiano Ronaldo: del "no tenía nada que envidiarle" al debate con Messi</title>
+      <link>https://www.ole.com.ar/futbol-internacional/eden-hazard-nivel-futbolistico-cristiano-ronaldo-lionel-messi-comparacion-dijo_0_v90QGyj5TL.html</link>
+      <guid isPermaLink="false">solfm-ole-7f24083f984e</guid>
+      <pubDate>Sat, 26 Dec 2026 00:31:00 +0000</pubDate>
+      <source url="https://www.ole.com.ar/futbol-internacional/eden-hazard-nivel-futbolistico-cristiano-ronaldo-lionel-messi-comparacion-dijo_0_v90QGyj5TL.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_7f24083f984e.jpg" type="image/jpeg" length="100000" />
+      <description>No caben dudas que Eden Hazard supo ser uno de los talentos más resonantes de los últimos 15 años. Más allá de su irregular cierre de carrera en el Real Madrid, deslumbró al mundo por años vistiendo la camiseta del Chelsea . Hoy ya retirado y con 35 años, el extremo recordó sus mejores años y se comparó con Lionel Messi y Cristiano Ronaldo ... ¿Qué dijo? En su participación en el podcast The Bridge, el ex futbolista valoró su época dorada en los Blues y estableció un punto de comparación con el luso, aunque comenzó con una aclaración. "En términos de cifras, es imposible sentarse en su mesa. Cristiano va a llegar a los 1.000 goles y yo ni siquiera sé si he marcado 200 en mi vida” , comentó. No obstante, Hazard destacó un aspecto en el que cree haber equiparado fuerzas con CR7. "En términos futbolísticos, en algún momento, sí. Con Messi, no. No es que me sintiera mejor que Cristiano, pero no tenía nada que envidiarle en cuanto a calidad futbolística" , sostuvo. Por último, y más allá de señalar que llegó a pensar que "podía hacer lo que él (Ronaldo) hacía sobre el terreno de juego", reconoció que quedó lejos de los números de ambos astros del deporte. "Lo que yo no podía hacer era marcar tres goles por partido. Así que voy a su mesa, les sirvo la comida y la bebida y me río un poco con ellos. ¡Eso sí!" , cerró, entre risas. A lo largo de toda su trayectoria como futbolista, que se extendió entre 2007 y 2022, el belga convirtió 200 goles y repartió 193 asistencias en 748 partidos. Jugó en el Lille de Francia, Chelsea, Real Madrid y la selección de Bélgica, y ganó 16 títulos. Mientras tanto, Cristiano continúa liderando cómodamente el ranking histórico de goleadores, con 992 goles oficiales (está a solo ocho de los 1.000). Messi sigue siendo su perseguidor más cercano. El argentino acumula 937 tantos en 1.187 partidos y mantiene viva una rivalidad que marcó una era en el fútbol mundial. Ver nota original: https://www.ole.com.ar/futbol-internacional/eden-hazard-nivel-futbolistico-cristiano-ronaldo-lionel-messi-comparacion-dijo_0_v90QGyj5TL.html — Fuente: Olé</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Fri, 25 Dec 2026 21:26:33 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:31:53 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. Ver nota original: https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html — Fuente: TyC Sports</description>
     </item>
     <item>
-      <title>Un caso insólito: fue subcampeón olímpico, se olvidaron de anotarlo y no jugará el primer Grand Slam de 2027</title>
-      <link>https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/</guid>
-      <description>No es la primera vez que ocurre un hecho semejante con un protagonista del ATP Tour — Fuente: La Nación (https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/)</description>
-      <pubDate>Sat, 26 Dec 2026 00:07:46 +0000</pubDate>
-      <category>Eléctricos e Híbridos</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/J5TLHME27RGDJOAHOYJ7KBZEH4.JPG?auth=a42fad63ef7333a93bf2e3a119cf9dfaab99088bd64b9e80aa0d6d2f2159fd85&amp;smart=true&amp;width=3512&amp;height=2341" type="image/jpeg" height="2341" width="3512">
-        <media:description type="plain">Zhang Zhizhen, hoy 160° del mundo, es un referente del tenis chino: tenía mucha ilusión de jugar el Abierto de Australia 2027</media:description>
-        <media:credit role="author" scheme="urn:ebu">JADE GAO</media:credit>
+      <title>Planeó su retiro, dejó su ciudad y apostó a un pueblito con bodegas para poner una posada boutique</title>
+      <link>https://www.lanacion.com.ar/revista-lugares/planeo-su-retiro-dejo-su-ciudad-y-aposto-a-un-pueblito-con-bodegas-para-poner-una-posada-boutique-nid26122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/revista-lugares/planeo-su-retiro-dejo-su-ciudad-y-aposto-a-un-pueblito-con-bodegas-para-poner-una-posada-boutique-nid26122026/</guid>
+      <dc:creator>Ana van Gelderen</dc:creator>
+      <description>Viajante y fotógrafo, Alejandro Gaydou encontró en la hospitalidad una forma de planificar su futuro y compartir sus experiencias — Fuente: La Nación (https://www.lanacion.com.ar/revista-lugares/planeo-su-retiro-dejo-su-ciudad-y-aposto-a-un-pueblito-con-bodegas-para-poner-una-posada-boutique-nid26122026/)</description>
+      <pubDate>Sat, 26 Dec 2026 03:15:00 +0000</pubDate>
+      <category>Revista Lugares</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/3FSDJ7MF2NCYFMVWTOLCQDUXA4.jpg?auth=602b91f1dd3d9663d96c94c3732dc6cca92cf44d8f286407314dfc70101593c9&amp;smart=true&amp;width=6816&amp;height=4544" type="image/jpeg" height="4544" width="6816">
+        <media:description type="plain">La posada está en Valle de Uco, a una hora y media del aeropuerto de Mendoza.</media:description>
       </media:content>
-      <source url="https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/revista-lugares/planeo-su-retiro-dejo-su-ciudad-y-aposto-a-un-pueblito-con-bodegas-para-poner-una-posada-boutique-nid26122026/">La Nación</source>
     </item>
   </channel>
 </rss>
