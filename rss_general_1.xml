@@ -1,41 +1,40 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:32:20 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:34:57 +0000</lastBuildDate>
     <item>
-      <title>Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería</title>
-      <link>https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/</guid>
-      <dc:creator>Mariela Arias</dc:creator>
-      <description>En Caleta Olivia, Santa Cruz, una familia logró adaptar el cultivo de azafrán a las condiciones climáticas de la región; en tres años pasó de 40 a 900 flores — Fuente: La Nación (https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/)</description>
-      <pubDate>Sat, 26 Dec 2026 09:22:46 +0000</pubDate>
-      <category>Campo</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/6JJ73MIYTVC3DHUW4ZMK6PSJF4.jpeg?auth=94976b801edb4674985cd1f3f0b64f62bba7fbf3a546535ee0b67a377cf939ce&amp;smart=true&amp;width=1600&amp;height=739" type="image/jpeg" height="739" width="1600">
-        <media:description type="plain">Plantación de azafrán en Caleta Olivia, Santa Cruz</media:description>
-        <media:credit role="author" scheme="urn:ebu">@delaestepa</media:credit>
+      <title>LeBron James jugó contra su hijo Bronny en el triunfo de Philadelphia ante los Lakers, en la NBA</title>
+      <link>https://www.lanacion.com.ar/deportes/basquetbol/lebron-james-jugo-contra-su-hijo-bronny-en-el-triunfo-de-philadelphia-ante-los-lakers-en-la-nba-nid26122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/basquetbol/lebron-james-jugo-contra-su-hijo-bronny-en-el-triunfo-de-philadelphia-ante-los-lakers-en-la-nba-nid26122026/</guid>
+      <description>La leyenda volvió a Los Ángeles donde escribió otro capítulo para la historia de la liga de basquetbol más importante del mundo — Fuente: La Nación (https://www.lanacion.com.ar/deportes/basquetbol/lebron-james-jugo-contra-su-hijo-bronny-en-el-triunfo-de-philadelphia-ante-los-lakers-en-la-nba-nid26122026/)</description>
+      <pubDate>Sat, 26 Dec 2026 12:31:37 +0000</pubDate>
+      <category>Basquetbol</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/YEC2L53BBFBR3MNFBVSSNTUACQ.JPG?auth=065fa7cb03da553ac2c8a47853d3f0270f7c6f97f1e63d35bcda9b594be6263d&amp;smart=true&amp;width=5457&amp;height=3638" type="image/jpeg" height="3638" width="5457">
+        <media:description type="plain">LeBron tiene la pelota y su hijo Bronny lo marca; la leyenda y el heredero se encontraron frente a frente: ganó papá</media:description>
+        <media:credit role="author" scheme="urn:ebu">Jayne Kamin-Oncea</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/deportes/basquetbol/lebron-james-jugo-contra-su-hijo-bronny-en-el-triunfo-de-philadelphia-ante-los-lakers-en-la-nba-nid26122026/">La Nación</source>
     </item>
     <item>
-      <title>Navidad trágica en Neuquén: un adolescente murió por una explosión con pirotecnia</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/26/navidad-tragica-en-neuquen-un-adolescente-murio-por-una-explosion-con-pirotecnia/</link>
-      <guid isPermaLink="false">pol-e3ab87f0c3f9296779836a664f7943c8</guid>
-      <pubDate>Sat, 26 Dec 2026 06:36:57 +0000</pubDate>
+      <title>“Pity” Álvarez pasó la Navidad solo y en terapia: de los días con tobillera electrónica al traslado a un centro de alta complejidad</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/26/pity-alvarez-paso-la-navidad-solo-y-en-terapia-de-los-dias-con-tobillera-electronica-al-traslado-a-un-centro-de-alta-complejidad/</link>
+      <guid isPermaLink="false">pol-ce682bd984cbca6e52dc79f4a1a0a0aa</guid>
+      <pubDate>Sat, 26 Dec 2026 09:31:24 +0000</pubDate>
       <category>Policiales</category>
-      <description>La Navidad en la ciudad de Neuquén quedó marcada por la muerte de un adolescente de 17 años provocada por una explosión con pirotecnia . Según trascendió, el joven fue llevado de urgencia por sus padres al Hospital Castro Rendón , pero ingresó sin signos vitales. El hecho ocurrió en plena vía pública, cerca del parque del barrio Belgrano. No obstante, la secuencia quedó bajo investigación judicial, a cargo de la Policía provincial y la Fiscalía de Homicidios que buscan establecer qué artefacto explotó, cómo fue manipulado y de qué manera provocó las lesiones que causaron la muerte del adolescente. Hasta el momento, el jefe de la Comisaría 2ª, comisario Jorge Antiñir , señaló que la fuerza tomó conocimiento del caso alrededor de las 00:15 horas del viernes 25 de diciembre. La comunicación partió del personal policial que cumplía funciones en el centro de salud, a donde la familia había trasladado al joven en busca de atención médica. De acuerdo con la información obtenida por Mejor Informado , el adolescente presentaba “graves lesiones en la región torácica” , presuntamente producidas por la explosión de un elemento pirotécnico. Por esto, pese al traslado inmediato de sus padres, los médicos constataron que había llegado sin vida. La muerte abrió una investigación con intervención de la Fiscalía de Homicidios. En una primera etapa, los efectivos realizaron entrevistas y diligencias dentro del hospital. Luego se dirigieron al sector próximo al parque del barrio Belgrano, señalado como el lugar donde ocurrió el accidente. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/26/navidad-tragica-en-neuquen-un-adolescente-murio-por-una-explosion-con-pirotecnia/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_e3ab87f0c3f92967.jpg" type="image/jpeg" length="82730" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_e3ab87f0c3f92967.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/26/navidad-tragica-en-neuquen-un-adolescente-murio-por-una-explosion-con-pirotecnia/">Policiales</source>
+      <description>Aunque la noticia no había trascendido, la semana pasada “Pity” Álvarez dejó la clínica psiquiátrica de Castelar, donde permanecía internado contra su voluntad desde el 2 de octubre, y regresó a su casa del barrio porteño de Chacarita . Allí, con una tobillera electrónica , comenzó a cumplir el arresto domiciliario que le concedieron los jueces tras condenarlo a 12 años de prisión por el asesinato de Cristian “El Gringo” Díaz. El músico llevaba apenas una semana en su domicilio cuando, la noche del miércoles 23 de diciembre, se descompensó y debió ser trasladado al Hospital Tornú . El exlíder de Viejas Locas e Intoxicados ingresó con una crisis hipertensiva que obligó a administrarle medicación por vía intravenosa. El viernes, ante el agravamiento de su cuadro, fue derivado al Instituto Médico de Alta Complejidad , en Almagro. “Pasó la Navidad solo, en terapia, porque no permitían visitas. Ni siquiera la hermana pudo entrar a verlo” , contó a este medio Sebastián Queijeiro , abogado y amigo del cantante desde hace quince años, quien explicó cómo se había resuelto, apenas unos días antes, el regreso del músico a su casa. El cese de la internación involuntaria que Álvarez cumplía en Solar Colonial , por disposición del Juzgado Nacional en lo Civil N° 4, era una de las condiciones que había establecido el Tribunal Oral en lo Criminal y Correccional N° 29 para hacer efectivo el arresto domiciliario dispuesto en el veredicto del 20 de noviembre . Finalmente, a mediados de diciembre, se dieron las condiciones para poner fin a la internación involuntaria. “Al bajar la presión del juicio, ya no estaba sometido a ese estrés. El médico consideró entonces que no había riesgo ni para él ni para terceros ”, explicó Queijeiro. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/26/pity-alvarez-paso-la-navidad-solo-y-en-terapia-de-los-dias-con-tobillera-electronica-al-traslado-a-un-centro-de-alta-complejidad/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_ce682bd984cbca6e.jpg" type="image/jpeg" length="82730" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_ce682bd984cbca6e.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/26/pity-alvarez-paso-la-navidad-solo-y-en-terapia-de-los-dias-con-tobillera-electronica-al-traslado-a-un-centro-de-alta-complejidad/">Policiales</source>
     </item>
     <item>
       <title>Milei y un intento de fin de año para compensar con discurso lo que la economía no da</title>
       <link>https://www.infobae.com/opinion/2026/12/26/milei-y-un-intento-de-fin-de-ano-para-compensar-con-discurso-lo-que-la-economia-no-da/</link>
       <guid isPermaLink="false">pol-nac-1b232bd50ae3db91bbba6e1908f90509</guid>
-      <pubDate>Sat, 26 Dec 2026 06:37:27 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:31:54 +0000</pubDate>
       <category>Política</category>
       <description>Luis Caputo, Santiago Caputo, Pablo Quirno, tuiteros libertarios y voceros formales e informales del Gobierno dieron por cerrada la semana política, en los umbrales de la Navidad, celebrando el desempeño del Presidente en una entrevista . Llamativo. El mano a mano con Pedro Rosemblat tuvo alto impacto y resultó naturalmente más atractivo -por varias razones, incluido cierto morbo para traducirlo en términos de ganador o perdedor- que la última cadena nacional de Javier Milei . Es cierto, pero no alcanza para sostener la lectura cerrada y el festejo de funcionarios. En cambio y en espejo, asoma cada vez más claro que el oficialismo ensayará este tipo de exposiciones para contrapesar lo que la economía no da en el arranque de la campaña . La reacción oficialista en redes sociales no constituyó un hecho original y, menos, aislado. De hecho, Milei parece haber asumido que el discurso y el ruido son parte de la respuesta política frente a una realidad que él mismo calificó como dura, aunque como un fenómeno ajeno a la gestión . Eso explica que en apenas tres días haya sumado dos entrevistas y un mensaje por cadena , además de la presentación fuera de agenda en Diputados para aplaudir a los suyos y cruzarse con la oposición dura . No estaba claro qué es lo que festejaba en el final del día legislativo, de mínima agridulce para el oficialismo. El festejo de funcionarios y de la estructura violeta en redes sociales se produjo un día después de cadena nacional. El denominador común fue la defensa sin fisuras de la gestión: nada para anotar como una pincelada crítica . Quedó mediatizado de ese modo el recurso más realista: exponer al menos que es registrado el impacto social de un año económico duro y preocupante . El discurso presidencial fue de agradecimiento al “esfuerzo” de la sociedad, acompañado por la promesa de un mejor futuro, atado a su vez a lo que marque electoralmente el año que ya llega. Tuvo un eco de los noventa: “Estamos mal pero vamos bien” . El primer término de la conjunción quedó atribuido exclusivamente a factores ajenos y el segundo, condicionado a la continuidad de las políticas del Gobierno, es decir, a la reelección . Admitir una realidad económica a contramano de anteriores pronósticos presidenciales y del ministro Caputo constituyó, sin dudas, un dato novedoso. De entrada, claro, hubo una definición que anticipaba la descarga de culpas . Milei habló de “18 meses difíciles” , algo extraño en un balance anual. Y lo hizo, precisamente, para volver a decir que se sucedieron jugadas opositoras para romper el equilibrio fiscal y que sufrió intentos de juicio político y hasta de golpes , algo no denunciado judicialmente. Ver nota original: https://www.infobae.com/opinion/2026/12/26/milei-y-un-intento-de-fin-de-ano-para-compensar-con-discurso-lo-que-la-economia-no-da/ — Fuente: Política</description>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_1b232bd50ae3db91.jpg" type="image/jpeg" length="143013" />
@@ -43,35 +42,35 @@
       <source url="https://www.infobae.com/opinion/2026/12/26/milei-y-un-intento-de-fin-de-ano-para-compensar-con-discurso-lo-que-la-economia-no-da/">Política</source>
     </item>
     <item>
-      <title>LeBron James estuvo enfrentado con su hijo en Navidad, pero no por una pelea sino por el básquet</title>
-      <link>https://www.ole.com.ar/basquet/lebron-james-enfrentado-hijo-bronny-navidad-lakers-76ers_0_JUdna2xLAp.html</link>
-      <guid isPermaLink="false">solfm-ole-4d69d6e8f9cf</guid>
-      <pubDate>Sat, 26 Dec 2026 06:31:59 +0000</pubDate>
-      <source url="https://www.ole.com.ar/basquet/lebron-james-enfrentado-hijo-bronny-navidad-lakers-76ers_0_JUdna2xLAp.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_4d69d6e8f9cf.jpg" type="image/jpeg" length="100000" />
-      <description>LeBron James estuvo enfrentado a Bronny James en el duelo de Navidad de la NBA. En estas semanas especiales, entre Navidad y Año Nuevo, las familias se unen para celebrar. Pero la de LeBron James , al menos por unas horas, estuvo dividida: el Rey y su hijo, Bronny, fueron rivales en el Christmas Day de la NBA , que resultó en victoria para papá , dado que sus 76ers se impusieron ante los Lakers por 126-104. Para King James, no solo era el duelo contra su sangre sino también el retorno al Crypto.com Arena, que fue su casa durante ocho temporadas. "Va a ser raro. Pasé mucho tiempo con él. Compartimos muchos minutos en la cancha. Tuve muchos recuerdos realmente buenos, y será bueno verlo", había palpitado Austin Reaves , uno de los hombres fuertes de la franquicia angelina. Otro que habló fue Bronny , protagonista en este duelo padre-hijo, y le restó importancia: "Creo que es otro partido. Tenemos que concentrarnos en nuestro plan de juego e intentar salir con otra victoria”. Una vez en el parqué, LJ23 demostró por qué se lo pone a la altura de Michael Jordan... A sus 41 años, el Rey volvió a tener una noche mágica en Navidad, fecha que empareja a los equipos más importantes y atractivos del campeonato. En 32 minutos de juego, marcó 24 puntos, atrapó 12 rebotes y dio 6 asistencias. Por el lado de Bronny, que tuvo poco protagonismo, jugó 6 minutos, marcó 7 tantos y bajó 1 tablero. Comentar las notas de Olé es exclusivo para usuarios logueados. Ver nota original: https://www.ole.com.ar/basquet/lebron-james-enfrentado-hijo-bronny-navidad-lakers-76ers_0_JUdna2xLAp.html — Fuente: Olé</description>
+      <title>Partidos de HOY, sábado 26 de diciembre: horario y por dónde ver fútbol en vivo</title>
+      <link>https://www.ole.com.ar/agenda-deportiva/partidos-hoy-sabado-26-diciembre-2026-agenda-ole-vivo-futbol-ver-horario_0_ya4jckkT3W.html</link>
+      <guid isPermaLink="false">solfm-ole-a274974d8d4d</guid>
+      <pubDate>Sat, 26 Dec 2026 09:26:03 +0000</pubDate>
+      <source url="https://www.ole.com.ar/agenda-deportiva/partidos-hoy-sabado-26-diciembre-2026-agenda-ole-vivo-futbol-ver-horario_0_ya4jckkT3W.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_a274974d8d4d.jpg" type="image/jpeg" length="100000" />
+      <description>La actividad futbolística de este sábado 26 de diciembre tiene como principal atractivo a la Premier League , que concentra siete cruces a lo largo de toda la jornada. El arranque será temprano con Aston Villa frente a Leeds United, mientras que el bloque del mediodía reunirá cuatro compromisos en simultáneo: Tottenham vs. Bournemouth, Ipswich vs. Brentford, Fulham vs. Brighton y Everton vs. Sunderland. En el tramo final de la programación aparecen los duelos más pesados de la grilla para seguir de cerca. A mitad de tarde, Hull City se medirá con Liverpool en uno de los platos fuertes del día, y el cierre quedará en manos de Newcastle United ante Manchester City Comentar las notas de Olé es exclusivo para usuarios logueados. Ver nota original: https://www.ole.com.ar/agenda-deportiva/partidos-hoy-sabado-26-diciembre-2026-agenda-ole-vivo-futbol-ver-horario_0_ya4jckkT3W.html — Fuente: Olé</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Sat, 26 Dec 2026 06:32:38 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 09:26:49 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. Ver nota original: https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html — Fuente: TyC Sports</description>
     </item>
     <item>
-      <title>El negocio que crece mientras cae la industria del juguete</title>
-      <link>https://www.lanacion.com.ar/economia/negocios/el-negocio-que-crece-mientras-se-derrumba-la-industria-del-juguete-nid26122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/economia/negocios/el-negocio-que-crece-mientras-se-derrumba-la-industria-del-juguete-nid26122026/</guid>
-      <dc:creator>Lautaro Castillo</dc:creator>
-      <description>En un mercado que se achicó un 22% en diez años, los juegos de mesa ya concentran el 12% de las ventas y atraen a nuevos jugadores locales e internacionales — Fuente: La Nación (https://www.lanacion.com.ar/economia/negocios/el-negocio-que-crece-mientras-se-derrumba-la-industria-del-juguete-nid26122026/)</description>
-      <pubDate>Sat, 26 Dec 2026 09:10:00 +0000</pubDate>
-      <category>Negocios</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/QDJIEH6QAFD6VJQ34M6GN7XHMY.jpg?auth=35ef825a7d73d65afde2d4e86e632fc2511e32533cb6d515c6584336cee54f38&amp;smart=true&amp;width=4592&amp;height=2576" type="image/jpeg" height="2576" width="4592">
-        <media:description type="plain">Los "Juegos de Mesa Modernos" como el Catan explican el crecimiento del segmento entre jóvenes y adultos</media:description>
+      <title>La esposa de Bruce Willis reveló que el actor ya no puede decir su recordada frase de Duro de matar: “Ironía dolorosa”</title>
+      <link>https://www.lanacion.com.ar/espectaculos/la-esposa-de-bruce-willis-revelo-que-el-actor-ya-no-puede-decir-su-recordada-frase-de-duro-de-matar-nid25122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/espectaculos/la-esposa-de-bruce-willis-revelo-que-el-actor-ya-no-puede-decir-su-recordada-frase-de-duro-de-matar-nid25122026/</guid>
+      <description>Emma Heming Willis contó cómo la demencia frontotemporal que padece el actor comprometió su habla al punto tal que ya no puede pronunciar la inolvidable línea de su personaje John McClane — Fuente: La Nación (https://www.lanacion.com.ar/espectaculos/la-esposa-de-bruce-willis-revelo-que-el-actor-ya-no-puede-decir-su-recordada-frase-de-duro-de-matar-nid25122026/)</description>
+      <pubDate>Sat, 26 Dec 2026 12:23:31 +0000</pubDate>
+      <category>Espectáculos</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/ZNYVQ7Z3QRBEJJTYK2MNZ2I4DE.jpg?auth=754a76005200124400cedeb64ebedd0d37868606e9fb606d3df40895d727e6d3&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
+        <media:description type="plain">La esposa de Bruce Willis reveló que, por el avance de su enfermedad, el actor ya no puede decir su icónica frase de Duro de matar</media:description>
+        <media:credit role="author" scheme="urn:ebu" />
       </media:content>
-      <source url="https://www.lanacion.com.ar/economia/negocios/el-negocio-que-crece-mientras-se-derrumba-la-industria-del-juguete-nid26122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/espectaculos/la-esposa-de-bruce-willis-revelo-que-el-actor-ya-no-puede-decir-su-recordada-frase-de-duro-de-matar-nid25122026/">La Nación</source>
     </item>
   </channel>
 </rss>
