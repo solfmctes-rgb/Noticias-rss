@@ -1,78 +1,76 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+<rss xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
   <channel>
     <title>Sol FM 104.9 - Generales, Política, Policiales y Deportes</title>
     <link>https://solfm.ar</link>
     <description>Feed 1 alternado de Sol FM 104.9.</description>
     <language>es-AR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 21:31:51 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:37:02 +0000</lastBuildDate>
     <item>
-      <title>Emiliano Grillo: “El profesionalismo te demanda un 100% y hoy no estoy dispuesto a darlo”</title>
-      <link>https://www.lanacion.com.ar/deportes/golf/emiliano-grillo-el-profesionalismo-te-demanda-un-100-y-hoy-no-estoy-dispuesto-a-darlo-nid25122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/deportes/golf/emiliano-grillo-el-profesionalismo-te-demanda-un-100-y-hoy-no-estoy-dispuesto-a-darlo-nid25122026/</guid>
-      <dc:creator>Gastón Saiz</dc:creator>
-      <description>A los 34 años, el chaqueño enfrenta una etapa inestable en el PGA Tour; admite que la familia cambió sus prioridades, pero quiere recuperar terreno y volver a los majors — Fuente: La Nación (https://www.lanacion.com.ar/deportes/golf/emiliano-grillo-el-profesionalismo-te-demanda-un-100-y-hoy-no-estoy-dispuesto-a-darlo-nid25122026/)</description>
-      <pubDate>Fri, 25 Dec 2026 21:26:47 +0000</pubDate>
-      <category>Golf</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/BXKDLX76FVEDREMFLQD2DAIU7E.JPG?auth=fd6a94261466bc371753dd9894bd91f7160fe720beadeecbf455398f937b0829&amp;smart=true&amp;width=2000&amp;height=1333" type="image/jpeg" height="1333" width="2000">
-        <media:description type="plain">Emiliano Grillo tuvo una temporada irregular en el PGA Tour, pero no desespera en su idea de resurgir; figura 133° en el ranking mundial</media:description>
-        <media:credit role="author" scheme="urn:ebu">Fabián Marelli</media:credit>
+      <title>Pilar Sordo describe el diálogo interno como una vía para fortalecer la estabilidad emocional y da herramientas    </title>
+      <link>https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/</guid>
+      <description>La especialista analizó en una entrevista con LA NACION la transformación de la conducta humana frente a las experiencias de vida y el poder del lenguaje — Fuente: La Nación (https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/)</description>
+      <pubDate>Sat, 26 Dec 2026 00:17:00 +0000</pubDate>
+      <category>Sociedad</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/3UHTVNMS4NAD3I5DLVHURXH3BM.jpg?auth=4473e74315467a259e902420f53a0dc3e2163b2bfd4c03f86c58ba3ffd9204c4&amp;smart=true&amp;width=6000&amp;height=4000" type="image/jpeg" height="4000" width="6000">
+        <media:description type="plain">Pilar Sordo</media:description>
+        <media:credit role="author" scheme="urn:ebu">Rodrigo Nespolo</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/deportes/golf/emiliano-grillo-el-profesionalismo-te-demanda-un-100-y-hoy-no-estoy-dispuesto-a-darlo-nid25122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/sociedad/pilar-sordo-describe-el-dialogo-interno-como-una-via-para-conocerse-mejor-y-fortalecer-la-nid24122026/">La Nación</source>
     </item>
     <item>
-      <title>Uruguay: un muerto y dos heridos luego de una balacera en la rambla de Punta del Este</title>
-      <link>https://www.infobae.com/sociedad/policiales/2026/12/25/uruguay-un-muerto-y-dos-heridos-luego-de-una-balacera-en-la-rambla-de-punta-del-este/</link>
-      <guid isPermaLink="false">pol-f4f2578d44647f113205e2fa1c8ccf77</guid>
-      <pubDate>Fri, 25 Dec 2026 18:35:12 +0000</pubDate>
+      <title>Villa Gesell: discutió con su amiga por un hombre, le cortó la cara con una copa de vidrio y la detuvieron</title>
+      <link>https://www.infobae.com/sociedad/policiales/2026/12/25/villa-gesell-discutio-con-su-amiga-por-un-hombre-le-corto-la-cara-con-una-copa-de-vidrio-y-la-detuvieron/</link>
+      <guid isPermaLink="false">pol-d9f8f99d4c638750cd9cc3d4d154dcea</guid>
+      <pubDate>Fri, 25 Dec 2026 21:30:54 +0000</pubDate>
       <category>Policiales</category>
-      <description>(PUNTA DEL ESTE, enviada especial) Una Navidad violenta y sangrienta se vivió en la rambla de Punta del Este luego que un joven de 24 años muriera tras recibir varios disparos durante un ataque en la madrugada de hoy. Por otro lado, otros dos hombres, de 18 y 20 años, resultaron heridos y la Policía detuvo a dos ocupantes de un vehículo presuntamente vinculado al hecho. La balacera, ocurrida en la intersección de Rambla y calle 17 , fue notificada a las 5:18 horas al Centro de Comando Unificado de la Jefatura de Policía de Maldonado . El violento episodio ocurrió en una zona próxima a locales nocturnos que habían abierto por Navidad. La Jefatura de Policía de Maldonado , que investiga las circunstancias y el móvil del ataque, comunicó cómo fue el hecho: un vehículo se detuvo en el lugar, un individuo armado descendió y comenzó a disparar contra un grupo de personas antes de huir. Victor Trezza , jefe de policía, habló con Infobae y brindó más detalles de cómo fue el hecho. Aseguró que se encuentran en plena etapa de investigación, aunque hay ciertas cuestiones que ya lograron descifrar. Aseguró que la balacera no fue al azar, tenían identificada a la víctima y el ataque fue particularmente para dar con él. “Fueron en un auto, bajaron y fueron directo a la victima”, detalló. “ Hay episodios anteriores que los vinculan . Si la victima estaba en otro lado, podria haber ocurrido en otro lado y otro dia”, agregó. Trezza también confirmó que en fiscalía se encuentran dos detenidos , que serían los ocupantes del vehículo. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/25/uruguay-un-muerto-y-dos-heridos-luego-de-una-balacera-en-la-rambla-de-punta-del-este/ — Fuente: Policiales</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_f4f2578d44647f11.jpg" type="image/jpeg" length="82730" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_f4f2578d44647f11.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/sociedad/policiales/2026/12/25/uruguay-un-muerto-y-dos-heridos-luego-de-una-balacera-en-la-rambla-de-punta-del-este/">Policiales</source>
+      <description>Lo que había comenzado como una salida entre amigos para celebrar la Navidad terminó con una violenta pelea en Villa Gesell: dos amigas se agredieron físicamente tras discutir en un bar por un hombre. Una de ellas le provocó un corte en el rostro a la otra con una copa de vidrio y quedó detenida. El episodio comenzó en Sutton 212, un resto-bar ubicado sobre Paseo 105 al 212, en la esquina de Avenida 2. Allí, las dos mujeres se habían reunido con otro grupo de amigos para tomar algo durante la noche del 24 de diciembre. Sin embargo, con el correr de las horas y después de consumir bebidas alcohólicas, la situación se tensó por una cuestión sentimental. Según indicaron fuentes policiales a Infobae , el motivo del enfrentamiento habría sido un hombre con el que una de ellas mantenía un vínculo. La discusión fue subiendo de tono hasta que pasó de los reproches a las agresiones físicas. En ese contexto, una de las mujeres tomó una copa de cristal y golpeó a su amiga en la cara, provocándole una herida en el rostro. La agresión ocurrió alrededor de las 4.30 de la madrugada del jueves 25 de diciembre. La presunta autora del ataque fue identificada como C.M.C., de 32 años , mientras que la víctima es M.C., de 30. A raíz de un llamado al centro de monitoreo de Villa Gesell, efectivos policiales intervinieron en el episodio y procedieron a la aprehensión de la agresora. La mujer quedó a disposición de la Justicia, mientras que la víctima recibió asistencia por las lesiones sufridas. Ver nota original: https://www.infobae.com/sociedad/policiales/2026/12/25/villa-gesell-discutio-con-su-amiga-por-un-hombre-le-corto-la-cara-con-una-copa-de-vidrio-y-la-detuvieron/ — Fuente: Policiales</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_d9f8f99d4c638750.jpg" type="image/jpeg" length="26762" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_d9f8f99d4c638750.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/sociedad/policiales/2026/12/25/villa-gesell-discutio-con-su-amiga-por-un-hombre-le-corto-la-cara-con-una-copa-de-vidrio-y-la-detuvieron/">Policiales</source>
     </item>
     <item>
-      <title>Formosa recibió su primer ATN de la gestión de Javier Milei para atender el impacto de las inundaciones</title>
-      <link>https://www.infobae.com/politica/2026/12/25/formosa-recibio-su-primer-atn-de-la-gestion-de-javier-milei-para-atender-el-impacto-de-las-inundaciones/</link>
-      <guid isPermaLink="false">pol-nac-dbc899e5e73c0658ab4bbd3311d8ee7d</guid>
-      <pubDate>Fri, 25 Dec 2026 18:35:43 +0000</pubDate>
+      <title>Ambientalistas advierten que la ley de mercado de carbono que aprobó el Congreso carece de garantías suficientes</title>
+      <link>https://www.infobae.com/politica/2026/12/25/ambientalistas-advierten-que-la-ley-de-mercado-de-carbono-que-aprobo-el-congreso-carece-de-garantias-suficientes/</link>
+      <guid isPermaLink="false">pol-nac-dc1e0ff453d2552ce99c3c03a489c852</guid>
+      <pubDate>Fri, 25 Dec 2026 21:31:25 +0000</pubDate>
       <category>Política</category>
-      <description>El Gobierno nacional distribuyó $ 19.500 millones en Aportes del Tesoro Nacional (ATN) entre cinco provincias , entre ellas Formosa , que recibió por primera vez fondos por esta vía desde que Javier Milei llegó a la Casa Rosada. Según un informe de la consultora Politikon Chaco , el desembolso se produjo mientras la provincia gobernada por el peronista Gildo Insfrán enfrenta una emergencia por la crecida del río Paraguay. Las transferencias se concretaron el martes 22 de diciembre, de acuerdo con el relevamiento elaborado sobre la base de datos oficiales de Presupuesto Abierto . Córdoba recibió $ 5.000 millones; Formosa, Misiones y Chaco , $ 4.000 millones cada una; y Corrientes , $ 2.500 millones. Las cuatro provincias del nordeste argentino concentraron casi el 75 % de los recursos asignados esta semana. La consultora señaló que los desembolsos podrían estar vinculados con la emergencia climática, aunque el informe no detalla los motivos de cada asignación. En Formosa, las inundaciones obligaron a miles de personas a abandonar sus viviendas. El río Paraguay alcanzó los 9,64 metros en el puerto de la capital provincial en vísperas de Navidad, mientras que Clorinda se mantiene entre las localidades más afectadas por la creciente. Con las últimas transferencias, la Nación lleva distribuidos $ 32.500 millones en ATN durante diciembre , el doble de los recursos que había girado en noviembre. Ver nota original: https://www.infobae.com/politica/2026/12/25/formosa-recibio-su-primer-atn-de-la-gestion-de-javier-milei-para-atender-el-impacto-de-las-inundaciones/ — Fuente: Política</description>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_dbc899e5e73c0658.jpg" type="image/jpeg" length="89420" />
-      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_dbc899e5e73c0658.jpg" medium="image" type="image/jpeg" />
-      <source url="https://www.infobae.com/politica/2026/12/25/formosa-recibio-su-primer-atn-de-la-gestion-de-javier-milei-para-atender-el-impacto-de-las-inundaciones/">Política</source>
+      <description>El Círculo de Políticas Ambientales (CPA) y la Fundación Ambiente y Recursos Naturales (FARN) advirtieron que la reciente sanción de la ley que crea un Marco Regulatorio para los Mercados de Carbono carece de garantías de integridad ambiental y puede derivar en que la Argentina ceda a otros países reducciones de emisiones que necesita para cumplir sus propias metas climáticas. La norma obtuvo media sanción en el Senado y luego fue aprobada por la Cámara de Diputados sin instancias de debate técnico ni participación de la sociedad civil. Los mercados de carbono permiten comercializar créditos generados por la reducción o absorción de emisiones de gases de efecto invernadero . El Acuerdo de París establece reglas para evitar que una misma reducción se contabilice dos veces, de modo que una regulación con falencias puede comprometer los compromisos climáticos asumidos por el país. La sanción definitiva se produjo tras un trámite parlamentario que las organizaciones calificaron de deficitario en materia de discusión técnica y participación ciudadana. En el Senado, tres proyectos con enfoques distintos confluyeron en un dictamen conjunto que, según señalaron, careció de un análisis suficiente y concentró la participación en sectores económicos interesados en el desarrollo de estos mercados. Posteriormente, en la Cámara de Diputados, la iniciativa obtuvo dictamen de mayoría en una reunión de apenas una hora , pese a los cuestionamientos planteados por legisladores de distintos bloques y a los pedidos formales de ampliar el debate. Desde el CPA advirtieron que uno de los principales riesgos de la norma radica en que la Argentina termine facilitando el cumplimiento de las metas climáticas de otros países a costa de sus propios esfuerzos de mitigación. Cuando un país transfiere créditos de carbono para que otro Estado los utilice en sus compromisos bajo el Acuerdo de París, esas reducciones dejan de estar disponibles para contabilizarse en las metas nacionales. Ver nota original: https://www.infobae.com/politica/2026/12/25/ambientalistas-advierten-que-la-ley-de-mercado-de-carbono-que-aprobo-el-congreso-carece-de-garantias-suficientes/ — Fuente: Política</description>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_dc1e0ff453d2552c.jpg" type="image/jpeg" length="183081" />
+      <media:content url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/pol_nac_dc1e0ff453d2552c.jpg" medium="image" type="image/jpeg" />
+      <source url="https://www.infobae.com/politica/2026/12/25/ambientalistas-advierten-que-la-ley-de-mercado-de-carbono-que-aprobo-el-congreso-carece-de-garantias-suficientes/">Política</source>
     </item>
     <item>
-      <title>La función de Belasteguín en el equipo de Colapinto: qué hace cuando Franco se baja del Fórmula 1 y qué destaca de él</title>
-      <link>https://www.ole.com.ar/padel/fernandobelasteguin-francocolapinto-formula1-padel-alpine_0_NCTdGhkNDJ.html</link>
-      <guid isPermaLink="false">solfm-ole-d6123022a464</guid>
-      <pubDate>Fri, 25 Dec 2026 18:29:49 +0000</pubDate>
-      <source url="https://www.ole.com.ar/padel/fernandobelasteguin-francocolapinto-formula1-padel-alpine_0_NCTdGhkNDJ.html">Olé</source>
-      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_d6123022a464.jpg" type="image/jpeg" length="100000" />
-      <description>Cuando Fernando Belasteguín puso punto final a sus 30 años de carrera profesional como jugador de pádel, imaginó que podría disfrutar de una vida con menos viajes y compromisos. Sin embargo, apenas unos meses después de su retiro, recibió una propuesta laboral que lo vinculó con un deporte completamente diferente y que lo obligó a reconsiderar sus planes: incorporarse al equipo de trabajo de Franco Colapinto como coordinador de su estructura deportiva personal . No se trata simplemente de una mano que le da un deportista experimentado a otro más joven, ni de consejos ocasionales entre amigos. El pehuajense tiene una función específica dentro del grupo de profesionales que acompañan al piloto de Alpine , con responsabilidades que van desde la coordinación de su preparación hasta la comunicación entre las áreas deportiva y comercial . En la extensa entrevista con Olé , en ocasión del estreno de Bela, el Boss , el documental que repasa su trayectoria, Belasteguín reveló detalles de este trabajo que desarrolla desde hace más de un año y medio. La relación entre ambos había comenzado antes de que existiera un vínculo profesional. Precisamente, esa confianza previa fue determinante para que los representantes de Colapinto , María Catarineu y Jamie Campbell-Walter, pensaran en el argentino que fue número uno del mundo de pádel durante 16 años y ocho meses. La propuesta se produjo durante el Gran Premio de España del 2025 , disputado en Barcelona, la ciudad donde reside Belasteguín. "Su entorno, sus managers María y Jamie, me propusieron empezar a formar parte, ser como el coordinador de su equipo deportivo . Fue un desafío. Les dije: ‘Déjenme hablar en mi casa, porque dejé de viajar hace poquito’. Lo hablé con mi señora y lo acepté . A mí me gusta estar en lugares donde sé que puedo aportar", explicó Bela. Ver nota original: https://www.ole.com.ar/padel/fernandobelasteguin-francocolapinto-formula1-padel-alpine_0_NCTdGhkNDJ.html — Fuente: Olé</description>
+      <title>Los personajes de Disney jugaron un partido real de NBA: ¿de qué se trata?</title>
+      <link>https://www.ole.com.ar/basquet/personajes-disney-nba-partido-spurs-knicks-dunk-halls_0_JAEdoS0t18.html</link>
+      <guid isPermaLink="false">solfm-ole-1823a4bfb518</guid>
+      <pubDate>Fri, 25 Dec 2026 21:25:50 +0000</pubDate>
+      <source url="https://www.ole.com.ar/basquet/personajes-disney-nba-partido-spurs-knicks-dunk-halls_0_JAEdoS0t18.html">Olé</source>
+      <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/ole_1823a4bfb518.jpg" type="image/jpeg" length="100000" />
+      <description>Mickey Mouse tirando de tres en el Dunk the Halls, partido de NBA con ambientación de Disney. Como pasa con la Premier League, que tiene el famoso Boxing Day (el día después de Navidad), uno de los eventos más esperados del deporte en estas fechas es el Christmas Day de la NBA. Y para este año, hubo una iniciativa adicional que divirtió al público y fue megaviral en las redes sociales: la versión Disney del duelo entre San Antonio Spurs y New York Knicks , ganado por los texanos por 93-91. Dunk the Halls , nombre que se le asignó a este evento, es una transmisión alternativa. En síntesis, lo que hacen los jugadores en la cancha real se ve reflejado de otra manera, con los personajes de Disney imitando a la perfección sus movimientos. MICKEY MOUSE 4-POINT PLAY 🔥🔥🔥 Wemby’s dagger in the Dunk the Halls alt-cast is even better 😂 pic.twitter.com/vTDSQNmTj0 De este modo, cuando Victor Wembanyama tira desde lejos, lo que se ve es a Mickey Mouse levantándose desde la línea de tres y embocando al rival. Y cuando algún jugador cancherea, como pasó en este mismo partido, lo que aparece es Goofy gesticulando contra los adversarios. Una genialidad. Hablando de genialidades, no puede omitirse la parte técnica, porque para conseguir esto hay toda una ingeniería por detrás: cámaras y sensores de seguimiento óptico registran dónde están los jugadores y la pelota en cada segundo del partido real, y el motor Beyond Sports de Sony toma esos datos y arma versiones animadas de los basquetbolistas. Ver nota original: https://www.ole.com.ar/basquet/personajes-disney-nba-partido-spurs-knicks-dunk-halls_0_JAEdoS0t18.html — Fuente: Olé</description>
     </item>
     <item>
       <title>Con gol de Messi, Inter Miami le ganó a Independiente del Valle</title>
       <link>https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html</link>
       <guid isPermaLink="false">solfm-tyc_sports-6c6c4add6f5f</guid>
-      <pubDate>Fri, 25 Dec 2026 18:30:42 +0000</pubDate>
+      <pubDate>Fri, 25 Dec 2026 21:26:33 +0000</pubDate>
       <source url="https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html">TyC Sports</source>
       <enclosure url="https://solfmctes-rgb.github.io/Noticias-rss/imagenes/tyc_sports_6c6c4add6f5f.jpg" type="image/jpeg" length="100000" />
       <description>Luego de su trágico debut en la MLS, Las Garzas le ganaron por 2-1 al Matagigantes en Puerto Rico. Repasá lo mejor del duelo. Inter Miami venció por 2-1 a Independiente del Valle por un amistoso en disputado en Puerto Rico : el joven de 19 años Santiago Morales adelantó a Las Garzas a los 15 minutos, Patrik Mercado igualó el marcador segundos más tarde y Lionel Messi , quien ingresó en el segundo tiempo junto a Rodrigo De Paul, anotó de penal y le dio el triunfo definitivo al conjunto estadounidense. Repasá lo mejor del partido. Ver nota original: https://www.tycsports.com/futbol/amistosos-clubes-2026-inter-miami-vs-independiente-del-valle-amistosos-messi-gol-penal-de-paul-suarez-id712654.html — Fuente: TyC Sports</description>
     </item>
     <item>
-      <title>Oro rojo: el tesoro que una familia cultiva en una tierra de petróleo y minería</title>
-      <link>https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/</link>
-      <guid isPermaLink="true">https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/</guid>
-      <dc:creator>Mariela Arias</dc:creator>
-      <description>En Caleta Olivia, Santa Cruz, una familia logró adaptar el cultivo de azafrán a las condiciones climáticas de la región; en tres años pasó de 40 a 900 flores — Fuente: La Nación (https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/)</description>
-      <pubDate>Fri, 25 Dec 2026 21:11:41 +0000</pubDate>
-      <category>Campo</category>
-      <media:content url="https://resizer.glanacion.com/resizer/v2/6JJ73MIYTVC3DHUW4ZMK6PSJF4.jpeg?auth=94976b801edb4674985cd1f3f0b64f62bba7fbf3a546535ee0b67a377cf939ce&amp;smart=true&amp;width=1600&amp;height=739" type="image/jpeg" height="739" width="1600">
-        <media:description type="plain">Plantación de azafrán en Caleta Olivia, Santa Cruz</media:description>
-        <media:credit role="author" scheme="urn:ebu">@delaestepa</media:credit>
+      <title>Un caso insólito: fue subcampeón olímpico, se olvidaron de anotarlo y no jugará el primer Grand Slam de 2027</title>
+      <link>https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/</link>
+      <guid isPermaLink="true">https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/</guid>
+      <description>No es la primera vez que ocurre un hecho semejante con un protagonista del ATP Tour — Fuente: La Nación (https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/)</description>
+      <pubDate>Sat, 26 Dec 2026 00:07:46 +0000</pubDate>
+      <category>Eléctricos e Híbridos</category>
+      <media:content url="https://resizer.glanacion.com/resizer/v2/J5TLHME27RGDJOAHOYJ7KBZEH4.JPG?auth=a42fad63ef7333a93bf2e3a119cf9dfaab99088bd64b9e80aa0d6d2f2159fd85&amp;smart=true&amp;width=3512&amp;height=2341" type="image/jpeg" height="2341" width="3512">
+        <media:description type="plain">Zhang Zhizhen, hoy 160° del mundo, es un referente del tenis chino: tenía mucha ilusión de jugar el Abierto de Australia 2027</media:description>
+        <media:credit role="author" scheme="urn:ebu">JADE GAO</media:credit>
       </media:content>
-      <source url="https://www.lanacion.com.ar/economia/campo/oro-rojo-el-tesoro-que-una-familia-cultiva-en-una-tierra-de-petroleo-y-mineria-nid25122026/">La Nación</source>
+      <source url="https://www.lanacion.com.ar/autos/electricos/un-caso-insolito-fue-subcampeon-olimpico-se-olvidaron-de-anotarlo-y-no-jugara-el-primer-grand-slam-nid25122026/">La Nación</source>
     </item>
   </channel>
 </rss>
