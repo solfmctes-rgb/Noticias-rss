@@ -208,8 +208,8 @@ def obtener_items_tyc() -> list[dict]:
     return items
 
 
-def asegurar_enclosure_local(item: dict, idx: int) -> str | None:
-    """Devuelve URL pública de imagen si está disponible; no crea archivos vacíos."""
+def asegurar_enclosure_local(item: dict, idx: int) -> tuple[str, int] | None:
+    """Devuelve (url_publica, bytes_len) si está disponible; no crea archivos vacíos."""
     img_url = (item.get("imagen_url") or "").strip()
     if not img_url:
         return None
@@ -221,10 +221,10 @@ def asegurar_enclosure_local(item: dict, idx: int) -> str | None:
         resp.raise_for_status()
         if resp.content and len(resp.content) > 1024:
             destino.write_bytes(resp.content)
-            return f"{PAGES_IMG_BASE}{nombre}"
+            return f"{PAGES_IMG_BASE}{nombre}", len(resp.content)
     except Exception:
         pass
-    return img_url
+    return img_url, 100000
 
 
 def construir_rss(items: list[dict]) -> ET.ElementTree:
@@ -254,12 +254,13 @@ def construir_rss(items: list[dict]) -> ET.ElementTree:
         source_el = ET.SubElement(el_item, "source", {"url": item["link"]})
         source_el.text = item["fuente"]
 
-        enc_url = asegurar_enclosure_local(item, idx)
-        if enc_url:
+        enc = asegurar_enclosure_local(item, idx)
+        if enc:
+            enc_url, enc_len = enc
             ET.SubElement(
                 el_item,
                 "enclosure",
-                {"url": enc_url, "type": "image/jpeg", "length": "100000"},
+                {"url": enc_url, "type": "image/jpeg", "length": str(enc_len)},
             )
 
         ET.SubElement(el_item, "description").text = reparar_mojibake(item["descripcion"])
@@ -275,7 +276,6 @@ def main() -> None:
     if not items:
         raise RuntimeError("No se obtuvieron ítems válidos; se conserva rss_ole.xml intacto.")
 
-    # Deduplica por link conservando orden
     vistos: set[str] = set()
     unicos: list[dict] = []
     for it in items:
@@ -287,7 +287,6 @@ def main() -> None:
     tmp_path = SALIDA_XML.with_suffix(".xml.tmp")
     tree.write(tmp_path, encoding="utf-8", xml_declaration=True)
 
-    # Validación XML estricta antes de reemplazar el archivo final
     ET.parse(tmp_path)
     tmp_path.replace(SALIDA_XML)
     print(f"OK: {SALIDA_XML} generado con {min(len(unicos), MAX_ITEMS_TOTAL)} ítems.")
