@@ -1,10 +1,11 @@
 import copy
 import hashlib
+import os
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from urllib.parse import urlparse
-import xml.etree.ElementTree as ET
 
 import requests
 
@@ -14,9 +15,6 @@ FUENTES_FEED_1 = [
     ("La Nación", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"),
     ("Policiales", "https://solfmctes-rgb.github.io/Noticias-rss/rss_policiales.xml"),
     ("Política", "https://solfmctes-rgb.github.io/Noticias-rss/rss_politica.xml"),
-    ("Olé", "https://solfmctes-rgb.github.io/Noticias-rss/rss_ole.xml"),
-    ("TyC Sports", "https://solfmctes-rgb.github.io/Noticias-rss/rss_tyc.xml"),
-    ("ESPN", "https://solfmctes-rgb.github.io/Noticias-rss/rss_espn.xml"),
 ]
 
 FUENTES_FEED_2 = [
@@ -24,6 +22,12 @@ FUENTES_FEED_2 = [
     ("Clarín - Espectáculos", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_espectaculos.xml"),
     ("Clarín - Tecnología", "https://solfmctes-rgb.github.io/Noticias-rss/rss_clarin_tecnologia.xml"),
     ("Actualidad y Tec", "https://solfmctes-rgb.github.io/Noticias-rss/rss_actualidad_tec.xml"),
+]
+
+FUENTES_DEPORTES = [
+    ("Olé", "https://solfmctes-rgb.github.io/Noticias-rss/rss_ole.xml"),
+    ("TyC Sports", "https://solfmctes-rgb.github.io/Noticias-rss/rss_tyc.xml"),
+    ("ESPN", "https://solfmctes-rgb.github.io/Noticias-rss/rss_espn.xml"),
 ]
 
 HEADERS = {
@@ -126,12 +130,11 @@ def quitar_xmlns_duplicados(xml_bytes: bytes) -> bytes:
     return texto.encode("utf-8")
 
 
-def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
+def preparar_item(item_orig: ET.Element, nombre_fuente: str, categoria_fija: str | None = None) -> ET.Element:
     item = copy.deepcopy(item_orig)
     limpiar_xmlns_en_nodo(item)
     link = (item.findtext("link") or "").strip()
 
-    # Quitar content:encoded duplicado para aliviar el parser PHP
     content_el = item.find(f"{{{NS_CONTENT}}}encoded")
     if content_el is not None:
         item.remove(content_el)
@@ -148,6 +151,12 @@ def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
     source_el.text = nombre_fuente
     if link:
         source_el.attrib["url"] = link
+
+    if categoria_fija:
+        cats = [(c.text or "").strip() for c in item.findall("category")]
+        if categoria_fija not in cats:
+            cat_el = ET.SubElement(item, "category")
+            cat_el.text = categoria_fija
 
     desc_el = item.find("description")
     if desc_el is None:
@@ -170,14 +179,14 @@ def preparar_item(item_orig: ET.Element, nombre_fuente: str) -> ET.Element:
     return item
 
 
-def obtener_items(nombre: str, url: str) -> list[ET.Element]:
+def obtener_items(nombre: str, url: str, categoria_fija: str | None = None) -> list[ET.Element]:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SEG)
         resp.raise_for_status()
         root = ET.fromstring(normalizar_xml(resp.content))
         items_raw = root.findall("./channel/item") or root.findall(".//item")
         items = [
-            preparar_item(item, nombre)
+            preparar_item(item, nombre, categoria_fija=categoria_fija)
             for item in items_raw
             if (item.findtext("title") or "").strip()
             and es_url_valida((item.findtext("link") or "").strip())
@@ -220,13 +229,21 @@ def generar_feed(
     descripcion_feed: str,
     fuentes: list[tuple[str, str]],
     limite: int,
+    categoria_canal: str | None = None,
 ) -> None:
-    colas = [c for c in (obtener_items(n, u) for n, u in fuentes) if c]
+    colas = [
+        c
+        for c in (obtener_items(n, u, categoria_fija=categoria_canal) for n, u in fuentes)
+        if c
+    ]
     if not colas:
-        print(f"[Abortado] Sin ítems para {archivo_salida}.")
+        print(f"[Abortado] Sin ítems para {archivo_salida}; se conserva el archivo previo.")
         return
 
     items_finales = intercalar_alternado(colas, limite)
+    if not items_finales:
+        print(f"[Abortado] Lista vacía para {archivo_salida}; se conserva el archivo previo.")
+        return
 
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
@@ -234,6 +251,8 @@ def generar_feed(
     ET.SubElement(channel, "link").text = "https://solfm.ar"
     ET.SubElement(channel, "description").text = descripcion_feed
     ET.SubElement(channel, "language").text = "es-AR"
+    if categoria_canal:
+        ET.SubElement(channel, "category").text = categoria_canal
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
     for item in items_finales:
@@ -247,8 +266,10 @@ def generar_feed(
     )
     ET.fromstring(xml_bytes)
 
-    with open(archivo_salida, "wb") as f:
+    tmp_path = f"{archivo_salida}.tmp"
+    with open(tmp_path, "wb") as f:
         f.write(xml_bytes)
+    os.replace(tmp_path, archivo_salida)
 
     print(f"[OK] {archivo_salida} generado con {len(items_finales)} noticias.")
 
@@ -256,7 +277,7 @@ def generar_feed(
 def construir_feeds() -> None:
     generar_feed(
         "rss_general_1.xml",
-        "Sol FM 104.9 - Generales, Política, Policiales y Deportes",
+        "Sol FM 104.9 - Generales, Política y Policiales",
         "Feed 1 alternado de Sol FM 104.9.",
         FUENTES_FEED_1,
         6,
@@ -267,6 +288,14 @@ def construir_feeds() -> None:
         "Feed 2 alternado de Sol FM 104.9.",
         FUENTES_FEED_2,
         6,
+    )
+    generar_feed(
+        "rss_deportes.xml",
+        "Sol FM 104.9 - Deportes",
+        "Sección Deportes de Sol FM 104.9 (Olé, TyC Sports y ESPN).",
+        FUENTES_DEPORTES,
+        12,
+        categoria_canal="Deportes",
     )
 
 
