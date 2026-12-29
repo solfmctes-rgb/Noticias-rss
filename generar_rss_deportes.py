@@ -29,6 +29,30 @@ EXCLUIR_RUTAS = (
     "/interes-general/",
 )
 
+BASURA_PREFIJOS = (
+    "ver nota original:",
+    "fuente:",
+    "leer más",
+    "comentar las notas",
+    "pic.twitter.com/",
+    "https://t.co/",
+    "http://t.co/",
+    "fotobaires",
+    "foto:",
+    "reuters/",
+    "efe/",
+    "afp/",
+    "ap/",
+)
+
+BASURA_SUBCADENAS = (
+    "exclusivo para usuarios logueados",
+    "pic.twitter.com/",
+    "t.co/",
+    "suscribite a",
+    "seguinos en",
+)
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -60,12 +84,40 @@ def normalizar_url(url: str) -> str:
     if not url:
         return ""
     parsed = urlparse(url.strip())
-    return urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path, "", "", ""))
+    return urlunparse(
+        (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path, "", "", "")
+    )
 
 
 def normalizar_titulo_clave(titulo: str) -> str:
     limpio = re.sub(r"[^a-z0-9áéíóúñü\s]", " ", (titulo or "").lower())
     return re.sub(r"\s+", " ", limpio).strip()
+
+
+def quitar_emojis(texto: str) -> str:
+    patron = re.compile(
+        "["
+        "\U0001F300-\U0001FAFF"
+        "\U00002600-\U000027BF"
+        "\U0001F1E6-\U0001F1FF"
+        "]+",
+        flags=re.UNICODE,
+    )
+    return patron.sub(" ", texto)
+
+
+def es_parrafo_basura(texto: str) -> bool:
+    t = (texto or "").strip().lower()
+    if not t:
+        return True
+    if any(t.startswith(p) for p in BASURA_PREFIJOS):
+        return True
+    if any(sub in t for sub in BASURA_SUBCADENAS):
+        return True
+    # Tuits o líneas con @usuario y muchos símbolos/enlaces cortos
+    if re.search(r"@\w+", t) and ("http" in t or "pic.twitter" in t or len(t) < 120):
+        return True
+    return False
 
 
 def reparar_mojibake(texto: str) -> str:
@@ -82,6 +134,7 @@ def reparar_mojibake(texto: str) -> str:
             except (UnicodeEncodeError, UnicodeDecodeError):
                 continue
     limpio = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F]", "", limpio)
+    limpio = quitar_emojis(limpio)
     return re.sub(r"\s+", " ", limpio).strip()
 
 
@@ -129,8 +182,24 @@ def es_url_excluida(url: str) -> bool:
     return any(ruta in u for ruta in EXCLUIR_RUTAS)
 
 
+def deduplicar_parrafos(parrafos: list[str]) -> list[str]:
+    salida: list[str] = []
+    vistas: set[str] = set()
+    for p in parrafos:
+        limpio = reparar_mojibake(p)
+        if es_parrafo_basura(limpio):
+            continue
+        clave = normalizar_titulo_clave(limpio)
+        if not clave or clave in vistas:
+            continue
+        vistas.add(clave)
+        salida.append(limpio)
+    return salida
+
+
 def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> list[str]:
-    texto_fuente = "\n\n".join(parrafos_base).strip()
+    parrafos_limpios = deduplicar_parrafos(parrafos_base)
+    texto_fuente = "\n\n".join(parrafos_limpios).strip()
     if not texto_fuente:
         return [titulo] if titulo else []
 
@@ -138,7 +207,7 @@ def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> l
         prompt = (
             f"Resume esta noticia deportiva de {fuente} en exactamente 3 o 4 párrafos "
             "breves, claros y en español rioplatense neutro, sin inventar datos ni "
-            "agregar encabezados ni enlaces:\n\n"
+            "agregar encabezados, tuits, créditos fotográficos ni enlaces:\n\n"
             f"Título: {titulo}\n\n{cortar_en_oracion(texto_fuente, 2400)}"
         )
         for nombre_fn in ("resumir_noticia", "generar_resumen", "resumir"):
@@ -151,13 +220,10 @@ def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> l
                         else fn(prompt)
                     )
                     if isinstance(salida, list):
-                        limpios = [reparar_mojibake(p) for p in salida if reparar_mojibake(p)]
+                        limpios = deduplicar_parrafos(salida)
                     else:
-                        limpios = [
-                            reparar_mojibake(p)
-                            for p in re.split(r"\n\s*\n+", str(salida or ""))
-                            if reparar_mojibake(p)
-                        ]
+                        partes = re.split(r"\n\s*\n+", str(salida or ""))
+                        limpios = deduplicar_parrafos(partes)
                     if 3 <= len(limpios) <= 4:
                         return limpios
                     if len(limpios) > 4:
@@ -166,18 +232,17 @@ def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> l
                     print(f"[WARN] Falló resumen con gemini_helper ({nombre_fn}): {exc}")
                     break
 
-    limpios = [p for p in parrafos_base if p]
-    if len(limpios) <= 4:
-        return [cortar_en_oracion(p, 420) for p in limpios]
+    if len(parrafos_limpios) <= 4:
+        return [cortar_en_oracion(p, 420) for p in parrafos_limpios]
 
-    tam = max(1, (len(limpios) + PARRAFOS_OBJETIVO - 1) // PARRAFOS_OBJETIVO)
+    tam = max(1, (len(parrafos_limpios) + PARRAFOS_OBJETIVO - 1) // PARRAFOS_OBJETIVO)
     agrupados: list[str] = []
-    for i in range(0, len(limpios), tam):
-        bloque = " ".join(limpios[i : i + tam])
+    for i in range(0, len(parrafos_limpios), tam):
+        bloque = " ".join(parrafos_limpios[i : i + tam])
         agrupados.append(cortar_en_oracion(bloque, 460))
         if len(agrupados) == PARRAFOS_OBJETIVO:
             break
-    return agrupados
+    return deduplicar_parrafos(agrupados)
 
 
 def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[str], str]:
@@ -188,6 +253,9 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
     try:
         html_doc = fetch_texto_utf8(url, timeout=20)
         soup = BeautifulSoup(html_doc, "html.parser")
+
+        for etiqueta in soup(["script", "style", "aside", "footer", "nav", "figcaption"]):
+            etiqueta.decompose()
 
         og_title = soup.find("meta", property="og:title")
         if og_title and og_title.get("content"):
@@ -201,9 +269,7 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
         total = 0
         for p in articulo.find_all("p"):
             txt = reparar_mojibake(p.get_text(" ", strip=True))
-            if len(txt) < 35:
-                continue
-            if txt.lower().startswith(("ver nota original:", "fuente:", "leer más")):
+            if len(txt) < 35 or es_parrafo_basura(txt):
                 continue
             parrafos.append(txt)
             total += len(txt)
@@ -212,6 +278,7 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
     except Exception as exc:
         print(f"[WARN] No se pudo ampliar nota {url}: {exc}")
 
+    parrafos = deduplicar_parrafos(parrafos)
     if not parrafos and titulo:
         parrafos = [titulo]
 
@@ -220,11 +287,13 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
 
 def armar_descripcion_html(parrafos: list[str], link: str, fuente: str) -> str:
     partes: list[str] = []
-    for p in parrafos:
+    for p in deduplicar_parrafos(parrafos):
         partes.append(f"<p>{html.escape(p, quote=False)}</p>")
     link_esc = html.escape(link, quote=True)
     fuente_esc = html.escape(fuente, quote=False)
-    partes.append(f'<p><strong>Ver nota original:</strong> <a href="{link_esc}">{link_esc}</a></p>')
+    partes.append(
+        f'<p><strong>Ver nota original:</strong> <a href="{link_esc}">{link_esc}</a></p>'
+    )
     partes.append(f"<p><em>Fuente: {fuente_esc} (extraído usando lector RSS).</em></p>")
     return "\n".join(partes)
 
@@ -245,10 +314,12 @@ def obtener_items_ole() -> list[dict]:
 
         titulo_base = reparar_mojibake(entry.get("title") or "")
         desc_base = reparar_mojibake(
-            BeautifulSoup(entry.get("summary") or "", "html.parser").get_text(" ", strip=True)
+            BeautifulSoup(entry.get("summary") or "", "html.parser").get_text(
+                " ", strip=True
+            )
         )
         titulo, parrafos_raw, img_url = extraer_nota_html(link, titulo_base)
-        if not parrafos_raw and desc_base:
+        if not parrafos_raw and desc_base and not es_parrafo_basura(desc_base):
             parrafos_raw = [desc_base]
 
         titulo_final = titulo or titulo_base
@@ -395,7 +466,9 @@ def construir_rss(items: list[dict]) -> ET.ElementTree:
 def main() -> None:
     items = obtener_items_ole() + obtener_items_tyc()
     if not items:
-        raise RuntimeError("No se obtuvieron ítems válidos; se conserva rss_ole.xml intacto.")
+        raise RuntimeError(
+            "No se obtuvieron ítems válidos; se conserva rss_ole.xml intacto."
+        )
 
     urls_vistas: set[str] = set()
     titulos_vistos: set[str] = set()
@@ -417,7 +490,9 @@ def main() -> None:
 
     ET.parse(tmp_path)
     tmp_path.replace(SALIDA_XML)
-    print(f"OK: {SALIDA_XML} generado con {min(len(unicos), MAX_ITEMS_TOTAL)} ítems.")
+    print(
+        f"OK: {SALIDA_XML} generado con {min(len(unicos), MAX_ITEMS_TOTAL)} ítems."
+    )
 
 
 if __name__ == "__main__":
