@@ -1,65 +1,70 @@
-name: Actualizar Feed RSS Noticias
+name: Actualizar RSS Deportes
 
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
-
-concurrency:
-  group: actualizar-rss-main
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  actualizar-rss:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Set up Python
+      - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Install dependencies
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Generar y validar rss_ole.xml
+        run: python generar_rss_deportes.py
+
+      - name: Limpiar imágenes huérfanas de Deportes
         run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          fi
-          pip install feedparser requests beautifulsoup4
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlparse
 
-      - name: Run RSS scripts
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-        run: |
-          python rss_automatico_gratis.py
-          python rss_ole_deportes.py
-          python rss_tyc_sitemap.py || true
-          python rss_gobierno.py
-          python rss_municipalidad.py
-          python rss_actualidad_tec.py
-          python rss_policiales.py
-          python rss_politica.py
-          python unificar_rss.py
+          xml_path = Path("rss_ole.xml")
+          img_dir = Path("imagenes")
+          if not xml_path.exists() or not img_dir.exists():
+              raise SystemExit(0)
 
-      - name: Publish XMLs to GitHub Pages
+          tree = ET.parse(xml_path)
+          referenciadas = set()
+          for enc in tree.findall(".//enclosure"):
+              url = enc.attrib.get("url", "")
+              if "/Noticias-rss/imagenes/" in url:
+                  nombre = Path(urlparse(url).path).name
+                  if nombre.startswith(("ole_", "tyc_")):
+                      referenciadas.add(nombre)
+
+          for archivo in img_dir.iterdir():
+              if archivo.is_file() and archivo.name.startswith(("ole_", "tyc_")):
+                  if archivo.name not in referenciadas:
+                      archivo.unlink()
+                      print(f"Eliminada imagen huérfana: {archivo.name}")
+          PY
+
+      - name: Publicar rss_ole.xml e imágenes en GitHub Pages
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git reset -- noticias_corrientes.db 2>/dev/null || true
-          git checkout -- noticias_corrientes.db 2>/dev/null || true
-          git add "*.xml" imagenes/
-          if ! git diff --staged --quiet; then
-            git commit -m "Actualizar feeds RSS e imágenes automáticamente"
-            git pull --rebase -X ours origin main
-            git push origin main
-          else
-            echo "Sin cambios en los archivos RSS."
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rss_ole.xml imagenes/
+          if git diff --staged --quiet; then
+            echo "Sin cambios en rss_ole.xml ni en imágenes."
+            exit 0
           fi
+          git pull --rebase origin main
+          git commit -m "chore: actualizar rss_ole.xml (Deportes)"
+          git push
