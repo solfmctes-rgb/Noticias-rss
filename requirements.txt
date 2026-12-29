@@ -1,3 +1,4 @@
+requests
 feedparser
-feedgen
 beautifulsoup4
+feedgen
