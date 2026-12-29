@@ -34,7 +34,7 @@ HEADERS = {
     "Accept-Language": "es-AR,es;q=0.9,en;q=0.8",
 }
 
-MAX_ITEMS_TOTAL = 24
+MAX_ITEMS_TOTAL = 12
 MAX_ITEMS_POR_FUENTE = 12
 MAX_CARACTERES_CUERPO = 1400
 
