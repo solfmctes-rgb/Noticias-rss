@@ -36,6 +36,7 @@ HEADERS = {
 
 MAX_ITEMS_TOTAL = 24
 MAX_ITEMS_POR_FUENTE = 12
+MAX_CARACTERES_CUERPO = 1400
 
 
 def reparar_mojibake(texto: str) -> str:
@@ -52,6 +53,18 @@ def reparar_mojibake(texto: str) -> str:
             except (UnicodeEncodeError, UnicodeDecodeError):
                 continue
     return re.sub(r"\s+", " ", limpio).strip()
+
+
+def cortar_en_oracion(texto: str, limite: int = MAX_CARACTERES_CUERPO) -> str:
+    texto = texto.strip()
+    if len(texto) <= limite:
+        return texto
+    recorte = texto[:limite]
+    for sep in (". ", "! ", "? ", ".\n"):
+        idx = recorte.rfind(sep)
+        if idx > int(limite * 0.6):
+            return recorte[: idx + 1].strip()
+    return recorte.rsplit(" ", 1)[0].strip() + "…"
 
 
 def normalizar_fecha_rfc2822(valor: str | None) -> str:
@@ -86,8 +99,8 @@ def es_url_excluida(url: str) -> bool:
     return any(ruta in u for ruta in EXCLUIR_RUTAS)
 
 
-def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, str, str]:
-    """Devuelve (titulo, resumen_limpio, imagen_url)."""
+def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[str], str]:
+    """Devuelve (titulo, parrafos_limpios, imagen_url)."""
     titulo = reparar_mojibake(fallback_titulo)
     imagen_url = ""
     parrafos: list[str] = []
@@ -105,19 +118,41 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, str, st
             imagen_url = urljoin(url, og_img["content"].strip())
 
         articulo = soup.find("article") or soup
+        total = 0
         for p in articulo.find_all("p"):
             txt = reparar_mojibake(p.get_text(" ", strip=True))
-            if len(txt) >= 40:
-                parrafos.append(txt)
-            if len(" ".join(parrafos)) >= 900:
+            if len(txt) < 35:
+                continue
+            if txt.lower().startswith(("ver nota original:", "fuente:", "leer más")):
+                continue
+            parrafos.append(txt)
+            total += len(txt)
+            if total >= MAX_CARACTERES_CUERPO:
                 break
     except Exception as exc:
         print(f"[WARN] No se pudo ampliar nota {url}: {exc}")
 
-    resumen = " ".join(parrafos)[:1100].strip()
-    if not resumen:
-        resumen = titulo
-    return titulo, resumen, imagen_url
+    if parrafos:
+        texto_unido = "\n\n".join(parrafos)
+        texto_cortado = cortar_en_oracion(texto_unido, MAX_CARACTERES_CUERPO)
+        parrafos = [p.strip() for p in texto_cortado.split("\n\n") if p.strip()]
+    elif titulo:
+        parrafos = [titulo]
+
+    return titulo, parrafos, imagen_url
+
+
+def armar_descripcion_html(parrafos: list[str], link: str, fuente: str, img_url: str | None) -> str:
+    partes: list[str] = []
+    if img_url:
+        partes.append(f'<p><img src="{html.escape(img_url)}" alt="{html.escape(fuente)}" /></p>')
+    for p in parrafos:
+        partes.append(f"<p>{html.escape(p)}</p>")
+    link_esc = html.escape(link)
+    fuente_esc = html.escape(fuente)
+    partes.append(f'<p><strong>Ver nota original:</strong> <a href="{link_esc}">{link_esc}</a></p>')
+    partes.append(f"<p><em>Fuente: {fuente_esc} (extraído usando lector RSS).</em></p>")
+    return "\n".join(partes)
 
 
 def obtener_items_ole() -> list[dict]:
@@ -138,8 +173,9 @@ def obtener_items_ole() -> list[dict]:
         desc_base = reparar_mojibake(
             BeautifulSoup(entry.get("summary") or "", "html.parser").get_text(" ", strip=True)
         )
-        titulo, cuerpo, img_url = extraer_nota_html(link, titulo_base)
-        resumen = cuerpo if len(cuerpo) > len(desc_base) else desc_base
+        titulo, parrafos, img_url = extraer_nota_html(link, titulo_base)
+        if not parrafos and desc_base:
+            parrafos = [cortar_en_oracion(desc_base, MAX_CARACTERES_CUERPO)]
 
         if not img_url:
             for enc in entry.get("enclosures") or []:
@@ -154,7 +190,7 @@ def obtener_items_ole() -> list[dict]:
                 "titulo": titulo or titulo_base,
                 "link": link,
                 "pubDate": normalizar_fecha_rfc2822(entry.get("published")),
-                "descripcion": f"{resumen} Ver nota original: {link} — Fuente: Olé",
+                "parrafos": parrafos,
                 "imagen_url": img_url,
             }
         )
@@ -189,7 +225,7 @@ def obtener_items_tyc() -> list[dict]:
         titulo_base = reparar_mojibake(title_el.text if title_el is not None and title_el.text else "")
         pub_date = normalizar_fecha_rfc2822(date_el.text if date_el is not None else None)
 
-        titulo, cuerpo, img_url = extraer_nota_html(link, titulo_base)
+        titulo, parrafos, img_url = extraer_nota_html(link, titulo_base)
 
         items.append(
             {
@@ -198,7 +234,7 @@ def obtener_items_tyc() -> list[dict]:
                 "titulo": titulo or titulo_base,
                 "link": link,
                 "pubDate": pub_date,
-                "descripcion": f"{cuerpo} Ver nota original: {link} — Fuente: TyC Sports",
+                "parrafos": parrafos,
                 "imagen_url": img_url,
             }
         )
@@ -209,7 +245,6 @@ def obtener_items_tyc() -> list[dict]:
 
 
 def asegurar_enclosure_local(item: dict, idx: int) -> tuple[str, int] | None:
-    """Devuelve (url_publica, bytes_len) si está disponible; no crea archivos vacíos."""
     img_url = (item.get("imagen_url") or "").strip()
     if not img_url:
         return None
@@ -255,6 +290,7 @@ def construir_rss(items: list[dict]) -> ET.ElementTree:
         source_el.text = item["fuente"]
 
         enc = asegurar_enclosure_local(item, idx)
+        enc_url = None
         if enc:
             enc_url, enc_len = enc
             ET.SubElement(
@@ -263,7 +299,13 @@ def construir_rss(items: list[dict]) -> ET.ElementTree:
                 {"url": enc_url, "type": "image/jpeg", "length": str(enc_len)},
             )
 
-        ET.SubElement(el_item, "description").text = reparar_mojibake(item["descripcion"])
+        desc_html = armar_descripcion_html(
+            parrafos=item["parrafos"],
+            link=item["link"],
+            fuente=item["fuente"],
+            img_url=enc_url,
+        )
+        ET.SubElement(el_item, "description").text = desc_html
         ET.SubElement(el_item, "category").text = "Deportes"
 
     tree = ET.ElementTree(rss)
