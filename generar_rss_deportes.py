@@ -1,10 +1,12 @@
 import html
+import importlib
+import os
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse, urlunparse
 
 import feedparser
 import requests
@@ -24,6 +26,7 @@ EXCLUIR_RUTAS = (
     "/esports/",
     "/juegos/",
     "/chicos/",
+    "/interes-general/",
 )
 
 HEADERS = {
@@ -34,9 +37,35 @@ HEADERS = {
     "Accept-Language": "es-AR,es;q=0.9,en;q=0.8",
 }
 
-MAX_ITEMS_TOTAL = 12
+MAX_ITEMS_TOTAL = 24
 MAX_ITEMS_POR_FUENTE = 12
-MAX_CARACTERES_CUERPO = 1400
+MAX_CARACTERES_CUERPO = 1600
+PARRAFOS_OBJETIVO = 4
+
+
+def cargar_gemini_helper():
+    if not os.environ.get("GEMINI_API_KEY"):
+        return None
+    try:
+        return importlib.import_module("gemini_helper")
+    except Exception as exc:
+        print(f"[WARN] No se pudo importar gemini_helper: {exc}")
+        return None
+
+
+GEMINI_HELPER = cargar_gemini_helper()
+
+
+def normalizar_url(url: str) -> str:
+    if not url:
+        return ""
+    parsed = urlparse(url.strip())
+    return urlunparse((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path, "", "", ""))
+
+
+def normalizar_titulo_clave(titulo: str) -> str:
+    limpio = re.sub(r"[^a-z0-9áéíóúñü\s]", " ", (titulo or "").lower())
+    return re.sub(r"\s+", " ", limpio).strip()
 
 
 def reparar_mojibake(texto: str) -> str:
@@ -52,6 +81,7 @@ def reparar_mojibake(texto: str) -> str:
                     break
             except (UnicodeEncodeError, UnicodeDecodeError):
                 continue
+    limpio = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F]", "", limpio)
     return re.sub(r"\s+", " ", limpio).strip()
 
 
@@ -99,8 +129,55 @@ def es_url_excluida(url: str) -> bool:
     return any(ruta in u for ruta in EXCLUIR_RUTAS)
 
 
+def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> list[str]:
+    texto_fuente = "\n\n".join(parrafos_base).strip()
+    if not texto_fuente:
+        return [titulo] if titulo else []
+
+    if GEMINI_HELPER is not None:
+        prompt = (
+            f"Resume esta noticia deportiva de {fuente} en exactamente 3 o 4 párrafos "
+            "breves, claros y en español rioplatense neutro, sin inventar datos ni "
+            "agregar encabezados ni enlaces:\n\n"
+            f"Título: {titulo}\n\n{cortar_en_oracion(texto_fuente, 2400)}"
+        )
+        for nombre_fn in ("resumir_noticia", "generar_resumen", "resumir"):
+            fn = getattr(GEMINI_HELPER, nombre_fn, None)
+            if callable(fn):
+                try:
+                    salida = fn(prompt) if nombre_fn != "resumir_noticia" else fn(titulo, texto_fuente, fuente)
+                    if isinstance(salida, list):
+                        limpios = [reparar_mojibake(p) for p in salida if reparar_mojibake(p)]
+                    else:
+                        limpios = [
+                            reparar_mojibake(p)
+                            for p in re.split(r"\n\s*\n+", str(salida or ""))
+                            if reparar_mojibake(p)
+                        ]
+                    if 3 <= len(limpios) <= 4:
+                        return limpios
+                    if len(limpios) > 4:
+                        return limpios[:4]
+                except Exception as exc:
+                    print(f"[WARN] Falló resumen con gemini_helper ({nombre_fn}): {exc}")
+                    break
+
+    # Respaldo local: agrupa o recorta en 3 a 4 párrafos limpios sin cortar oraciones
+    limpios = [p for p in parrafos_base if p]
+    if len(limpios) <= 4:
+        return [cortar_en_oracion(p, 420) for p in limpios]
+
+    tam = max(1, (len(limpios) + PARRAFOS_OBJETIVO - 1) // PARRAFOS_OBJETIVO)
+    agrupados: list[str] = []
+    for i in range(0, len(limpios), tam):
+        bloque = " ".join(limpios[i : i + tam])
+        agrupados.append(cortar_en_oracion(bloque, 460))
+        if len(agrupados) == PARRAFOS_OBJETIVO:
+            break
+    return agrupados
+
+
 def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[str], str]:
-    """Devuelve (titulo, parrafos_limpios, imagen_url)."""
     titulo = reparar_mojibake(fallback_titulo)
     imagen_url = ""
     parrafos: list[str] = []
@@ -132,11 +209,7 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
     except Exception as exc:
         print(f"[WARN] No se pudo ampliar nota {url}: {exc}")
 
-    if parrafos:
-        texto_unido = "\n\n".join(parrafos)
-        texto_cortado = cortar_en_oracion(texto_unido, MAX_CARACTERES_CUERPO)
-        parrafos = [p.strip() for p in texto_cortado.split("\n\n") if p.strip()]
-    elif titulo:
+    if not parrafos and titulo:
         parrafos = [titulo]
 
     return titulo, parrafos, imagen_url
@@ -145,11 +218,13 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
 def armar_descripcion_html(parrafos: list[str], link: str, fuente: str, img_url: str | None) -> str:
     partes: list[str] = []
     if img_url:
-        partes.append(f'<p><img src="{html.escape(img_url)}" alt="{html.escape(fuente)}" /></p>')
+        partes.append(
+            f'<p><img src="{html.escape(img_url, quote=True)}" alt="{html.escape(fuente, quote=False)}" /></p>'
+        )
     for p in parrafos:
-        partes.append(f"<p>{html.escape(p)}</p>")
-    link_esc = html.escape(link)
-    fuente_esc = html.escape(fuente)
+        partes.append(f"<p>{html.escape(p, quote=False)}</p>")
+    link_esc = html.escape(link, quote=True)
+    fuente_esc = html.escape(fuente, quote=False)
     partes.append(f'<p><strong>Ver nota original:</strong> <a href="{link_esc}">{link_esc}</a></p>')
     partes.append(f"<p><em>Fuente: {fuente_esc} (extraído usando lector RSS).</em></p>")
     return "\n".join(partes)
@@ -173,9 +248,12 @@ def obtener_items_ole() -> list[dict]:
         desc_base = reparar_mojibake(
             BeautifulSoup(entry.get("summary") or "", "html.parser").get_text(" ", strip=True)
         )
-        titulo, parrafos, img_url = extraer_nota_html(link, titulo_base)
-        if not parrafos and desc_base:
-            parrafos = [cortar_en_oracion(desc_base, MAX_CARACTERES_CUERPO)]
+        titulo, parrafos_raw, img_url = extraer_nota_html(link, titulo_base)
+        if not parrafos_raw and desc_base:
+            parrafos_raw = [desc_base]
+
+        titulo_final = titulo or titulo_base
+        parrafos = resumir_en_parrafos(titulo_final, parrafos_raw, "Olé")
 
         if not img_url:
             for enc in entry.get("enclosures") or []:
@@ -187,7 +265,7 @@ def obtener_items_ole() -> list[dict]:
             {
                 "fuente": "Olé",
                 "prefijo": "ole",
-                "titulo": titulo or titulo_base,
+                "titulo": titulo_final,
                 "link": link,
                 "pubDate": normalizar_fecha_rfc2822(entry.get("published")),
                 "parrafos": parrafos,
@@ -225,13 +303,15 @@ def obtener_items_tyc() -> list[dict]:
         titulo_base = reparar_mojibake(title_el.text if title_el is not None and title_el.text else "")
         pub_date = normalizar_fecha_rfc2822(date_el.text if date_el is not None else None)
 
-        titulo, parrafos, img_url = extraer_nota_html(link, titulo_base)
+        titulo, parrafos_raw, img_url = extraer_nota_html(link, titulo_base)
+        titulo_final = titulo or titulo_base
+        parrafos = resumir_en_parrafos(titulo_final, parrafos_raw, "TyC Sports")
 
         items.append(
             {
                 "fuente": "TyC Sports",
                 "prefijo": "tyc",
-                "titulo": titulo or titulo_base,
+                "titulo": titulo_final,
                 "link": link,
                 "pubDate": pub_date,
                 "parrafos": parrafos,
@@ -318,12 +398,19 @@ def main() -> None:
     if not items:
         raise RuntimeError("No se obtuvieron ítems válidos; se conserva rss_ole.xml intacto.")
 
-    vistos: set[str] = set()
+    urls_vistas: set[str] = set()
+    titulos_vistos: set[str] = set()
     unicos: list[dict] = []
     for it in items:
-        if it["link"] not in vistos:
-            vistos.add(it["link"])
-            unicos.append(it)
+        u_norm = normalizar_url(it["link"])
+        t_norm = normalizar_titulo_clave(it["titulo"])
+        if (u_norm and u_norm in urls_vistas) or (t_norm and t_norm in titulos_vistos):
+            continue
+        if u_norm:
+            urls_vistas.add(u_norm)
+        if t_norm:
+            titulos_vistos.add(t_norm)
+        unicos.append(it)
 
     tree = construir_rss(unicos)
     tmp_path = SALIDA_XML.with_suffix(".xml.tmp")
