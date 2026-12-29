@@ -145,7 +145,11 @@ def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> l
             fn = getattr(GEMINI_HELPER, nombre_fn, None)
             if callable(fn):
                 try:
-                    salida = fn(prompt) if nombre_fn != "resumir_noticia" else fn(titulo, texto_fuente, fuente)
+                    salida = (
+                        fn(titulo, texto_fuente, fuente)
+                        if nombre_fn == "resumir_noticia"
+                        else fn(prompt)
+                    )
                     if isinstance(salida, list):
                         limpios = [reparar_mojibake(p) for p in salida if reparar_mojibake(p)]
                     else:
@@ -162,7 +166,6 @@ def resumir_en_parrafos(titulo: str, parrafos_base: list[str], fuente: str) -> l
                     print(f"[WARN] Falló resumen con gemini_helper ({nombre_fn}): {exc}")
                     break
 
-    # Respaldo local: agrupa o recorta en 3 a 4 párrafos limpios sin cortar oraciones
     limpios = [p for p in parrafos_base if p]
     if len(limpios) <= 4:
         return [cortar_en_oracion(p, 420) for p in limpios]
@@ -215,12 +218,8 @@ def extraer_nota_html(url: str, fallback_titulo: str = "") -> tuple[str, list[st
     return titulo, parrafos, imagen_url
 
 
-def armar_descripcion_html(parrafos: list[str], link: str, fuente: str, img_url: str | None) -> str:
+def armar_descripcion_html(parrafos: list[str], link: str, fuente: str) -> str:
     partes: list[str] = []
-    if img_url:
-        partes.append(
-            f'<p><img src="{html.escape(img_url, quote=True)}" alt="{html.escape(fuente, quote=False)}" /></p>'
-        )
     for p in parrafos:
         partes.append(f"<p>{html.escape(p, quote=False)}</p>")
     link_esc = html.escape(link, quote=True)
@@ -300,7 +299,9 @@ def obtener_items_tyc() -> list[dict]:
         title_el = news_el.find("news:title", ns) if news_el is not None else None
         date_el = news_el.find("news:publication_date", ns) if news_el is not None else None
 
-        titulo_base = reparar_mojibake(title_el.text if title_el is not None and title_el.text else "")
+        titulo_base = reparar_mojibake(
+            title_el.text if title_el is not None and title_el.text else ""
+        )
         pub_date = normalizar_fecha_rfc2822(date_el.text if date_el is not None else None)
 
         titulo, parrafos_raw, img_url = extraer_nota_html(link, titulo_base)
@@ -370,7 +371,6 @@ def construir_rss(items: list[dict]) -> ET.ElementTree:
         source_el.text = item["fuente"]
 
         enc = asegurar_enclosure_local(item, idx)
-        enc_url = None
         if enc:
             enc_url, enc_len = enc
             ET.SubElement(
@@ -383,7 +383,6 @@ def construir_rss(items: list[dict]) -> ET.ElementTree:
             parrafos=item["parrafos"],
             link=item["link"],
             fuente=item["fuente"],
-            img_url=enc_url,
         )
         ET.SubElement(el_item, "description").text = desc_html
         ET.SubElement(el_item, "category").text = "Deportes"
